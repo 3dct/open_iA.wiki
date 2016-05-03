@@ -10,8 +10,8 @@ After installation has finished, you can start the main program by selecting "op
 
 open_iA comes with many modules that provide access to either an image processing filter or a visualization tool.
 
-* [Core]
-* [GEMSe}
+* [[Core]]
+* [[GEMSe]]
 
 # License
 
