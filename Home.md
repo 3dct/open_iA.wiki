@@ -6,18 +6,14 @@ If you are interested in trying open_iA, you best grab [the pre-built binaries](
 They come in the form of a binary installer.
 After installation has finished, you can start the main program by selecting "open_iA" from the start menu.
 
-# Modules
+# Structure
 
-open_iA comes with many modules that provide access to either an image processing filter or a visualization tool.
+open_iA is an industrial volume analysis tool. For more details, see
 
 * [[Core]]
-* [[GEMSe]]
+* [[Filters]]
+* [[Tools]]
 
 # License
 
 open_iA is released under the GPL v3 license. See also the LICENSE file in this repository.
-
-# TBD: Naming contest winner
-* open_iA
-* open:iA
-* ...
