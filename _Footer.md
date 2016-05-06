@@ -1,5 +1,1 @@
-# Test
-
-- item 1
-- item 2
-- item 3
+open_iA Documentation, licensed under CC-BY-NC-SA
