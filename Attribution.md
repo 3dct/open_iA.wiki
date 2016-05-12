@@ -1,0 +1,16 @@
+# Libraries
+open_iA uses the following libraries (and references them as shared dll):
+* VTK (http://www.vtk.org/), released under BSD license
+* ITK (https://itk.org), released under Apache 2.0 license
+* Qt (https://www.qt.io/), released under the GNU Lesser General Public License (LGPL).
+* fftw (http://www.fftw.org), released under the GNU General Public License (GPL)
+
+open_iA itself is licensed under the GNU GPL license v3.
+
+# Icons and Graphics
+
+Icons are to some part self-designed, but the main theme was adopted from the breeze icon theme from the Plasma Desktop / KDE community (which is licensed under GNU GPL v3)
+
+* Breeze Icons (https://github.com/kde/breeze-icons), released under the GNU Lesser General Public License v2.1
+
+For creation of some of the icons used in open_iA, the font "Blogger Sans" (http://firstsiteguide.com/new-blogger-sans-font/) was used, which is licensed under the Creative Commons Attribution License v4.00 (CC-BY 4.0).
