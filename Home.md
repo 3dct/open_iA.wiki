@@ -17,3 +17,4 @@ open_iA is an industrial volume analysis tool. For more details, see
 # License
 
 open_iA is released under the GPL v3 license. See also the LICENSE file in this repository.
+open_iA uses several libraries and other documents. See [[Attribution]] for a list of sources.
