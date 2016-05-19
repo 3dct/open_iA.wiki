@@ -1,4 +1,4 @@
-# Build open_iA and required libraries with Visual Studio 2015
+This document describes how to build open_iA and required libraries with Visual Studio 2015.
 
 ## Prerequisites
 * [Visual Studio 2015](https://www.visualstudio.com/downloads/download-visual-studio-vs) (Community Edition is sufficient)
@@ -26,8 +26,9 @@ System Requirements:
 Two options are availble for getting the source:
 * Use source in [single zip file](https://www.qt.io/download-open-source/#section-2) (recommended)
 * Use git sources (release branchh from `git clone https://code.qt.io/qt/qt5.git`)
-Here we will only describe source zip build.
 
+
+Here we will only describe source zip build:
 * Extract files to some directory (<Qt-src-dir>, e.g. `C:\Tools\qt\src-5.6.0`)
 * Delete the qtwebengine" folders to not build them (as well as "qtwebkit" and "qtwebkit-examples" in versions < 5.6, they are NOT required).
 * Set QMAKESPEC environment variable `QMAKESPEC=win32-msvc2015`
@@ -37,7 +38,7 @@ Here we will only describe source zip build.
 * Run `cd <Qt-bin-dir>`
 * Run `<Qt-src-dir>\configure -developer-build -opensource -confirm-license -nomake examples -nomake tests -opengl desktop -mp`.
 * If there are problems, the tool should tell you which dependencies are missing; fix them and re-run configure as in step above until no more errors occur.
-*Run `nmake`
+* Run `nmake`
 * If no errors occured, Qt is built and ready to use
 * To gain disk space after the build is finished, you can delete the intermediate build files. In a bash shell (e.g. the git bash), type:
 ```
@@ -50,7 +51,7 @@ $ find . -type d -name '.pch' | xargs rm -r
 
 To enable nice expansion of Qt types in Visual Studio debugger, you might want to install the latest Qt VS addin from here: https://visualstudiogallery.msdn.microsoft.com/c89ff880-8509-47a4-a262-e4fa07168408
 
-When trying to add an out-of-source-built via Qt5 -> Qt Options in Visual Studio, you will get the message '''This qt version uses an unsupported makefile generator (used: , supported MSVC.NET, MSBUILD)'''.
+When trying to add an out-of-source-built via Qt5 -> Qt Options in Visual Studio, you will get the message "This qt version uses an unsupported makefile generator (used: , supported MSVC.NET, MSBUILD)".
 To fix this:
 * Locate the "win32-msvc2015" folder, located in <qt-src-folder>/qtbase/mkspecs/
 * Copy it to <qt-bin-folder>/qtbase/mkspecs/
@@ -63,10 +64,10 @@ To fix this:
   * there would be `# nmake clean` - but I don't recommend it, it's very slow and doesn't seem to clean out everything
   * instead, if you do an out-of-source-build, as recommended above: simply delete the <qt-bin-dir>!
 
-* '''QtWebkit (Qt < 5.6), QtWebEnging: ''' The QtWeb* Modules are very big, needs lots of time to build and are not necessarily needed for open_iA to run. Therefore best skip this module and use your time for productive coding. Exclude them from build
+* QtWebkit (Qt < 5.6), QtWebEngine: The QtWeb* Modules are very big, needs lots of time to build and are not necessarily needed for open_iA to run. Therefore best skip this module and use your time for productive coding. Exclude them from build (as mentioned above).
 
 
-* If '''building from git source''' and there are '''problems with init-repository''' (e.g. if it's interrupted):
+* If building from git source and there are problems with init-repository (e.g. if it's interrupted):
   * remove the subdirectory causing the problems (in my case e.g. qtqa).
   * Then run again: `perl init-repository -f`
   * Quick way of cleaning (especially useful for in-source-builds):
@@ -140,7 +141,7 @@ When using downloaded source zip:
 * Open itk.sln in <itk-bin-dir> in VS 2015, and build desired configuration(s).
 
 ## RTK
-''Optional'' - required for RTKReconstruction module only
+*Optional* - required for RTKReconstruction module only
 
 Again, you have two options; 
 * Use git sources (`git clone https://github.com/SimonRit/RTK.git`, typically you will want to use the "release" branch)
@@ -165,7 +166,7 @@ When using downloaded source zip:
 
 
 ## Eigen
-* ''Optional'' - only a soft requirement for SegmentationRandomWalker module; it works without Eigen, using vtk's vnl math libraries, but will be a bit faster with it.
+* *Optional* - only a soft requirement for SegmentationRandomWalker module; it works without Eigen, using vtk's vnl math libraries, but will be a bit faster with it.
 * Download latest version from http://eigen.tuxfamily.org
 * At the time of writing, eigen 3.2.8 is current (http://bitbucket.org/eigen/eigen/get/3.2.4.tar.bz2), the module was tested to work with this  version
 * Extract the contents to a directory, e.g. C:\Tools\eigen-3.2.8
@@ -186,7 +187,7 @@ When using downloaded source zip:
 * Set open_iA_QT_Version to 5
 * Set Qt5..._DIR variables to correct subpaths in <qt-bin-dir> (e.g. Qt5XML_DIR to C:/TOOLS/qt/bin-vs2015-5.6.0/qtbase/lib/cmake/Qt5Xml)
 * If available set EIGEN3_INCLUDE_DIR
-* Enable OPENCL_USE_PLATFORM_''<YOUR_PLATFORM>'', e.g. OPENCL_USE_PLATFORM_AMD
+* Enable OPENCL_USE_PLATFORM_*<YOUR_PLATFORM>*, e.g. OPENCL_USE_PLATFORM_AMD
 * Configure. It should run through without errors
 * Generate
 * Open "open_iA.sln" in <open_iA-bin-dir> in VS 2015, and build desired configuration(s).
@@ -194,13 +195,13 @@ When using downloaded source zip:
 
 ## Troubleshooting
 
-* '''uic.exe fails with error 0xc00000135''':
+* uic.exe fails with error 0xc00000135:
   * probably uic.exe fails to find icu dlls. try to start it from explorer and see error message
   * Note: Only webkit (and maybe webengine?) uses ICU. So this is an indicator that you have built those. You might want to consider doing a new build without them.
   * solution: add ICU library to path, or build again without QtWebKit
   * see also http://stackoverflow.com/questions/15953310/what-does-set-path-path-mean-in-a-windows-shell-script-and-how-can
 
-* When running open_iA: '''This application failed to start because it could not find or load the Qt platform plugin 'windows'. Reinstalling the application may fix this problem.'''
+* When running open_iA: "This application failed to start because it could not find or load the Qt platform plugin 'windows'. Reinstalling the application may fix this problem."
   * Qt related problem which might occour if open_iA was not built on the same machine (e.g. copied from another workstation)
   * Solution: 
     * create new folder where open_iA.exe is located named 'platforms'
