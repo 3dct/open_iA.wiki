@@ -1,10 +1,10 @@
 # Build open_iA and required libraries with Visual Studio 2015
 
 ## Prerequisites
-* [https://www.visualstudio.com/downloads/download-visual-studio-vs Visual Studio 2015] (Community Edition is sufficient)
-* [http://www.cmake.org/cmake/resources/software.html Cmake] (>= 3.1.x required for VS2015 generator)
-* [https://git-scm.com/download/win Git]
-* [http://msdn.microsoft.com/en-us/windows/desktop/bg162891.aspx Windows SDK]
+* [Visual Studio 2015](https://www.visualstudio.com/downloads/download-visual-studio-vs) (Community Edition is sufficient)
+* [CMake](http://www.cmake.org/cmake/resources/software.html) (>= 3.1.x required for VS2015 generator)
+* [git](https://git-scm.com/download/win)
+* [Windows SDK](http://msdn.microsoft.com/en-us/windows/desktop/bg162891.aspx)
 
 ## Qt
 
