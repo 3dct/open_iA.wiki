@@ -97,24 +97,19 @@ When using downloaded source zip:
   * Module_vtkGUISupportQtOpenGL
   * Module_vtkRenderingQt
   * Module_vtkViewsQt
-
-*Cmake options that need to be disabled:
-  *BUILD_TESTING
-  *BUILD_EXAMPLES
-
+* Cmake options that need to be disabled:
+  * BUILD_TESTING
+  * BUILD_EXAMPLES
 * Run Configure again
-
 * Set VTK_Qt_VERSION to 5
 * If asked for Qt5 directories, enter, e.g. for Widgets: `<Qt-bin-dir>/qtbase/lib/cmake/Qt5Widgets`
-
 * If cmake fails with some message about GlU32, gl32 or some other OpenGL related library (e.g.:):
-  *`Failed to find "glu32" in "".`
+  * `Failed to find "glu32" in "".`
   * Add a new variable "CMAKE_LIBRARY_PATH", and make it point to the Windows SDK 8.1 library dir, e.g.:
   * `CMAKE_LIBRARY_PATH=C:\Program Files (x86)\Windows Kits\8.1\Lib\winv6.3\um\x64`
   * Restart CMake, then the error should be gone
-
 * When Configure runs through without errors, Generate.
-* Open vtk.sln in <vtk-bin-dir> in VS 2015, and build desired configuration.
+* Open vtk.sln in <vtk-bin-dir> in VS 2015, and build desired configuration(s) (for example Debug).
 
 ## ITK
 You again have two options:
@@ -140,7 +135,7 @@ When using downloaded source zip:
 * Set VTK_DIR to your <vtk-bin-dir>
 * Configure again. It should run through without errors
 * Generate.
-* Open itk.sln in <itk-bin-dir> in VS 2015, and build desired configuration(s).
+* Open itk.sln in <itk-bin-dir> in VS 2015, and build desired configuration(s) (for example Debug).
 
 ## RTK
 *Optional* - required for RTKReconstruction module only
@@ -164,7 +159,7 @@ When using downloaded source zip:
   * BUILD_TESTING
 * Configure
 * Generate
-* Open rtk.sln in <rtk-bin-dir> in VS 2015, and build desired configuration(s).
+* Open rtk.sln in <rtk-bin-dir> in VS 2015, and build desired configuration(s) (for example Debug).
 
 
 ## Eigen
@@ -174,8 +169,6 @@ When using downloaded source zip:
 * Extract the contents to a directory, e.g. C:\Tools\eigen-3.2.8
 * This is a header-only library; there is no need to build it
 * During open_iA build, set EIGEN3_INCLUDE_DIR to this directory
-
-
 
 
 ## open_iA
@@ -192,7 +185,7 @@ When using downloaded source zip:
 * Enable OPENCL_USE_PLATFORM_*<YOUR_PLATFORM>*, e.g. OPENCL_USE_PLATFORM_AMD
 * Configure. It should run through without errors
 * Generate
-* Open "open_iA.sln" in <open_iA-bin-dir> in VS 2015, and build desired configuration(s).
+* Open "open_iA.sln" in <open_iA-bin-dir> in VS 2015, and build desired configuration(s) (for example Debug).
 
 
 ## Troubleshooting
