@@ -163,7 +163,8 @@ When using downloaded source zip:
 
 
 ## Eigen
-* *Optional* - only a soft requirement for SegmentationRandomWalker module; it works without Eigen, using vtk's vnl math libraries, but will be a bit faster with it.
+*Optional* - only a soft requirement for SegmentationRandomWalker module; it works without Eigen, using vtk's vnl math libraries, but will be a bit faster with it.
+
 * Download latest version from http://eigen.tuxfamily.org
 * At the time of writing, eigen 3.2.8 is current (http://bitbucket.org/eigen/eigen/get/3.2.4.tar.bz2), the module was tested to work with this  version
 * Extract the contents to a directory, e.g. C:\Tools\eigen-3.2.8
