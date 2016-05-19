@@ -1,4 +1,5 @@
-This describes how to build open_iA on Ubuntu Linux
+This describes how to build open_iA on Ubuntu Linux.
+A leading `$` in code-formatted parts denotes commands to be executed on the shell (don't type the '$' character).
 
 # Prerequisites
 * git
@@ -9,10 +10,10 @@ This describes how to build open_iA on Ubuntu Linux
 * ITK (>= 4.5)
 
 ## git
-* Open a terminal and type: `sudo apt-get install git`
+* Open a terminal and type: `$ sudo apt-get install git`
 
 ## CMake
-* Open a terminal and type: `sudo apt-get install cmake-qt-gui`
+* Open a terminal and type: `$ sudo apt-get install cmake-qt-gui`
 * Note: On ubuntu 14.04, you need install it from a custom ppa to get recent versions, see http://askubuntu.com/a/610352
 
 ## OpenCL SDK
@@ -23,13 +24,13 @@ This describes how to build open_iA on Ubuntu Linux
 * install build dependencies: `$ sudo apt-get build-dep qt5-default`
 * find latest 5.x release archive from https://download.qt.io/official_releases/qt/ (e.g. https://download.qt.io/official_releases/qt/5.5/5.5.0/single/qt-everywhere-opensource-src-5.5.0.tar.xz for release 5.5.0)
 * download archive to `/workspace/qt` and open terminal there (we use the version 5.5.0 here, adapt that to the actual version you are using)
-* extract: `tar xf qt-everywhere-opensource-src-5.5.0.tar.xz`
-* `mv qt-everywhere-opensource-src-5.5.0 src-5.5.0`
-* `rm archive qt-everywhere-opensource-src-5.5.0.tar.xz`
-* `cd src-5.5.0`
-* we don't need webkit & webengine: `rm -r qtwebkit qtwebkit-examples qtwebengine`
-* create separate bin directory for out-of-source build: `cd .. && mkdir bin-5.5.0 && cd bin-5.5.0`
-* configure: `../src-5.x/configure -developer-build -opensource -confirm-license -nomake examples -nomake tests -c++11`
+* extract: `$ tar xf qt-everywhere-opensource-src-5.5.0.tar.xz`
+* `$ mv qt-everywhere-opensource-src-5.5.0 src-5.5.0`
+* `$ rm archive qt-everywhere-opensource-src-5.5.0.tar.xz`
+* `$ cd src-5.5.0`
+* we don't need webkit & webengine: `$ rm -r qtwebkit qtwebkit-examples qtwebengine`
+* create separate bin directory for out-of-source build: `$ cd .. && mkdir bin-5.5.0 && cd bin-5.5.0`
+* configure: `$ ../src-5.5.0/configure -developer-build -opensource -confirm-license -nomake examples -nomake tests -c++11`
 * build: `$ make` (to build in parallel on e.g. 8 cores, use `make -j 8` instead)
 * Optionally, to conserve disk space, you can delete some intermediate build files:
   *`$ find . -type d -and -name '.o' | xargs rm -r`
@@ -41,9 +42,9 @@ This describes how to build open_iA on Ubuntu Linux
 ## VTK
 * find latest release archive tar.gz (e.g. 6.3.0: http://www.vtk.org/files/release/6.3/VTK-6.3.0.tar.gz )
 * download archive to `/workspace/vtk` and open terminal there (we use the version 6.3.0 here, adapt that to the actual version you are using)
-* extract: `tar xf VTK-6.3.0.tar.gz`
-* `mv VTK-6.3.0 src-6.3.0`
-* remove archive: `rm VTK-6.3.0.tar.gz`
+* extract: `$ tar xf VTK-6.3.0.tar.gz`
+* `$ mv VTK-6.3.0 src-6.3.0`
+* remove archive: `$ rm VTK-6.3.0.tar.gz`
 * Open CMake GUI and set:
   * source: `/workspace/vtk/src-6.3.0`
   * binaries: `/workspace/vtk/bin-6.3.0`
@@ -68,9 +69,9 @@ This describes how to build open_iA on Ubuntu Linux
 ## ITK
 * find latest 4.x release archive tar.gz or tar.xz from itk.org (e.g. 4.8.0: http://downloads.sourceforge.net/project/itk/itk/4.8/InsightToolkit-4.8.0.tar.xz?r=&ts=1442333527)
 * download archive to `/workspace/itk` and open terminal there (we use the version 4.8.0 here, adapt that to the actual version you are using)
-* extract: `tar xf InsightToolkit-4.8.0.tar.xz`
-* `mv InsightToolkit-4.8.0 src-4.8.0`
-* remove archive: `rm InsightToolkit-4.8.0.tar.xz`
+* extract: `$ tar xf InsightToolkit-4.8.0.tar.xz`
+* `$ mv InsightToolkit-4.8.0 src-4.8.0`
+* remove archive: `$ rm InsightToolkit-4.8.0.tar.xz`
 * edit file Modules/ThirdParty/VNL/src/vxl/vcl/vcl_config_compiler.h.in (see http://641blog.blogspot.co.at/2012/05/problems-with-itk-vxl-and-g-461.html)
   * locate line `//#define VCL_CAN_STATIC_CONST_INIT_INT 0 /* not allowed */` and uncomment
   * locate line `//#define VCL_CAN_STATIC_CONST_INIT_FLOAT 0 /* not allowed */` and uncomment
@@ -99,16 +100,20 @@ This describes how to build open_iA on Ubuntu Linux
 
 ## fftw
 * download latest version from fftw.org (e.g. 3.3.4, http://www.fftw.org/fftw-3.3.4.tar.gz) to `/workspace`, open command line there
-* extract: `tar xf fftw-3.3.4.tar.gz`
-* enter directory: `cd fftw-3.3.4`
-* `./configure`
-* `make`
+* extract: `$ tar xf fftw-3.3.4.tar.gz`
+* remove archive `$ rm fftw-3.3.4.tar.gz`
+* enter directory: `$ cd fftw-3.3.4`
+* `$ ./configure`
+* `$ make`
 
 ## RTK
-* download from www.openrtk.org to `/workspace/rtk/` (e.g. v1.1.0 from https://github.com/SimonRit/RTK/archive/v1.1.0.zip)
+* download from www.openrtk.org (e.g. [v1.1.0](https://github.com/SimonRit/RTK/archive/v1.1.0.zip) to `/workspace/rtk/`, open command line there
+* extract: `$ unzip v1.1.0.zip`
+* `$ mv RTK-1.1.0 src-1.1.0`
+* remove archive: `$ rm RTK-1.1.0.zip`
 * Open CMake GUI and set:
-  * source: `/workspace/rtk/src`
-  * binary: `/workspace/rtk/bin-1.0`
+  * source: `/workspace/rtk/src-1.1.0`
+  * binary: `/workspace/rtk/bin-1.1.0`
   * Click on the ''Configure'' button. A window will pop up. Please then chose the build system you want to use (typically this will be "Eclipse CDT4 - Unix Makefiles"), then press "Finish" button.
   * There will be errors. Set the following settings:
   * set ITK_DIR to `/workspace/itk/bin-4.8.0`
@@ -120,20 +125,19 @@ This describes how to build open_iA on Ubuntu Linux
   * add `-std=c++11` to CMAKE_CXX_FLAGS
   * Generate. There should be no more errors.
 * Open a command line and go to /workspace/rtk/bin-1.0
-* build: `make -j 8`
+* build: `$ make -j 8`
 
 ## eigen
 * optional)
-* download latest version from http://eigen.tuxfamily.org (e.g. 3.2.5, http://bitbucket.org/eigen/eigen/get/3.2.5.tar.bz2) to `/workspace</workspace>, open command line there
-* extract: `tar xf eigen-eigen-bdd17ee3b1b3.tar.bz2`
-* `mv eigen-eigen-bdd17ee3b1b3 eigen-3.2.5`
+* download latest version from http://eigen.tuxfamily.org (e.g. 3.2.5, http://bitbucket.org/eigen/eigen/get/3.2.5.tar.bz2) to `/workspace/` open command line there
+* extract: `$ tar xf eigen-eigen-bdd17ee3b1b3.tar.bz2`
+* `$ mv eigen-eigen-bdd17ee3b1b3 eigen-3.2.5`
 * no build required, eigen is a header-only library
 
 # Build iAnalyse
 
-* Open a terminal window, type:
-*: `cd /workspace/iAnalyse`
-* Clone the iAnalyse project: `git clone http://git.3dct.at/git/iAnalyseSrc.git`
+* Open a terminal window, type: `$ cd /workspace/iAnalyse`
+* Clone the iAnalyse project: `$ git clone http://git.3dct.at/git/iAnalyseSrc.git`
 * Open CMake GUI and set:
   * source: `/workspace/iAnalyse/src`
   * binaries: `/workspace/iAnalyse/bin`
