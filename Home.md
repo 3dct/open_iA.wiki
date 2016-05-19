@@ -1,10 +1,11 @@
 Welcome to the homepage of open_iA, a tool for the visual analysis and processing of volumetric datasets, with a focus on industrial datasets.
 
-# Download and Installation
+# Source and building
 
-If you are interested in trying open_iA, you best grab [the pre-built binaries](/releases/open_iA.exe).
-They come in the form of a binary installer.
-After installation has finished, you can start the main program by selecting "open_iA" from the start menu.
+You need to build open_iA from the sources provided here.
+We provide descriptions for this procedure under [[Windows Build|Windows using Visual Studio 2015]], as well as under [[Linux Build|Linux using g++].
+
+We do not provide pre-built binaries at the moment.
 
 # Structure
 
