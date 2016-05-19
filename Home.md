@@ -3,7 +3,7 @@ Welcome to the homepage of open_iA, a tool for the visual analysis and processin
 # Source and building
 
 You need to build open_iA from the sources provided here.
-We provide descriptions for this procedure under [[Windows using Visual Studio 2015|Windows Build]], as well as under [[Linux using g++|Linux Build|]].
+We provide descriptions for this procedure under [[Windows using Visual Studio 2015|Windows Build]], as well as under [[Ubuntu Linux using g++|Linux Build]].
 
 We do not provide pre-built binaries at the moment.
 
