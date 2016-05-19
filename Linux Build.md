@@ -1,0 +1,147 @@
+This describes how to build open_iA on Ubuntu Linux
+
+# Prerequisites
+* git
+* cmake (>= 3.0)
+* OpenCL SDK
+* Qt (> 5.0)
+* VTK (>= 6.0)
+* ITK (>= 4.5)
+
+## git
+* Open a terminal and type: `sudo apt-get install git`
+
+## CMake
+* Open a terminal and type: `sudo apt-get install cmake-qt-gui`
+* Note: On ubuntu 14.04, you need install it from a custom ppa to get recent versions, see http://askubuntu.com/a/610352
+
+## OpenCL SDK
+* either Nvidia GPU Computing SDK or AMD OpenCL SDK
+* install e.g. into `/opt/AMDAPP`
+
+## Qt
+* install build dependencies: `$ sudo apt-get build-dep qt5-default`
+* find latest 5.x release archive from https://download.qt.io/official_releases/qt/ (e.g. https://download.qt.io/official_releases/qt/5.5/5.5.0/single/qt-everywhere-opensource-src-5.5.0.tar.xz for release 5.5.0)
+* download archive to `/workspace/qt` and open terminal there (we use the version 5.5.0 here, adapt that to the actual version you are using)
+* extract: `tar xf qt-everywhere-opensource-src-5.5.0.tar.xz`
+* `mv qt-everywhere-opensource-src-5.5.0 src-5.5.0`
+* `rm archive qt-everywhere-opensource-src-5.5.0.tar.xz`
+* `cd src-5.5.0`
+* we don't need webkit & webengine: `rm -r qtwebkit qtwebkit-examples qtwebengine`
+* create separate bin directory for out-of-source build: `cd .. && mkdir bin-5.5.0 && cd bin-5.5.0`
+* configure: `../src-5.x/configure -developer-build -opensource -confirm-license -nomake examples -nomake tests -c++11`
+* build: `$ make` (to build in parallel on e.g. 8 cores, use `make -j 8` instead)
+* Optionally, to conserve disk space, you can delete some intermediate build files:
+**`$ find . -type d -and -name '.o' | xargs rm -r`
+**`$ rm qtbase/qmake/*.o`
+**`$ find qtbase/config.tests/ -name '*.o' -delete`
+**`$ find . -type d -name '.pch' | xargs rm -r`
+** That should shrink down the binary directory from ~7.6GB to 1.2GB while still retaining all files needed when using this build for iAnalyse. The only downside here is that future builds would be a full build again (but if you e.g. reconfigure it is recommended to build into a new or cleaned out directory anyway).
+
+## VTK
+* find latest release archive tar.gz (e.g. 6.3.0: http://www.vtk.org/files/release/6.3/VTK-6.3.0.tar.gz )
+* download archive to `/workspace/vtk` and open terminal there (we use the version 6.3.0 here, adapt that to the actual version you are using)
+* extract: `tar xf VTK-6.3.0.tar.gz`
+* `mv VTK-6.3.0 src-6.3.0`
+* remove archive: `rm VTK-6.3.0.tar.gz`
+* Open CMake GUI and set:
+** source: `/workspace/vtk/src-6.3.0`
+** binaries: `/workspace/vtk/bin-6.3.0`
+** Make sure that the option ''Advanced'' is ticked
+** Then click on the ''Configure'' button. A window will pop up. Please then chose the build system you want to use (typically this will be "Eclipse CDT4 - Unix Makefiles"), then press "Finish" button.
+** After the first configure run, set the following configuration:
+** enable VTK_Group_Rendering
+** enable VTK_USE_64BIT_IDS
+** enable Module_vtkGUISupportQt
+** enable Module_vtkGUISupportQtOpenGL
+** enable Module_vtkRenderingQt
+** enable Module_vtkViewsQt
+** add `-std=c++11` to CMAKE_CXX_FLAGS
+** press ''Configure'' again.
+** Set VTK_Qt_VERSION to 5
+** set QT_QMAKE_EXECUTABLE to `/workspace/qt/bin-5.5.0/qtbase/bin/qmake`
+** Configure again, then make sure the Qt directory have been recognized, or set accordingly, e.g.
+*** Qt5_DIR `/workspace/qt/bin-5.5.0/qtbase/lib/cmake/Qt5`
+** Generate. There should be no more errors.
+* Open a command line and go to /workspace/vtk/bin-6.3.0
+* build: `make -j 8`
+
+## ITK
+* find latest 4.x release archive tar.gz or tar.xz from itk.org (e.g. 4.8.0: http://downloads.sourceforge.net/project/itk/itk/4.8/InsightToolkit-4.8.0.tar.xz?r=&ts=1442333527)
+* download archive to `/workspace/itk` and open terminal there (we use the version 4.8.0 here, adapt that to the actual version you are using)
+* extract: `tar xf InsightToolkit-4.8.0.tar.xz`
+* `mv InsightToolkit-4.8.0 src-4.8.0`
+* remove archive: `rm InsightToolkit-4.8.0.tar.xz`
+* edit file Modules/ThirdParty/VNL/src/vxl/vcl/vcl_config_compiler.h.in (see http://641blog.blogspot.co.at/2012/05/problems-with-itk-vxl-and-g-461.html)
+** locate line `//#define VCL_CAN_STATIC_CONST_INIT_INT 0 /* not allowed */` and uncomment
+** locate line `//#define VCL_CAN_STATIC_CONST_INIT_FLOAT 0 /* not allowed */` and uncomment
+* Open CMake GUI and set:
+** source: `/workspace/itk/src-4.8.0`
+** binaries: `/workspace/itk/bin-4.8.0`
+** Click on the ''Configure'' button. A window will pop up. Please then chose the build system you want to use (typically this will be "Eclipse CDT4 - Unix Makefiles"), then press "Finish" button.
+** After the first configure run, set the following configuration:
+** enable BUILD_SHARED_LIBS 
+** disable BUILD_EXAMPLES
+** disable BUILD_TESTING
+** enable ITK_USE_64BITS_IDS
+** enable ITK_USE_GPU
+** enable Module_ITKReview
+** enable Module_ITKVtkGlue
+** enable VCL_INCLUDE_CXX_0X
+** add `-std=c++11` to CMAKE_CXX_FLAGS
+** In case you later want to build the Microscopy module of iAnalyse, enable Module_SCIFIO (note that including this module might have side effects, such as not being able to run the executable on another machine, see the CMake warning when building with ITK with SCIFIO enabled).
+** Configure, OpenCL will probably be missed
+** add reference to your OpenCL SDK via OPENCL_INCLUDE_DIRS and OPENCL_LIBRARIES (in _LIBRARIES, reference libOpenCL.so)
+** Configure again, either VTK will be found automatically or you have to set the VTK_DIR:
+** VTK_DIR: `/workspace/vtk/bin-6.3.0`
+** Generate. There should be no more errors.
+* Open a command line and go to /workspace/itk/bin-4.8.0
+* build: `make -j 8`
+
+## fftw
+* download latest version from fftw.org (e.g. 3.3.4, http://www.fftw.org/fftw-3.3.4.tar.gz) to `/workspace`, open command line there
+* extract: `tar xf fftw-3.3.4.tar.gz`
+* enter directory: `cd fftw-3.3.4`
+* `./configure`
+* `make`
+
+## RTK
+* download from www.openrtk.org to `/workspace/rtk/` (e.g. v1.1.0 from https://github.com/SimonRit/RTK/archive/v1.1.0.zip)
+* Open CMake GUI and set:
+** source: `/workspace/rtk/src`
+** binary: `/workspace/rtk/bin-1.0`
+** Click on the ''Configure'' button. A window will pop up. Please then chose the build system you want to use (typically this will be "Eclipse CDT4 - Unix Makefiles"), then press "Finish" button.
+** There will be errors. Set the following settings:
+** set ITK_DIR to `/workspace/itk/bin-4.8.0`
+** disable BUILD_APPLICATIONS
+** disable BUILD_EXAMPLES
+** enable BUILD_SHARED_LIBS
+** disable RTK_USE_CUDA
+** disable RTK_USE_OPENCL
+** add `-std=c++11` to CMAKE_CXX_FLAGS
+** Generate. There should be no more errors.
+* Open a command line and go to /workspace/rtk/bin-1.0
+* build: `make -j 8`
+
+## eigen
+* optional)
+* download latest version from http://eigen.tuxfamily.org (e.g. 3.2.5, http://bitbucket.org/eigen/eigen/get/3.2.5.tar.bz2) to `/workspace</workspace>, open command line there
+* extract: `tar xf eigen-eigen-bdd17ee3b1b3.tar.bz2`
+* `mv eigen-eigen-bdd17ee3b1b3 eigen-3.2.5`
+* no build required, eigen is a header-only library
+
+# Build iAnalyse
+
+* Open a terminal window, type:
+*: `cd /workspace/iAnalyse`
+* Clone the iAnalyse project: `git clone http://git.3dct.at/git/iAnalyseSrc.git`
+* Open CMake GUI and set:
+** source: `/workspace/iAnalyse/src`
+** binaries: `/workspace/iAnalyse/bin`
+** Make sure that the option ''Advanced'' is ticked
+** Then click on the ''Configure'' button. A window will pop up. Please then chose the build system you want to use (typically this will be "Eclipse CDT4 - Unix Makefiles"), then press "Finish" button.
+** After the first configure run, there will be errors. Set the following configuration:
+** ITKDir: /workspace/ITK/bin-4.8.0`
+** CMAKE_EXE_LINKER_FLAGS: add `-fopenmp` (to enable OpenMP)
+** CMAKE_CXX_FLAGS: add `-std=c++11`
+** set CMAKE_BUILD_TYPE to Release or Debug according to your needs. (default value is "Debug").
