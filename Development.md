@@ -5,7 +5,7 @@ Here's a short tutorial on writing your own simple module:
 
 1. Create a new folder in the `modules` subdirectory with the name of your module. Here we will use the name "Test"
 2. In that new subdirectory, the creation of several new files is required:
-  * `Dependencies.cmake` with the following content:
+  * Dependencies.cmake with the following content:
 
     ```
     # Modules which are used by the given module
@@ -26,7 +26,7 @@ Here's a short tutorial on writing your own simple module:
     ```
 
     As you can see, all depency lists are empty, meaning our module doesn't have any dependencies (yet, you can add them later should the need arise).
-  * `CMakeLists.txt`:
+  * CMakeLists.txt:
 
     ```
     SET( MODULE_DESCRIPTION_OUT
@@ -36,8 +36,8 @@ Here's a short tutorial on writing your own simple module:
     SET( MODULE_DEFAULT_OPTION_VALUE_OUT OFF  PARENT_SCOPE)
     ```
 
-  This file specifies a description of the module (line 2) and whether or not the module should be enabled or disabled by default (line 5, here we set it to disabled through "OFF").
- * A module interface `iATestModuleInterface.h`:
+    This file specifies a description of the module (line 2) and whether or not the module should be enabled or disabled by default (line 5, here we set it to disabled through "OFF").
+ * A module interface iATestModuleInterface.h:
 
     ```
     #pragma once
@@ -54,7 +54,7 @@ Here's a short tutorial on writing your own simple module:
     ```
 
     Note that the class and file need to follow the convention of being named `iA<ModuleName>ModuleInterface` (with [.h|.cpp] suffix for the files).
-  * The implementation for the module interface, `iATestModuleInterface.cpp`
+  * The implementation for the module interface, iATestModuleInterface.cpp:
 
     ```
     #include "iATestModuleInterface.h"
