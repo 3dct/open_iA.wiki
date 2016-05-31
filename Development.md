@@ -6,7 +6,7 @@ Here's a short tutorial on writing your own simple module:
 1. Create a new folder in the `modules` subdirectory with the name of your module. Here we will use the name "Test"
 2. In that new subdirectory, the creation of several new files is required:
   * `Dependencies.cmake` with the following content:
-  ```
+```
   # Modules which are used by the given module
 SET( DEPENDENCIES_MODULES
 )
@@ -22,19 +22,19 @@ SET( DEPENDENCIES_LIBRARIES
 # Toolkit directories
 SET( DEPENDENCIES_IA_TOOLKIT_DIRS
 )
-  ```
+```
   As you can see, all depency lists are empty, meaning our module doesn't have any dependencies (yet, you can add them later should the need arise).
   * `CMakeLists.txt`:
-  ````
+````
   SET( MODULE_DESCRIPTION_OUT
       "Test module description"
       PARENT_SCOPE
   )
   SET( MODULE_DEFAULT_OPTION_VALUE_OUT OFF  PARENT_SCOPE)
-  ````
+````
   This file specifies a description of the module (line 2) and whether or not the module should be enabled or disabled by default (line 5, here we set it to disabled through "OFF").
  * A module interface `iATestModuleInterface.h`:
-  ```
+```
   #pragma once
   #include "iAModuleInterface.h"
   
@@ -46,10 +46,10 @@ SET( DEPENDENCIES_IA_TOOLKIT_DIRS
   private slots:
   	void TestAction();
   };
-  ```
+```
   Note that the class and file need to follow the convention of being named `iA<ModuleName>ModuleInterface` (with [.h|.cpp] suffix for the files).
   * The implementation for the module interface, `iATestModuleInterface.cpp`
-  ```
+```
   #include "iATestModuleInterface.h"
   
   #include "mainwindow.h"
@@ -67,7 +67,7 @@ SET( DEPENDENCIES_IA_TOOLKIT_DIRS
   {
   	QMessageBox::information(m_mainWnd, "Test Module", "This is the Test Module!");
   }
-  ```
+```
 3. With these files created, open CMake, and configure open\_iA again. When it finished, you will see a new option pop up: `Module_Test`
 4. Check this option and "Generate"
 5. Build open\_iA in your preferred environment. A new shared library / dll will be created in the plugins subdirectory of the build folder.
