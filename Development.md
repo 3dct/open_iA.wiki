@@ -7,6 +7,7 @@ Here's a short tutorial on writing your own simple module:
 2. In that new subdirectory, the creation of several new files is required:
   * `Dependencies.cmake` with the following content:
 
+```
     # Modules which are used by the given module
     SET( DEPENDENCIES_MODULES
     )
@@ -22,6 +23,9 @@ Here's a short tutorial on writing your own simple module:
     # Toolkit directories
     SET( DEPENDENCIES_IA_TOOLKIT_DIRS
     )
+```
+
+
   As you can see, all depency lists are empty, meaning our module doesn't have any dependencies (yet, you can add them later should the need arise).
   * `CMakeLists.txt`:
 
