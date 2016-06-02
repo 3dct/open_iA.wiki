@@ -58,6 +58,7 @@ A leading `$` in code-formatted parts denotes commands to be executed on the she
   * enable Module_vtkRenderingQt
   * enable Module_vtkViewsQt
   * add `-std=c++11` to CMAKE_CXX_FLAGS
+  * set VTK_RENDERING_BACKEND to "OpenGL2"
   * press ''Configure'' again.
   * Set VTK_Qt_VERSION to 5
   * set QT_QMAKE_EXECUTABLE to `/workspace/qt/bin-5.5.0/qtbase/bin/qmake`
