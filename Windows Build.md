@@ -100,6 +100,7 @@ When using downloaded source zip:
 * Cmake options that need to be disabled:
   * BUILD_TESTING
   * BUILD_EXAMPLES
+* Set VTK_RENDERING_BACKEND to "OpenGL2"
 * Run Configure again
 * Set VTK_Qt_VERSION to 5
 * If asked for Qt5 directories, enter, e.g. for Widgets: `<Qt-bin-dir>/qtbase/lib/cmake/Qt5Widgets`
