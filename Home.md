@@ -10,11 +10,9 @@ We do not provide pre-built binaries at the moment.
 
 # Structure
 
-open\_iA is an industrial volume analysis tool. The [[Core]] provides some basic tools for displaying volumetric datasets.
-
-In addition, several [[Filters]] are included which allow to perform several image processing and analysis tasks.
-
-Specialized [[Tools]] provide support for specific scenarios.
+* The [[Core]] provides some basic tools for displaying volumetric datasets.
+* Some [[Filters]], implemented in Modules, are included which allow to perform several image processing and analysis tasks.
+* [[Tools]] provide analysis support for specific scenarios.
 
 # Development and Contributing
 
