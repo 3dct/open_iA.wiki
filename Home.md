@@ -24,3 +24,4 @@ We also highly welcome improvements to the core libraries, ideally in the form o
 
 open\_iA is released under the GPL v3 license. See also the LICENSE file in this repository.
 open\_iA uses several libraries and other documents. See [[Attribution]] for a list of sources.
+
