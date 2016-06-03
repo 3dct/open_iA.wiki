@@ -1,10 +1,21 @@
-open_iA is a volume dataset analysis tool, targeted at analysing industrial volumetric datasets.
-At its core it provides functionality for loading and displaying a large collection file formats, with a focus on formats used in the industrial area.
+The core of open\_iA provides functionality for loading and displaying volumetric datasets.
 
-For more detailed analysis, it allows on the one hand to apply a large collection of filters to any volume dataset,
-and on the other hand it is a platform for task-specific tools.
+Supported file formats include:
+* Meta Image (vtk / itk)
+* .raw files
+* DICOM
+* .png/.tiff/.bmp images and stacks of such images
 
-The available filters in open_iA include [[segmentation]], [[smoothing]], [[fusion]] and [[morphology]] operations.
-Some are using ITK or VTK toolkits, ome others we implemented ourselvels.
+An image is loaded into a child window of the program's main window.
+The main functionality of the core is to provide a 3D volumet rendering view for all loaded images, as well as axis-aligned slice views of a volumetric dataset.
+Several display options for slicer and 3D renderer are available through the "S" and "R" settings buttons in the lower 
+In addition, open\_iA provides a view for showing the image histogram, in which also the transfer function used for display in the slicer views and the 3D renderer is configured.
+A profile plot view shows the image intensity along a selected profile line.
 
-The task-specific modules are described in the [[Tools]] section.
+open\_iA is using dock widgets for all of the views available for a child window.
+You can enable or disable any of the views through the right-click-menu of any view's title bar.
+
+open\_iA can be [[extended through modules|Development]].
+A collection of default modules is included in open\_iA.
+Such modules can provide [[Filters]] for Image processing tasks,
+while task-centric modules are provided in modules providing [[Tools]].
