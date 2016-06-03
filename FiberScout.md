@@ -1,0 +1,3 @@
+Publication:
+
+Johannes Weissenböck, Artem Amirkhanov, Weimin Li, Andreas Reh, Artem Amirkhanov, Eduard Gröller, Johann Kastner, Christoph Heinzl: "FiberScout: An Interactive Tool for Exploring and Analyzing Fiber Reinforced Polymers", 2014 IEEE Pacific Visualization Symposium, Yokohama, 2014, pp. 153-160.
