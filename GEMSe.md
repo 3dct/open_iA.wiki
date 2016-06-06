@@ -28,3 +28,5 @@ Before sampling can be started, all information channels need to be loaded in op
 
 ## Analysis
 When sampling is done, the result exploration interface will be shown. Also, the Sampler stores all output to the specified output directory, so that you can easily load previously calculated samplings at a later point in time.
+
+A precalculated demo dataset will be available soon
