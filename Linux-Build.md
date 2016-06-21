@@ -22,15 +22,15 @@ A leading `$` in code-formatted parts denotes commands to be executed on the she
 
 ## Qt
 * Install build dependencies: `$ sudo apt-get build-dep qt5-default`
-* Find latest 5.x release archive from https://download.qt.io/official_releases/qt/ (e.g. http://download.qt.io/official_releases/qt/5.7/5.7.0/single/qt-everywhere-opensource-src-5.7.0.tar.gz for release 5.7.0)
-* Download archive to e.g. `/workspace/qt` and open terminal there (we use the version 5.7.0 here, adapt that to the actual version you are using)
-* Extract: `$ tar xf qt-everywhere-opensource-src-5.7.0.tar.xz`
-* `$ mv qt-everywhere-opensource-src-5.7.0 src-5.7.0`
-* Remove archive: `$ rm qt-everywhere-opensource-src-5.7.0.tar.xz`
-* `$ cd src-5.7.0`
+* Find latest 5.x release archive (note: 5.7.0 doesn't seem to work at the moment for vtk; the vtk build complains about missing QtUiPlugin) - from https://download.qt.io/official_releases/qt/ (e.g. http://download.qt.io/official_releases/qt/5.6/5.6.1-1/single/qt-everywhere-opensource-src-5.6.1-1.tar.xz for release 5.6.1-1)
+* Download archive to e.g. `/workspace/qt` and open terminal there (we use the version 5.6.1 here, adapt that to the actual version you are using)
+* Extract: `$ tar xf qt-everywhere-opensource-src-5.6.1-1.tar.xz`
+* `$ mv qt-everywhere-opensource-src-5.6.1-1 src-5.6.1`
+* Remove archive: `$ rm qt-everywhere-opensource-src-5.6.1-1.tar.xz`
+* `$ cd src-5.6.1`
 * We don't need webengine: `$ rm -r qtwebengine`
-* Create separate bin directory for out-of-source build: `$ cd .. && mkdir bin-5.7.0 && cd bin-5.7.0`
-* Configure: `$ ../src-5.7.0/configure -developer-build -opensource -confirm-license -nomake examples -nomake tests`
+* Create separate bin directory for out-of-source build: `$ cd .. && mkdir bin-5.6.1 && cd bin-5.6.1`
+* Configure: `$ ../src-5.6.1/configure -developer-build -opensource -confirm-license -nomake examples -nomake tests`
 * Build: `$ make` (to build in parallel on e.g. 8 cores, use `make -j 8` instead)
 * Optionally, to conserve disk space, you can delete some intermediate build files:
 	* `$ find . -type d -and -name '.obj' | xargs rm -r`
@@ -63,9 +63,9 @@ A leading `$` in code-formatted parts denotes commands to be executed on the she
 	* Set VTK_RENDERING_BACKEND to "OpenGL2"
 	* Press "Configure" again.
 		* Set VTK_Qt_VERSION to 5
-		* set QT_QMAKE_EXECUTABLE to `/workspace/qt/bin-5.7.0/qtbase/bin/qmake`
+		* set QT_QMAKE_EXECUTABLE to `/workspace/qt/bin-5.6.1/qtbase/bin/qmake`
 	* Configure again
-	* Make sure the Qt directory have been recognized properly; if not (error in red font in log or set accordingly, e.g. Qt5_DIR `/workspace/qt/bin-5.7.0/qtbase/lib/cmake/Qt5`, and configure again 
+	* Make sure the Qt directory have been recognized properly; if not (error in red font in log or set accordingly, e.g. Qt5_DIR `/workspace/qt/bin-5.6.1/qtbase/lib/cmake/Qt5`, and configure again 
 	* Generate. There should be no more errors.
 * Open a command line and go to /workspace/vtk/bin-7.0.0
 * Build: `make -j 8`
