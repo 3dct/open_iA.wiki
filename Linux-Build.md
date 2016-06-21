@@ -46,23 +46,26 @@ A leading `$` in code-formatted parts denotes commands to be executed on the she
 * `$ mv VTK-7.0.0 src-7.0.0`
 * Remove archive: `$ rm VTK-7.0.0.tar.gz`
 * Open CMake GUI and set:
-	* source: `/workspace/vtk/src-7.0.0`
-	* binaries: `/workspace/vtk/bin-7.0.0`
-	* Make sure that the option ''Advanced'' is ticked
-	* Then click on the ''Configure'' button. A window will pop up. Please then chose the build system you want to use (typically this will be "Eclipse CDT4 - Unix Makefiles"), then press "Finish" button.
+	* Generator: "[any] Unix Makefiles" (choose your preferred IDE under [any], or choose the one without prefix for just-command-line builds), and leave "Use default native compilers" checked
+	* Source: `/workspace/vtk/src-7.0.0`
+	* Binaries: `/workspace/vtk/bin-7.0.0`
+	* Make sure that the option "Advanced" is ticked
+	* Then click on the "Configure" button. A window will pop up. Please then chose the build system you want to use (typically this will be "Eclipse CDT4 - Unix Makefiles"), then press "Finish" button.
 	* After the first configure run, set the following configuration:
-	* enable VTK_Group_Rendering
-	* enable VTK_USE_64BIT_IDS
-	* enable Module_vtkGUISupportQt
-	* enable Module_vtkGUISupportQtOpenGL
-	* enable Module_vtkRenderingQt
-	* enable Module_vtkViewsQt
-	* add `-std=c++11` to CMAKE_CXX_FLAGS
-	* set VTK_RENDERING_BACKEND to "OpenGL2"
-	* press ''Configure'' again.
-	* Set VTK_Qt_VERSION to 5
-	* set QT_QMAKE_EXECUTABLE to `/workspace/qt/bin-5.7.0/qtbase/bin/qmake`
-	* Configure again, then make sure the Qt directory have been recognized, or set accordingly, e.g. Qt5_DIR `/workspace/qt/bin-5.7.0/qtbase/lib/cmake/Qt5`
+	* Enable:
+		- VTK_Group_Rendering
+		- VTK_USE_64BIT_IDS
+		- Module_vtkGUISupportQt
+		- Module_vtkGUISupportQtOpenGL
+		- Module_vtkRenderingQt
+		- Module_vtkViewsQt
+	* Add `-std=c++11` to CMAKE_CXX_FLAGS
+	* Set VTK_RENDERING_BACKEND to "OpenGL2"
+	* Press "Configure" again.
+		* Set VTK_Qt_VERSION to 5
+		* set QT_QMAKE_EXECUTABLE to `/workspace/qt/bin-5.7.0/qtbase/bin/qmake`
+	* Configure again
+	* Make sure the Qt directory have been recognized properly; if not (error in red font in log or set accordingly, e.g. Qt5_DIR `/workspace/qt/bin-5.7.0/qtbase/lib/cmake/Qt5`, and configure again 
 	* Generate. There should be no more errors.
 * Open a command line and go to /workspace/vtk/bin-7.0.0
 * Build: `make -j 8`
@@ -74,24 +77,24 @@ A leading `$` in code-formatted parts denotes commands to be executed on the she
 * `$ mv InsightToolkit-4.10.0 src-4.10.0`
 * Remove archive: `$ rm InsightToolkit-4.10.0.tar.xz`
 * Edit file Modules/ThirdParty/VNL/src/vxl/vcl/vcl_config_compiler.h.in (see http://641blog.blogspot.co.at/2012/05/problems-with-itk-vxl-and-g-461.html)
-	* locate line `//#define VCL_CAN_STATIC_CONST_INIT_INT 0 /* not allowed */` and uncomment
-	* locate line `//#define VCL_CAN_STATIC_CONST_INIT_FLOAT 0 /* not allowed */` and uncomment
+	* Locate line `//#define VCL_CAN_STATIC_CONST_INIT_INT 0 /* not allowed */` and uncomment
+	* Locate line `//#define VCL_CAN_STATIC_CONST_INIT_FLOAT 0 /* not allowed */` and uncomment
 * Open CMake GUI and set:
-	* source: `/workspace/itk/src-4.10.0`
-	* binaries: `/workspace/itk/bin-4.10.0`
-	* Click on the ''Configure'' button. A window will pop up. Please then chose the build system you want to use (typically this will be "Eclipse CDT4 - Unix Makefiles"), then press "Finish" button.
+	* Source: `/workspace/itk/src-4.10.0`
+	* Binaries: `/workspace/itk/bin-4.10.0`
+	* Click on the "Configure" button. A window will pop up. Please then chose the build system you want to use (typically this will be "Eclipse CDT4 - Unix Makefiles"), then press "Finish" button.
 	* After the first configure run, set the following configuration:
-	* enable:
+	* Enable:
 		- BUILD_SHARED_LIBS
 		- ITK_USE_GPU
 		- ITK_USE_64BITS_IDS
 		- Module_ITKReview
 		- Module_ITKVtkGlue
 		- VCL_INCLUDE_CXX_0X
-	* disable:
+	* Disable:
 		- BUILD_EXAMPLES
 		- BUILD_TESTING
-	* add `-std=c++11` to CMAKE_CXX_FLAGS
+	* Add `-std=c++11` to CMAKE_CXX_FLAGS
 	* In case you later want to build the Microscopy module of open\_iA, enable Module_SCIFIO (note that including this module might have side effects, such as not being able to run the executable on another machine, see the CMake warning when building with ITK with SCIFIO enabled).
 	* Configure, OpenCL will probably be missed
 	* add reference to your OpenCL SDK via OPENCL_INCLUDE_DIRS and OPENCL_LIBRARIES (in _LIBRARIES, reference libOpenCL.so)
@@ -115,17 +118,19 @@ A leading `$` in code-formatted parts denotes commands to be executed on the she
 * `$ mv RTK-1.2.0 src-1.2.0`
 * Remove archive: `$ rm RTK-1.2.0.zip`
 * Open CMake GUI and set:
-	* source: `/workspace/rtk/src-1.2.0`
-	* binary: `/workspace/rtk/bin-1.2.0`
-	* Click on the ''Configure'' button. A window will pop up. Please then chose the build system you want to use (typically this will be "Eclipse CDT4 - Unix Makefiles"), then press "Finish" button.
+	* Source: `/workspace/rtk/src-1.2.0`
+	* Binaries: `/workspace/rtk/bin-1.2.0`
+	* Click on the "Configure" button. A window will pop up. Please then chose the build system you want to use (typically this will be "Eclipse CDT4 - Unix Makefiles"), then press "Finish" button.
 	* There will be errors. Set the following settings:
 	* set ITK_DIR to `/workspace/itk/bin-4.10.0`
-	* disable BUILD_APPLICATIONS
-	* disable BUILD_EXAMPLES
-	* enable BUILD_SHARED_LIBS
-	* disable RTK_USE_CUDA
-	* disable RTK_USE_OPENCL
-	* add `-std=c++11` to CMAKE_CXX_FLAGS
+	* Enable:
+		- BUILD_SHARED_LIBS
+	* Disable:
+		- BUILD_APPLICATIONS
+		- BUILD_EXAMPLES
+		- RTK_USE_CUDA
+		- RTK_USE_OPENCL
+	* Add `-std=c++11` to CMAKE_CXX_FLAGS
 	* Generate. There should be no more errors.
 * Open a command line and navigate to the binary directory: `$ cd /workspace/rtk/bin-1.0`
 * Build: `$ make -j 8`
@@ -142,10 +147,10 @@ A leading `$` in code-formatted parts denotes commands to be executed on the she
 * Open a terminal window, type: `$ cd /workspace/open_iA`
 * Clone the open_iA project: `$ git clone https://github.com/3dct/open_iA.git`
 * Open CMake GUI and set:
-	* source: `/workspace/open_iA/src`
-	* binaries: `/workspace/open_iA/bin`
-	* Make sure that the option ''Advanced'' is ticked
-	* Then click on the ''Configure'' button. A window will pop up. Please then chose the build system you want to use (typically this will be "Eclipse CDT4 - Unix Makefiles"), then press "Finish" button.
+	* Source: `/workspace/open_iA/src`
+	* Binaries: `/workspace/open_iA/bin`
+	* Make sure that the option "Advanced" is ticked
+	* Then click on the "Configure" button. A window will pop up. Please then chose the build system you want to use (typically this will be "Eclipse CDT4 - Unix Makefiles"), then press "Finish" button.
 	* After the first configure run, there will be errors. Set the following configuration:
 	* Set ITKDir: /workspace/ITK/bin-4.10.0`
 	* CMAKE_EXE_LINKER_FLAGS: add `-fopenmp` (to enable OpenMP)
