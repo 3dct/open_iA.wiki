@@ -33,10 +33,10 @@ A leading `$` in code-formatted parts denotes commands to be executed on the she
 * Configure: `$ ../src-5.7.0/configure -developer-build -opensource -confirm-license -nomake examples -nomake tests`
 * Build: `$ make` (to build in parallel on e.g. 8 cores, use `make -j 8` instead)
 * Optionally, to conserve disk space, you can delete some intermediate build files:
-*`$ find . -type d -and -name '.o' | xargs rm -r`
-	*`$ rm qtbase/qmake/*.o`
-	*`$ find qtbase/config.tests/ -name '*.o' -delete`
-	*`$ find . -type d -name '.pch' | xargs rm -r`
+	* `$ find . -type d -and -name '.o' | xargs rm -r`
+	* `$ rm qtbase/qmake/*.o`
+	* `$ find qtbase/config.tests/ -name '*.o' -delete`
+	* `$ find . -type d -name '.pch' | xargs rm -r`
 	* That should shrink down the binary directory from ~7.6GB to 1.2GB while still retaining all files needed when using this build for open\_iA. The only downside here is that future builds would be a full build again (but if you e.g. reconfigure it is recommended to build into a new or cleaned out directory anyway).
 
 ## VTK
