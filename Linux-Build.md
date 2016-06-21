@@ -33,7 +33,7 @@ A leading `$` in code-formatted parts denotes commands to be executed on the she
 * Configure: `$ ../src-5.7.0/configure -developer-build -opensource -confirm-license -nomake examples -nomake tests`
 * Build: `$ make` (to build in parallel on e.g. 8 cores, use `make -j 8` instead)
 * Optionally, to conserve disk space, you can delete some intermediate build files:
-	* `$ find . -type d -and -name '.o' | xargs rm -r`
+	* `$ find . -type d -and -name '.obj' | xargs rm -r`
 	* `$ rm qtbase/qmake/*.o`
 	* `$ find qtbase/config.tests/ -name '*.o' -delete`
 	* `$ find . -type d -name '.pch' | xargs rm -r`
