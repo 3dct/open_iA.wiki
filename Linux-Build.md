@@ -25,7 +25,7 @@ A leading `$` in code-formatted parts denotes commands to be executed on the she
 * Find latest 5.x release archive (note: 5.7.0 doesn't seem to work at the moment for vtk; the vtk build complains about missing QtUiPlugin) - from https://download.qt.io/official_releases/qt/ (e.g. http://download.qt.io/official_releases/qt/5.6/5.6.1-1/single/qt-everywhere-opensource-src-5.6.1-1.tar.xz for release 5.6.1-1)
 * Download archive to e.g. `/workspace/qt` and open terminal there (we use the version 5.6.1 here, adapt that to the actual version you are using)
 * Extract: `$ tar xf qt-everywhere-opensource-src-5.6.1-1.tar.xz`
-* `$ mv qt-everywhere-opensource-src-5.6.1-1 src-5.6.1`
+* `$ mv qt-everywhere-opensource-src-5.6.1 src-5.6.1`
 * Remove archive: `$ rm qt-everywhere-opensource-src-5.6.1-1.tar.xz`
 * `$ cd src-5.6.1`
 * We don't need webengine: `$ rm -r qtwebengine`
