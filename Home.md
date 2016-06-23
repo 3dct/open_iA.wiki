@@ -20,6 +20,10 @@ open\_iA is intended as a framework for research prototypes and tools. In our [[
 
 We also highly welcome improvements to the core libraries, ideally in the form of pull requests.
 
+# References
+
+If you use any of the tools included in open\_iA for your research, we would appreciate if you cite the according paper as mentioned in the [[Tools]] section.
+
 # License
 
 open\_iA is released under the GPL v3 license. See also the LICENSE file in this repository.
