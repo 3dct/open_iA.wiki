@@ -31,6 +31,10 @@ In the cpp file, includes should be sorted from application-specific to the most
 * Qt includes
 * STL & system/platform-specific includes
 
+# Include Guards / Pragma Once
+
+Since all supported compilers (Visual C++, g++) support it, the simpler `#pragma once` should be used.
+
 # Precompiled headers
 ''Note:'' This is work in progress and may not fully work.
 Enable by marking iAnalyse_USE_PRECOMPILED_HEADERS in cmake.
