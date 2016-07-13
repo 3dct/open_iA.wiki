@@ -4,6 +4,8 @@ open_iA uses the following libraries (and references them as shared dll):
 * ITK (https://itk.org), released under Apache 2.0 license
 * Qt (https://www.qt.io/), released under the GNU Lesser General Public License (LGPL).
 * fftw (http://www.fftw.org), released under the GNU General Public License (GPL)
+* libsvm (https://www.csie.ntu.edu.tw/~cjlin/libsvm/), released under the modified BSD license
+* parts of the libQxt widgets library (https://bitbucket.org/libqxt/libqxt/wiki/Home), 
 
 open_iA itself is licensed under the GNU GPL license v3.
 
