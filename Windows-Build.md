@@ -4,7 +4,7 @@ This document describes how to build open_iA and required libraries with Visual 
 * [Visual Studio 2015](https://www.visualstudio.com/downloads/download-visual-studio-vs) (Community Edition is sufficient)
 * [CMake](http://www.cmake.org/cmake/resources/software.html) (>= 3.1.x required for VS2015 generator)
 * [git](https://git-scm.com/download/win)
-* [Windows SDK](http://msdn.microsoft.com/en-us/windows/desktop/bg162891.aspx)
+* OpenCL SDK - depending on your graphics card, choose the appropriate one, e.g. AMD (), Intel (https://software.intel.com/en-us/intel-opencl) or Nvidia (https://developer.nvidia.com/cuda-downloads - yes, the CUDA SDK, even though you only need the OpenCL headers from it)
 
 ## Qt
 
@@ -51,7 +51,9 @@ $ find . -type d -name '.pch' | xargs rm -r
 
 To enable expansion of Qt types in Visual Studio debugger, you might want to install the latest Qt VS addin from here: https://visualstudiogallery.msdn.microsoft.com/c89ff880-8509-47a4-a262-e4fa07168408
 
-When trying to add an out-of-source-build via Qt5 -> Qt Options in Visual Studio, you will get the message "This qt version uses an unsupported makefile generator (used: , supported MSVC.NET, MSBUILD)".
+For versions 2010 and 2013 of Visual Studio 2015, use the Visual Studio Addin from here: https://download.qt.io/official_releases/vsaddin/.
+
+When trying to add a self-built out-of-source-build via Qt5 -> Qt Options in Visual Studio, you will get the message "This qt version uses an unsupported makefile generator (used: , supported MSVC.NET, MSBUILD)".
 To fix this:
 * Locate the "win32-msvc2015" folder, located in <qt-src-folder>/qtbase/mkspecs/
 * Copy it to <qt-bin-folder>/qtbase/mkspecs/
@@ -80,15 +82,17 @@ MAKEFILE_GENERATOR = MSBUILD
 
 ## VTK
 You again have two options:
-* Use git sources (`<nowiki>git clone http://vtk.org/VTK.git</nowiki>`, typically you will want to use the "release" branch) 
+* Use git sources (`git clone http://vtk.org/VTK.git`, typically you will want to use the "release" branch) 
 * Use latest source zip from [http://www.vtk.org/VTK/resources/software.html VTK Downloads] (recommended and described here)
 
 When using downloaded source zip:
-* Extract zip to an arbitrary location <vtk-src-dir> (e.g. C:\Tools\vtk\src-7.0.0).
-* Run CMake.
-* Specify source directory <vtk-src-dir>, and an arbitrary <vtk-bin-dir> (e.g. C:\Tools\vtk\bin-vs2015-7.0.0).
+* Extract zip to an arbitrary location <vtk-src-dir> (e.g. C:\Tools\vtk\src-7.0.0)
+* Run CMake
+* Specify source directory <vtk-src-dir>, and an arbitrary <vtk-bin-dir> (e.g. C:\Tools\vtk\bin-vs2015-7.0.0)
+* When asked, specify "Visual Studio 14 2015 Win64" as generator, leave "Use default native compilers" checked
 * Turn on advanced mode
-* Run "Configure" once
+* Press "Configure"
+* When asked, specify "Visual Studio 14 2015 Win64" as generator, leave "Use default native compilers" checked
 * CMake options that need to be enabled:
   * BUILD_SHARED_LIBS
   * VTK_Group_Rendering
@@ -109,19 +113,20 @@ When using downloaded source zip:
   * Add a new variable "CMAKE_LIBRARY_PATH", and make it point to the Windows SDK 8.1 library dir, e.g.:
   * `CMAKE_LIBRARY_PATH=C:\Program Files (x86)\Windows Kits\8.1\Lib\winv6.3\um\x64`
   * Restart CMake, then the error should be gone
-* When Configure runs through without errors, Generate.
-* Open vtk.sln in <vtk-bin-dir> in VS 2015, and build desired configuration(s) (for example Debug).
+* When Configure runs through without errors, Generate
+* Open vtk.sln in <vtk-bin-dir> in VS 2015, and build desired configuration(s) (for example Debug)
 
 ## ITK
 You again have two options:
-* Use git sources (`<nowiki>git clone http://itk.org/ITK.git</nowiki>`, typically you will want to use the "release" branch)
+* Use git sources (`git clone http://itk.org/ITK.git`, typically you will want to use the "release" branch)
 * Use latest source zip from [http://www.itk.org/ITK/resources/software.html ITK Downloads](recommended and described here)
 
 When using downloaded source zip:
 * Extract to an arbitrary location <itk-src-dir> (e.g. C:\Tools\itk\src-4.9.0)
-* Run CMake.
-* Specify source directory <itk-src-dir>, and an arbitrary <itk-bin-dir> (e.g. C:\Tools\itk\bin-vs2015-4.9.0).
-* Run "Configure" once
+* Run CMake
+* Specify source directory <itk-src-dir>, and an arbitrary <itk-bin-dir> (e.g. C:\Tools\itk\bin-vs2015-4.9.0)
+* Press "Configure"
+* When asked, specify "Visual Studio 14 2015 Win64" as generator, leave "Use default native compilers" checked
 * Cmake options that need to be enabled:
   * BUILD_SHARED_LIBS 
   * ITK_USE_64BITS_IDS
@@ -135,7 +140,7 @@ When using downloaded source zip:
 * Configure. It will result in an error regarding missing VTK
 * Set VTK_DIR to your <vtk-bin-dir>
 * Configure again. It should run through without errors
-* Generate.
+* Generate
 * Open itk.sln in <itk-bin-dir> in VS 2015, and build desired configuration(s) (for example Debug).
 
 ## RTK
@@ -147,10 +152,11 @@ Again, you have two options;
 
 When using downloaded source zip:
 * Extract to an arbitrary location <rtk-src-dir> (e.g. C:\Tools\rtk\src-1.2.0)
-* Run CMake.
-* Specify source directory <rtk-src-dir>, and an arbitrary <rtk-bin-dir> (e.g. C:\Tools\rtk\bin-vs2015-1.2.0).
-* Configure. It will result in an error regarding missing ITK
-* Set ITK_DIR to your <itk-bin-dir>
+* Run CMake
+* Specify source directory <rtk-src-dir>, and an arbitrary <rtk-bin-dir> (e.g. C:\Tools\rtk\bin-vs2015-1.2.0)
+* Configure
+* When asked, specify "Visual Studio 14 2015 Win64" as generator, leave "Use default native compilers" checked
+* Configure will result in an error regarding missing ITK; set ITK_DIR to your <itk-bin-dir>
 * Cmake options that need to be enabled:
   * BUILD_SHARED_LIBS
   * RTK_USE_OPENCL
@@ -175,9 +181,10 @@ When using downloaded source zip:
 
 ## open_iA
 * Clone from source (https://github.com/3dct/open_iA.git) into an arbitrary source directory <open_iA-src-dir>, e.g. C:\Tools\open_iA\src
-* Run CMake.
-* Specify source directory <open_iA-src-dir>, and an arbitrary <open_iA-bin-dir> (e.g. C:\Tools\open_iA\bin-vs2015).
-* Run "Configure".
+* Run CMake
+* Specify source directory <open_iA-src-dir>, and an arbitrary <open_iA-bin-dir> (e.g. C:\Tools\open_iA\bin-vs2015)
+* Press "Configure"
+* When asked, specify "Visual Studio 14 2015 Win64" as generator, leave "Use default native compilers" checked
 * Enable those from the Module_* that you wish to have available in the solution
 * Set ITK_DIR to <itk-bin-dir>
 * Set VTK_DIR to <vtk-bin-dir>
@@ -187,7 +194,7 @@ When using downloaded source zip:
 * Enable OPENCL_USE_PLATFORM_*<YOUR_PLATFORM>*, e.g. OPENCL_USE_PLATFORM_AMD
 * Configure. It should run through without errors
 * Generate
-* Open "open_iA.sln" in <open_iA-bin-dir> in VS 2015, and build desired configuration(s) (for example Debug).
+* Open "open_iA.sln" in <open_iA-bin-dir> in VS 2015, and build desired configuration(s) (for example Debug)
 
 
 ## Troubleshooting
