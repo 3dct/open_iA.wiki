@@ -1,10 +1,10 @@
 Welcome to the homepage of open\_iA, a tool for the visual analysis and processing of volumetric datasets, with a focus on industrial datasets.
 It is developed and maintained by the Computed Tomography Research Group at the University of Applied Sciences Upper Austria, Campus Wels.
 
-# Source and building
+# Getting open\_iA
 
-You need to build open\_iA from the sources provided here.
-We provide descriptions for this procedure under [[Windows using Visual Studio 2015|Windows Build]], as well as under [[Ubuntu Linux using g++|Linux Build]].
+You need to build open\_iA from the sources provided in this repository. Use git to clone the source code from https://github.com/3dct/open_iA.git, or [download a zip file containing the sources of the latest release](https://github.com/3dct/open_iA/archive/master.zip).
+We provide descriptions for the build procedure under [[Windows using Visual Studio 2015|Windows Build]], as well as under [[Ubuntu Linux using g++|Linux Build]].
 
 We do not provide pre-built binaries at the moment.
 
