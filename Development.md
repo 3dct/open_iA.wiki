@@ -1,6 +1,8 @@
 The easiest way to start developing with open\_iA is to write your own module.
 First, make sure you have a [[working build environment set up for open_iA|Building open_iA]].
 
+It will also help to familiarize yourself with our [[Coding Guidelines]].
+
 Here's a short tutorial on writing your own simple module:
 
 1. Create a new folder in the `modules` subdirectory with the name of your module. Here we will use the name "Test"
