@@ -8,7 +8,7 @@ We provide descriptions for this procedure under [[Windows using Visual Studio 2
 
 We do not provide pre-built binaries at the moment.
 
-# Structure
+# User Guide
 
 * The [[Core]] provides some basic tools for displaying volumetric datasets.
 * Some [[Filters]], implemented in Modules, are included which allow to perform several image processing and analysis tasks.
@@ -18,7 +18,7 @@ We do not provide pre-built binaries at the moment.
 
 open\_iA is intended as a framework for research prototypes and tools. In our [[Development]] section we have started to gather information on how you can start writing your own extensions for usage from within open\_iA.
 
-We also highly welcome improvements to the core libraries, ideally in the form of pull requests.
+We also highly welcome improvements to the core libraries, ideally in the form of pull requests (see the [excellent github documentation on working with pull requests](https://help.github.com/articles/using-pull-requests/) in case you have never worked with these).
 
 # References
 
