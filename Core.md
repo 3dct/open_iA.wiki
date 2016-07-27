@@ -15,7 +15,8 @@ A profile plot view shows the image intensity along a selected profile line.
 open\_iA is using dock widgets for all of the views available for a child window.
 You can enable or disable any of the views through the right-click-menu of any view's title bar.
 
-open\_iA can be [[extended through modules|Development]].
+open\_iA can be extended through modules.
 A collection of default modules is included in open\_iA.
 Such modules can provide [[Filters]] for Image processing tasks,
 while task-centric modules are provided in modules providing [[Tools]].
+You can easily extend open\_iA by [[writing your own modules|Development]].
