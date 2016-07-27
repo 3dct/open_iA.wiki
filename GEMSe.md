@@ -14,11 +14,13 @@ Suppose you have a multi-channel image, as for example from
 
 You now want to find the most suitable segmentation, taking the information from all channels into consideration.
 The pipeline of GEMSe to achieve this consists of two steps:
+
 1. Preprocessing: Sampling the parameter space
 2. Analysis: Exploring the result and parameter space
 
 ## Preprocessing (Sampling)
-Before sampling can be started, all information channels need to be loaded in open\_iA. Each data channel is taken from an individual volume (3D image).
+Before sampling can be started, all information channels need to be loaded in open\_iA. Each data channel is taken from an individual volume (3D image):
+
 1. Open the first 3D image via File -> Open, then select Tools -> GEMSe -> GEMSe.
 2. In the opening "Modality Explorer" window, add all additional channels through the "Add" button
 3. Start the sampling by clicking the "Run" button in the "Sampling" row of the "GEMSE Control" widget
@@ -29,4 +31,4 @@ Before sampling can be started, all information channels need to be loaded in op
 ## Analysis
 When sampling is done, the result exploration interface will be shown. Also, the Sampler stores all output to the specified output directory, so that you can easily load previously calculated samplings at a later point in time.
 
-A precalculated demo dataset will be available soon
+A precalculated demo dataset will be available soon.
