@@ -4,7 +4,7 @@ This document describes how to build open_iA and required libraries with Visual 
 * [Visual Studio 2015](https://www.visualstudio.com/downloads/download-visual-studio-vs) (Community Edition is sufficient)
 * [CMake](http://www.cmake.org/cmake/resources/software.html) (>= 3.1.x required for VS2015 generator)
 * [git](https://git-scm.com/download/win)
-* OpenCL SDK - depending on your graphics card, choose the appropriate one, e.g. AMD (), Intel (https://software.intel.com/en-us/intel-opencl) or Nvidia (https://developer.nvidia.com/cuda-downloads - yes, the CUDA SDK, even though you only need the OpenCL headers from it)
+* OpenCL SDK - depending on your graphics card, choose the appropriate one, e.g. AMD (http://developer.amd.com/tools-and-sdks/opencl-zone/amd-accelerated-parallel-processing-app-sdk/), Intel (https://software.intel.com/en-us/intel-opencl) or Nvidia (https://developer.nvidia.com/cuda-downloads - yes, the CUDA SDK, even though you only need the OpenCL headers from it)
 
 ## Qt
 
