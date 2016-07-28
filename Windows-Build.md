@@ -101,6 +101,7 @@ When using downloaded source zip:
   * Module_vtkGUISupportQtOpenGL
   * Module_vtkRenderingQt
   * Module_vtkViewsQt
+* To remove legacy code and warnings, you can set VTK_LEGACY_SILENT and/or VTK_LEGACY_REMOVE.
 * Cmake options that need to be disabled:
   * BUILD_TESTING
   * BUILD_EXAMPLES
