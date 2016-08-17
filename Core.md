@@ -12,7 +12,7 @@ Several general program preferences and display options for slicer and 3D render
 
 "P" provides access to several program-wide settings such as:
 
-* Whether logs should be written to a logfile (in addition to the console window, which is automatically opening when required and where messages are always shown)
+* Whether logs should be written to a logfile (in addition to the console window, which is automatically opening when required and where messages are always shown). The name of the logfile is "debug.log", it is written to the working directory used for starting open\_iA (typically the directory where the executable resides).
 * Whether results are shown in a new window (default: yes). If this is set to not checked, processing is performed "in place", that is, the existing window is reused and its image discarded after a filter is finished.
 * How many bins the histogram uses (default: 2048).
 * The size of the magic lens (can also be adapted via Ctrl + Mouse Wheel in the slicer windows) and the magic lens frame width
