@@ -14,7 +14,9 @@ When the 3D renderer window is highlighted, some key commands are available:
 'r' resets the view, 'j' switches to joystick navigation mode, 't' to trackball navigation mode. 'a' switches to actor modification mode (that is, a single volume or polygon will be modified through the interaction), 'c' to camera modification mode (interaction will modify the camera perspective).
 When the "Show slicers" mode is enabled (see rendering settings, above), then pressing the 'x', 'y' and 'z' keys will switch the cutting direction of the respective axis.
 
-You can enable or disable any of the views through the right-click-menu of any view's title bar.
+You can enable or disable any of the views through the right-click-menu of any view's title bar:
+
+[[images/dockwidgets_customize.png]]
 
 open\_iA can be extended through modules.
 A collection of default modules is included in open\_iA.
