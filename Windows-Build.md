@@ -105,7 +105,7 @@ When using downloaded source zip:
 * Cmake options that need to be disabled:
   * BUILD_TESTING
   * BUILD_EXAMPLES
-* Set VTK_RENDERING_BACKEND to "OpenGL2"
+* Set VTK_RENDERING_BACKEND to "OpenGL" (open\_iA works with the new "OpenGL2" backend as well, but the rendering of multiple volumes does not seem to be properly implemented yet in the new backend; the volume added last will complete occlude any other volumes in the same area).
 * Run Configure again
 * Set VTK_Qt_VERSION to 5
 * If asked for Qt5 directories, enter, e.g. for Widgets: `<Qt-bin-dir>/qtbase/lib/cmake/Qt5Widgets`
