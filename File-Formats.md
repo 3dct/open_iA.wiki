@@ -1,6 +1,4 @@
-Supported File Formats:
-
-Reading:
+open_iA supports several file formats. It reads:
 * raw images (uncompressed binary data)
 * [MetaImage](https://itk.org/Wiki/ITK/MetaIO/Documentation#ITK_MetaIO)
 * STL files
@@ -16,7 +14,7 @@ Reading:
 * VTI files
 * .png/.tiff/.bmp images and stacks of such images
 
-Writing:
+It writes:
 * STL files
 * MetaImage
 * AmiraMesh files - only uncompressed volumes
