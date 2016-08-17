@@ -1,10 +1,4 @@
-The core of open\_iA provides functionality for loading and displaying volumetric datasets.
-
-Supported file formats include:
-* Meta Image (vtk / itk)
-* .raw files
-* DICOM
-* .png/.tiff/.bmp images and stacks of such images
+The core of open\_iA provides functionality for loading and displaying volumetric datasets in several [[file formats]].
 
 An image is loaded into a child window of the program's main window.
 open\_iA is using dock widgets for all of the views available for a child window.
