@@ -1,6 +1,7 @@
 Our main development happens in the `develop` branch. So when you create a feature branch, you should branch off the `develop` branch. `master` branch is only updated with new releases (the only exception to this rule might be hotfixes).
 
-Whenever a feature is considered complete and tested enough, it should be merged back to `develop`. Ideally, feature branches should live at most two months; the shorter the better; so that they don't diverge too far from `develop` branch and thus merging remains simple.
+Whenever a feature is considered complete and tested enough (it doesn't need to be perfect at this point), it should be merged back to `develop`. Ideally, feature branches should live at most two months; the shorter the better; so that they don't diverge too far from `develop` branch and thus merging remains simple.
+Simple fixes can go directly into develop without creating a separate branch for it. You should try to make sure that every commit you push to `develop` compiles.
 
 When preparing for a new release:
 * Merge remaining feature branches that should go into the release into `develop`
