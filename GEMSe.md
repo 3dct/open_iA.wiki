@@ -26,7 +26,7 @@ Before sampling can be started, all information channels need to be loaded in op
 3. Start the sampling by clicking the "Run" button in the "Sampling" row of the "GEMSE Control" widget
 4. In the opening dialog, select at least an output directory. If you want you can also adapt the parameter ranges (but typically for the first run, you will not know useful restrictions, so you might want to leave the parameter ranges as they are). The default sampling method is "Latin Hypercubes", which tries to best cover the parameter space. Other sampling methods ("Random" and "Cartesian grid") are also available.
 5. Start Sampling by pressing "Run".
-6. Depending on the data size, the sampling can take quite some time. Be prepared to let it run over night or over the weekend.
+6. Depending on the data size, the sampling can take quite some time. Be prepared to let it run over night or over the weekend; the runtime estimation before starting the sampling is quite unreliable; to get a proper estimate, wait for the first round to finish, then check the estimated time remaining.
 
 ## Analysis
 When sampling is done, the result exploration interface will be shown. Also, the Sampler stores all output to the specified output directory, so that you can easily load previously calculated samplings at a later point in time.
