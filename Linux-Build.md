@@ -95,7 +95,7 @@ A leading `$` in code-formatted parts denotes commands to be executed on the she
 		- BUILD_EXAMPLES
 		- BUILD_TESTING
 	* Add `-std=c++11` to CMAKE_CXX_FLAGS
-	* In case you have enabled Module_SCIFIO, note that including this module might have side effects, such as not being able to load files, see the CMake warning open\_iA generates when building with ITK with SCIFIO enabled.
+	* In case you have enabled Module_SCIFIO, note that including this module might have side effects, such as getting an error message when loading files in open\_iA if SCIFIO_PATH environment variable is not set to point to the jar files required by it, see the CMake warning open\_iA generates when building with ITK with SCIFIO enabled.
 	* Configure, OpenCL will probably be missed
 	* add reference to your OpenCL SDK via OPENCL_INCLUDE_DIRS and OPENCL_LIBRARIES (in _LIBRARIES, reference libOpenCL.so)
 	* Configure again, either VTK will be found automatically or you have to set the VTK_DIR:
