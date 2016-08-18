@@ -134,7 +134,7 @@ When using downloaded source zip:
   * ITK_USE_GPU
   * Module_ITKReview
   * Module_ITKVtkGlue
-  * Module_SCIFIO in case you want to build the Microscopy module, also enable  (otherwise it's not recommended, as it causes open_iA to fail when copying the executable over to another computer and SCIFIO_PATH environment variable is not set there to the path containing the SCIFIO jar files)
+  * In case you have enabled Module_SCIFIO, note that including this module might have side effects, such as not being able to load files, see the CMake warning open\_iA generates when building with ITK with SCIFIO enabled.
 * Cmake options that need to be disabled:
   * BUILD_TESTING
   * BUILD_EXAMPLES
