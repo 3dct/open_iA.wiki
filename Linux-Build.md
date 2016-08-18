@@ -76,7 +76,7 @@ A leading `$` in code-formatted parts denotes commands to be executed on the she
 * Extract: `$ tar xf InsightToolkit-4.10.0.tar.xz`
 * `$ mv InsightToolkit-4.10.0 src-4.10.0`
 * Remove archive: `$ rm InsightToolkit-4.10.0.tar.xz`
-* Edit file Modules/ThirdParty/VNL/src/vxl/vcl/vcl_config_compiler.h.in (see http://641blog.blogspot.co.at/2012/05/problems-with-itk-vxl-and-g-461.html)
+* [itk < 4.10.0 only: ] fix VCL compilation for C++11: Edit file Modules/ThirdParty/VNL/src/vxl/vcl/vcl_config_compiler.h.in (see http://641blog.blogspot.co.at/2012/05/problems-with-itk-vxl-and-g-461.html)
 	* Locate line `//#define VCL_CAN_STATIC_CONST_INIT_INT 0 /* not allowed */` and uncomment
 	* Locate line `//#define VCL_CAN_STATIC_CONST_INIT_FLOAT 0 /* not allowed */` and uncomment
 * Open CMake GUI and set:
