@@ -60,7 +60,7 @@ A leading `$` in code-formatted parts denotes commands to be executed on the she
 		- Module_vtkRenderingQt
 		- Module_vtkViewsQt
 	* Add `-std=c++11` to CMAKE_CXX_FLAGS
-	* Set VTK_RENDERING_BACKEND to "OpenGL"  (open\_iA works with the new "OpenGL2" backend as well, but the rendering of multiple volumes does not seem to be properly implemented yet in the new backend; the volume added last will complete occlude any other volumes in the same area).
+	* Set VTK_RENDERING_BACKEND to "OpenGL2" when compiling version 2016.06, to "OpenGL" if you are building the current develop branch or a newer version (open\_iA 2016.06 source code supports only the new "OpenGL2" backend, but the rendering of multiple volumes does not seem to be properly implemented yet in this new backend; the volume added last will complete occlude any other volumes in the same area; therefore, support for the old OpenGL backend has been added again and will be supported in parallel in the foreseeable future).
 	* Press "Configure" again.
 		* Set VTK_Qt_VERSION to 5
 		* set QT_QMAKE_EXECUTABLE to `/workspace/qt/bin-5.6.1/qtbase/bin/qmake`
