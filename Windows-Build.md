@@ -92,7 +92,6 @@ When using downloaded source zip:
 * When asked, specify "Visual Studio 14 2015 Win64" as generator, leave "Use default native compilers" checked
 * Turn on advanced mode
 * Press "Configure"
-* When asked, specify "Visual Studio 14 2015 Win64" as generator, leave "Use default native compilers" checked
 * CMake options that need to be enabled:
   * BUILD_SHARED_LIBS
   * VTK_Group_Rendering
