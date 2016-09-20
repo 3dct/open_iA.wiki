@@ -18,7 +18,7 @@ The pipeline of GEMSe to achieve this consists of two steps:
 1. Preprocessing: Sampling the parameter space
 2. Analysis: Exploring the result and parameter space
 
-**Note:** The following descriptions apply for open_iA >= 2016.09. For version 2016.06, please refer to an older version of this document: https://github.com/3dct/open_iA/wiki/GEMSe/ceb3d6f8cea63c7b2c243aabc6add4f3f6e7e5e4
+**Note:** The following descriptions apply for open_iA >= 2016.09. For version 2016.06, please refer [to an older version of this guide](https://github.com/3dct/open_iA/wiki/GEMSe/ceb3d6f8cea63c7b2c243aabc6add4f3f6e7e5e4)
 
 ## Preprocessing
 
