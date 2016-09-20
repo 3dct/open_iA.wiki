@@ -18,17 +18,64 @@ The pipeline of GEMSe to achieve this consists of two steps:
 1. Preprocessing: Sampling the parameter space
 2. Analysis: Exploring the result and parameter space
 
-## Preprocessing (Sampling)
+Note: The following descriptions apply for open_iA >= 2016.09. For version 2016.06, please refer to an older version of this document: https://github.com/3dct/open_iA/wiki/GEMSe/ceb3d6f8cea63c7b2c243aabc6add4f3f6e7e5e4
+
+## Preprocessing
+
+### Step 1: Load the Modalities
 Before sampling can be started, all information channels need to be loaded in open\_iA. Each data channel is taken from an individual volume (3D image):
 
-1. Open the first 3D image via File -> Open, then select Tools -> GEMSe -> GEMSe.
-2. In the opening "Modality Explorer" window, add all additional channels through the "Add" button
-3. Start the sampling by clicking the "Run" button in the "Sampling" row of the "GEMSE Control" widget
-4. In the opening dialog, select at least an output directory. If you want you can also adapt the parameter ranges (but typically for the first run, you will not know useful restrictions, so you might want to leave the parameter ranges as they are). The default sampling method is "Latin Hypercubes", which tries to best cover the parameter space. Other sampling methods ("Random" and "Cartesian grid") are also available.
-5. Start Sampling by pressing "Run".
-6. Depending on the data size, the sampling can take quite some time. Be prepared to let it run over night or over the weekend; the runtime estimation before starting the sampling is quite unreliable; to get a proper estimate, wait for the first round to finish, then check the estimated time remaining.
+1. Open the first 3D image via File -> Open.
+2. Go to "Data Modalities" widget. If it is not visible, open it through right-clicking on the title bar of one of the dock widgets, as can be seen in this screenshot:
+    [[images/dockwidget-titlebar-contextmenu-datamodalities.png]]
+    See the [Layout section in our troubleshooting guide](Troubleshooting#Layout) in case this doesn't work.
+3. Click the "+" button to add an additional modalities. In the opening dialog:
+    a. Select the file to add (either by entering the full filename or by selecting it with the dialog appearing when pressing "...").
+    Note: The file needs to show the same object and needs to be pre-registered to the first dataset.
+    b. Give the modality a name.
+    c. You can select any of the "Main Renderer", "Magic Lens" and "Bounding Box" checkboxes, these determine where the data is shown. 
+    d. The dialog could look like this:
+        [[images//data-modality-k-edge.png]]
+4. Repeat step 3 for all modalities you want to use in the pipeline.
+
+### Step 2: Sampling
+1. Select Tools -> GEMSe -> GEMSe; the "GEMSe Control" widget should get visible.
+2. Click the "Start..." button in the "Sampling" row of the "GEMSE Control" widget to open the Sampling Configuration dialog:
+    [[images/sampling-settings-dialog-empty.png]]
+	a. Specify the "Number of Samples": this is the amount of runs of the full pipeline that are going to be performed, so depending on the size of the dataset, you might want to choose a number appropriate for the time you allow the sampling to take.
+	b. Specify the "Number of Labels". Currently, GEMSe does not perform a check whether the label images actually contain this amount of labels; the color-coding used for the label images will be limited to this number, so make sure to input a number equal or bigger than the actual label number.
+    c. Specify an "Executable". The program entered here will be called for each generated parameter set. Arguments are passed to  in the following order: <Executable> <Additional Arguments> <Output Filename> <Modality Input Files> <Parameter Set>.
+	d. Specify a "Parameter Descriptor". This is a file that contains a description of all parameters that the given executable accepts and that should be sampled over. For more details, see the [Parameter Descriptor File Format](GEMSeParameterDescriptor). As soon as the path to a valid parameter descriptor file is entered, the sampling dialog will update to show sampling ranges for all described parameters:
+	[[images/sampling-settings-dialog-parameter-descriptor-loaded.png]]
+	e. Specify an output directory; GEMSe will pass a subfolder of the given one (<output-directory>/sample<sample-number>) to the executable.
+	f. Specify arbitrary "Additional Arguments" that the selected executable might need.
+	g. If you want you can adapt the parameter ranges. Their default are the ranges specified in the Parameter Descriptor file (see d.)
+	h. The default sampling method is "Latin Hypercubes", which tries to best cover the parameter space. Other sampling methods ("Random" and "Cartesian grid") are also available.
+3. Start Sampling by pressing "Run".
+4. Depending on the data size and the used command, the sampling can take quite some time. Be prepared to let it run over night or over the weekend. GEMSe will provide a useful estimate on the remaining time after the run of the executable with the first parameter set has finished.
+5. In addition to the segmentation results, GEMSe will also calculate derived measures in the form of the count of connected components as "object count" out of resulting label images.
+
+After a sampling run is finished, all results, are stored in the given output directory.
+In addition, a sampling overview file (*.smp) is created, which describes the parameters and ranges used during sampling.
+The sampling run can be loaded again from this overview file in later sessions.
+
+### Step 2.5: Combine multiple sampling runs
+You can combine multiple sampling runs in the analysis, to compare different algorithm pipeline outcomes.
+To add another sampling run:
+1. Either load it via the "Load..." button in the "Sampling" row of the "GEMSE Control" widget
+2. Or create another one, by repeating steps 2.-5. of the previous section.
+
+### Step 3: Clustering
+1. Make sure all sampling runs you want to include in your analysis are loaded
+2. Press "Cluster" button in the "GEMSe Control" widget.
+3. You will be asked to specify a output directory for the clustering results
+
+The clustering will be stored as clustering file (*.clt) in the specified output directory.
+Furthermore, a GEMSe project file (.sea) will be created, which references all samplings used for clustering using relative paths.
+You can use this project file to load previously calculated samplings at a later point in time.
 
 ## Analysis
-When sampling is done, the result exploration interface will be shown. Also, the Sampler stores all output to the specified output directory, so that you can easily load previously calculated samplings at a later point in time.
+When clustering is finished or a previously calculated results are loaded (via "Tools" menu, "GEMSe" -> "Load Pre-Calculated Results"), the analysis interface is shown.
+With a simple synthetic dataset loaded it looks like this:
+[[images/GEMSe-analysis-synthetic.png]]
 
-A precalculated demo dataset will be available soon.
