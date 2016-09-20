@@ -18,7 +18,7 @@ The pipeline of GEMSe to achieve this consists of two steps:
 1. Preprocessing: Sampling the parameter space
 2. Analysis: Exploring the result and parameter space
 
-Note: The following descriptions apply for open_iA >= 2016.09. For version 2016.06, please refer to an older version of this document: https://github.com/3dct/open_iA/wiki/GEMSe/ceb3d6f8cea63c7b2c243aabc6add4f3f6e7e5e4
+**Note:** The following descriptions apply for open_iA >= 2016.09. For version 2016.06, please refer to an older version of this document: https://github.com/3dct/open_iA/wiki/GEMSe/ceb3d6f8cea63c7b2c243aabc6add4f3f6e7e5e4
 
 ## Preprocessing
 
@@ -29,12 +29,13 @@ Before sampling can be started, all information channels need to be loaded in op
 2. Go to "Data Modalities" widget. If it is not visible, open it through right-clicking on the title bar of one of the dock widgets:  
 
    [[images/dockwidget-titlebar-contextmenu-datamodalities.png]]
+
    See the [Layout section in our troubleshooting guide](Troubleshooting#Layout) in case this doesn't work.
 
 3. Click the "+" button to add an additional modalities. In the opening dialog:
   1. Select the file to add (either by entering the full filename or by selecting it with the dialog appearing when pressing "...").  
 
-     Note: The file needs to show the same object and needs to be pre-registered to the first dataset.
+     **Note:** The file needs to show the same object and needs to be pre-registered to the first dataset.
 
   2. Give the modality a name.
   3. You can select any of the "Main Renderer", "Magic Lens" and "Bounding Box" checkboxes, these determine where the data is shown. 
