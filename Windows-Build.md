@@ -137,9 +137,14 @@ When using downloaded source zip:
 * Cmake options that need to be disabled:
   * BUILD_TESTING
   * BUILD_EXAMPLES
-* Configure. It will result in an error regarding missing VTK
-* Set VTK_DIR to your <vtk-bin-dir>
-* Configure again. It should run through without errors
+* Configure. Depending on your system, it will result in an error regarding missing VTK or OpenCL.
+  * For VTK:
+    * Set VTK_DIR to your <vtk-bin-dir>
+    * Configure again. It should run through without errors regarding VTK
+  * For OpenCL:
+    * Set OPENCL_INCLUDE_DIRS to the "include" subdirectory of the OpenCL SDK installation directory
+    * Set OPENCL_LIBRARIES to the "OpenCL.lib" situated inside the "lib" subfolder of the OpenCL SDK installation directory (choose the one from the x86_64 / x64 subfolder).
+    * Configure again. It should run through without errors regarding OpenCL
 * Generate
 * Open itk.sln in <itk-bin-dir> in VS 2015, and build desired configuration(s) (for example Debug).
 
