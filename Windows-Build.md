@@ -148,31 +148,6 @@ When using downloaded source zip:
 * Generate
 * Open itk.sln in <itk-bin-dir> in VS 2015, and build desired configuration(s) (for example Debug).
 
-## RTK
-*Optional* - required for RTKReconstruction module only
-
-Again, you have two options; 
-* Use git sources (`git clone https://github.com/SimonRit/RTK.git`, typically you will want to use the "release" branch)
-* Use the latest source zip from [http://www.openrtk.org/ RTK Downloads] (recommended and described here)
-
-When using downloaded source zip:
-* Extract to an arbitrary location <rtk-src-dir> (e.g. C:\Tools\rtk\src-1.2.0)
-* Run CMake
-* Specify source directory <rtk-src-dir>, and an arbitrary <rtk-bin-dir> (e.g. C:\Tools\rtk\bin-vs2015-1.2.0)
-* Configure
-* When asked, specify "Visual Studio 14 2015 Win64" as generator, leave "Use default native compilers" checked
-* Configure will result in an error regarding missing ITK; set ITK_DIR to your <itk-bin-dir>
-* Cmake options that need to be enabled:
-  * BUILD_SHARED_LIBS
-  * RTK_USE_OPENCL
-* Cmake options that need to be disabled:
-  * BUILD_APPLICATIONS
-  * BUILD_EXAMPLES
-  * BUILD_TESTING
-* Configure
-* Generate
-* Open rtk.sln in <rtk-bin-dir> in VS 2015, and build desired configuration(s) (for example Debug).
-
 
 ## Eigen
 *Optional* - only a soft requirement for SegmentationRandomWalker module; it works without Eigen, using vtk's vnl math libraries, but will be a bit faster with it.
