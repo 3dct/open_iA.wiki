@@ -112,29 +112,6 @@ A leading `$` in code-formatted parts denotes commands to be executed on the she
 * Configure: `$ ./configure`
 * Build: `$ make`
 
-## RTK
-* download from www.openrtk.org (e.g. [v1.2.0](https://github.com/SimonRit/RTK/archive/v1.2.0.zip) to `/workspace/rtk/`, open command line there
-* Extract: `$ unzip v1.2.0.zip`
-* `$ mv RTK-1.2.0 src-1.2.0`
-* Remove archive: `$ rm RTK-1.2.0.zip`
-* Open CMake GUI and set:
-	* Source: `/workspace/rtk/src-1.2.0`
-	* Binaries: `/workspace/rtk/bin-1.2.0`
-	* Click on the "Configure" button. A window will pop up. Please then chose the build system you want to use (typically this will be "Eclipse CDT4 - Unix Makefiles"), then press "Finish" button.
-	* There will be errors. Set the following settings:
-	* set ITK_DIR to `/workspace/itk/bin-4.10.0`
-	* Enable:
-		- BUILD_SHARED_LIBS
-	* Disable:
-		- BUILD_APPLICATIONS
-		- BUILD_EXAMPLES
-		- RTK_USE_CUDA
-		- RTK_USE_OPENCL
-	* Add `-std=c++11` to CMAKE_CXX_FLAGS
-	* Generate. There should be no more errors.
-* Open a command line and navigate to the binary directory: `$ cd /workspace/rtk/bin-1.0`
-* Build: `$ make -j 8`
-
 ## eigen
 * (Optional, and only required for SegmentationRandomWalker module)
 * Download latest version from http://eigen.tuxfamily.org (e.g. 3.2.8, http://bitbucket.org/eigen/eigen/get/3.2.8.tar.bz2) to `/workspace/` open command line there
