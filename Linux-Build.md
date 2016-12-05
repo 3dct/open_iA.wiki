@@ -98,8 +98,9 @@ A leading `$` in code-formatted parts denotes commands to be executed on the she
 		- BUILD_TESTING
 	* Add `-std=c++11` to CMAKE_CXX_FLAGS
 	* In case you have enabled Module_SCIFIO, note that including this module might have side effects, such as getting an error message when loading files in open\_iA if SCIFIO_PATH environment variable is not set to point to the jar files required by it, see the CMake warning open\_iA generates when building with ITK with SCIFIO enabled.
-	* Configure, OpenCL will probably be missed
-	* add reference to your OpenCL SDK via OPENCL_INCLUDE_DIRS and OPENCL_LIBRARIES (in _LIBRARIES, reference libOpenCL.so)
+	* Configure
+	* OpenCL will probably be missed
+		* add reference to your OpenCL SDK via OPENCL_INCLUDE_DIRS and OPENCL_LIBRARIES (in _LIBRARIES, reference libOpenCL.so)
 	* Configure again, either VTK will be found automatically or you have to set the VTK_DIR:
 	* set VTK_DIR: `/workspace/vtk/bin-7.0.0`
 	* Generate. There should be no more errors.
@@ -134,6 +135,10 @@ A leading `$` in code-formatted parts denotes commands to be executed on the she
 	* Set ITKDir: /workspace/ITK/bin-4.10.0`
 	* CMAKE_EXE_LINKER_FLAGS: add `-fopenmp` (to enable OpenMP)
 	* CMAKE_CXX_FLAGS: add `-std=c++11`
+	* Enable the modules you'd like to build (Module_ prefix options)
+	* Configure
+	* In case you're building any Module_GPU_* module, OpenCL will probably be missed
+		* add reference to your OpenCL SDK via OPENCL_INCLUDE_DIRS and OPENCL_LIBRARIES (in _LIBRARIES, reference libOpenCL.so)
 	* Set CMAKE_BUILD_TYPE to Release or Debug according to your needs. (default value is "Debug").
 	* Generate. There should be no more errors.
 * Go back to the command line, and enter the bin directory: `$ cd /workspace/open_iA/bin`
