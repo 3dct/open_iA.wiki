@@ -29,19 +29,19 @@ Two options are availble for getting the source:
 
 
 Here we will only describe source zip build:
-* Extract files to some directory (<Qt-src-dir>, e.g. `C:\Tools\qt\src-5.6.0`)
+* Extract files to some directory (Qt-src-dir, e.g. `C:\Tools\qt\src-5.6.0`)
 * Delete the qtwebengine" folders to not build them (as well as "qtwebkit" and "qtwebkit-examples" in versions < 5.6, they are NOT required).
 * Set `QMAKESPEC` environment variable in system settings, `QMAKESPEC=win32-msvc2015`
-* Create a new bin directory (<Qt-bin-dir>, e.g. `C:\Tools\qt\bin-vs2015-5.6.0`)
+* Create a new bin directory (Qt-bin-dir, e.g. `C:\Tools\qt\bin-vs2015-5.6.0`)
 * Start->All Programs->Visual Studio 2015->Visual Studio Tools->Windows Desktop Command Prompts->VS2015 x64 Native Tools Command Prompt
-* Change Directory to <Qt-bin-dir>: `cd <Qt-bin-dir>`
-* Run `<Qt-src-dir>\configure -developer-build -opensource -confirm-license -nomake examples -nomake tests -opengl desktop -mp`.
+* Change Directory to Qt-bin-dir, e.g. `cd C:\Tools\qt\bin-vs2015-5.6.0`
+* Run `Qt-src-dir\configure -developer-build -opensource -confirm-license -nomake examples -nomake tests -opengl desktop -mp`.
 * If there are problems, the tool should tell you which dependencies are missing; fix them and re-run configure as in step above until no more errors occur.
 * Run `nmake`
 * If no errors occured, Qt is built and ready to use
 * To gain disk space after the build is finished, you can delete the intermediate build files. In a bash shell (e.g. the git bash), type:
 ```
-$ cd <Qt-bin-dir>
+$ cd Qt-bin-dir
 $ find . -type d -and -name '.obj' | xargs rm -r
 $ rm qtbase/qmake/*.obj
 $ find . -type d -name '.pch' | xargs rm -r
@@ -55,9 +55,9 @@ For versions 2010 and 2013 of Visual Studio 2015, use the Visual Studio Addin fr
 
 When trying to add a self-built out-of-source-build via Qt5 -> Qt Options in Visual Studio, you will get the message "This qt version uses an unsupported makefile generator (used: , supported MSVC.NET, MSBUILD)".
 To fix this:
-* Locate the "win32-msvc2015" folder, located in <qt-src-folder>/qtbase/mkspecs/
-* Copy it to <qt-bin-folder>/qtbase/mkspecs/
-* Edit the file <qt-bin-folder>/qtbase/mkspecs/win32-msvc2015/qmake.conf
+* Locate the "win32-msvc2015" folder, located in Qt-src-dir/qtbase/mkspecs/
+* Copy it to Qt-bin-dir/qtbase/mkspecs/
+* Edit the file Qt-bin-dir/qtbase/mkspecs/win32-msvc2015/qmake.conf
 * Insert the following line at the end:
 ```
 MAKEFILE_GENERATOR = MSBUILD
@@ -66,7 +66,7 @@ MAKEFILE_GENERATOR = MSBUILD
 ### Troubleshooting
 * To clean and start the build anew:
   * there would be `nmake clean` - but I don't recommend it, it's very slow and doesn't seem to clean out everything
-  * instead, if you do an out-of-source-build, as recommended above: simply delete the <qt-bin-dir>!
+  * instead, if you do an out-of-source-build, as recommended above: simply delete the Qt-bin-dir!
 
 * QtWebkit (Qt < 5.6), QtWebEngine: The QtWeb* Modules are very big, needs lots of time to build and are not necessarily needed for open_iA to run. Therefore best skip this module and use your time for productive coding. Exclude them from build (as mentioned above).
 
@@ -86,9 +86,9 @@ You again have two options:
 * Use latest source zip from [http://www.vtk.org/VTK/resources/software.html VTK Downloads] (recommended and described here)
 
 When using downloaded source zip:
-* Extract zip to an arbitrary location <vtk-src-dir> (e.g. C:\Tools\vtk\src-7.0.0)
+* Extract zip to an arbitrary location vtk-src-dir (e.g. C:\Tools\vtk\src-7.0.0)
 * Run CMake
-* Specify source directory <vtk-src-dir>, and an arbitrary <vtk-bin-dir> (e.g. C:\Tools\vtk\bin-vs2015-7.0.0)
+* Specify source directory vtk-src-dir, and an arbitrary vtk-bin-dir (e.g. C:\Tools\vtk\bin-vs2015-7.0.0)
 * When asked, specify "Visual Studio 14 2015 Win64" as generator, leave "Use default native compilers" checked
 * Turn on advanced mode
 * Press "Configure"
@@ -107,14 +107,14 @@ When using downloaded source zip:
   * BUILD_EXAMPLES
 * Run Configure again
 * Set VTK_Qt_VERSION to 5
-* If asked for Qt5 directories, enter, e.g. for Widgets: `<Qt-bin-dir>/qtbase/lib/cmake/Qt5Widgets`
+* If asked for Qt5 directories, enter, e.g. for Widgets: `Qt-bin-dir/qtbase/lib/cmake/Qt5Widgets`
 * If cmake fails with some message about GlU32, gl32 or some other OpenGL related library (e.g.:):
   * `Failed to find "glu32" in "".`
   * Add a new variable "CMAKE_LIBRARY_PATH", and make it point to the Windows SDK 8.1 library dir, e.g.:
   * `CMAKE_LIBRARY_PATH=C:\Program Files (x86)\Windows Kits\8.1\Lib\winv6.3\um\x64`
   * Restart CMake, then the error should be gone
 * When Configure runs through without errors, Generate
-* Open vtk.sln in <vtk-bin-dir> in VS 2015, and build desired configuration(s) (for example Debug)
+* Open vtk.sln in vtk-bin-dir in VS 2015, and build desired configuration(s) (for example Debug)
 
 ## ITK
 You again have two options:
@@ -122,9 +122,9 @@ You again have two options:
 * Use latest source zip from [http://www.itk.org/ITK/resources/software.html ITK Downloads](recommended and described here)
 
 When using downloaded source zip:
-* Extract to an arbitrary location <itk-src-dir> (e.g. C:\Tools\itk\src-4.9.0)
+* Extract to an arbitrary location itk-src-dir (e.g. C:\Tools\itk\src-4.9.0)
 * Run CMake
-* Specify source directory <itk-src-dir>, and an arbitrary <itk-bin-dir> (e.g. C:\Tools\itk\bin-vs2015-4.9.0)
+* Specify source directory itk-src-dir, and an arbitrary itk-bin-dir (e.g. C:\Tools\itk\bin-vs2015-4.9.0)
 * Press "Configure"
 * When asked, specify "Visual Studio 14 2015 Win64" as generator, leave "Use default native compilers" checked
 * Cmake options that need to be enabled:
@@ -139,14 +139,14 @@ When using downloaded source zip:
   * BUILD_EXAMPLES
 * Configure. Depending on your system, it will result in an error regarding missing VTK or OpenCL.
   * For VTK:
-    * Set VTK_DIR to your <vtk-bin-dir>
+    * Set VTK_DIR to your vtk-bin-dir
     * Configure again. It should run through without errors regarding VTK
   * For OpenCL:
     * Set OPENCL_INCLUDE_DIRS to the "include" subdirectory of the OpenCL SDK installation directory
     * Set OPENCL_LIBRARIES to the "OpenCL.lib" situated inside the "lib" subfolder of the OpenCL SDK installation directory (choose the one from the x86_64 / x64 subfolder).
     * Configure again. It should run through without errors regarding OpenCL
 * Generate
-* Open itk.sln in <itk-bin-dir> in VS 2015, and build desired configuration(s) (for example Debug).
+* Open itk.sln in itk-bin-dir in VS 2015, and build desired configuration(s) (for example Debug).
 
 
 ## Eigen
@@ -160,21 +160,21 @@ When using downloaded source zip:
 
 
 ## open_iA
-* Clone from source (https://github.com/3dct/open_iA.git) into an arbitrary source directory <open_iA-src-dir>, e.g. C:\Tools\open_iA\src
+* Clone from source (https://github.com/3dct/open_iA.git) into an arbitrary source directory open_iA-src-dir, e.g. C:\Tools\open_iA\src
 * Run CMake
-* Specify source directory <open_iA-src-dir>, and an arbitrary <open_iA-bin-dir> (e.g. C:\Tools\open_iA\bin-vs2015)
+* Specify source directory open_iA-src-dir, and an arbitrary open_iA-bin-dir (e.g. C:\Tools\open_iA\bin-vs2015)
 * Press "Configure"
 * When asked, specify "Visual Studio 14 2015 Win64" as generator, leave "Use default native compilers" checked
 * Enable those from the Module_* that you wish to have available in the solution
-* Set ITK_DIR to <itk-bin-dir>
-* Set VTK_DIR to <vtk-bin-dir>
+* Set ITK_DIR to itk-bin-dir
+* Set VTK_DIR to vtk-bin-dir
 * Set open_iA_QT_Version to 5
-* Set Qt5..._DIR variables to correct subpaths in <qt-bin-dir> (e.g. Qt5XML_DIR to C:/TOOLS/qt/bin-vs2015-5.6.0/qtbase/lib/cmake/Qt5Xml)
+* Set Qt5..._DIR variables to correct subpaths in Qt-bin-dir (e.g. Qt5XML_DIR to C:/TOOLS/qt/bin-vs2015-5.6.0/qtbase/lib/cmake/Qt5Xml)
 * If available set EIGEN3_INCLUDE_DIR
-* Enable OPENCL_USE_PLATFORM_*<YOUR_PLATFORM>*, e.g. OPENCL_USE_PLATFORM_AMD
+* Enable OPENCL_USE_PLATFORM_*YOUR_PLATFORM*, e.g. OPENCL_USE_PLATFORM_AMD
 * Configure. It should run through without errors
 * Generate
-* Open "open_iA.sln" in <open_iA-bin-dir> in VS 2015, and build desired configuration(s) (for example Debug)
+* Open "open_iA.sln" in open_iA-bin-dir in VS 2015, and build desired configuration(s) (for example Debug)
 
 
 ## Troubleshooting
@@ -189,4 +189,4 @@ When using downloaded source zip:
   * Qt related problem which might occour if open_iA was not built on the same machine (e.g. copied from another workstation)
   * Solution: 
     * create new folder where open_iA.exe is located named 'platforms'
-    * copy qwindows.dll and qwindowsd.dll from <Qt-bin-dir>/qtbase/plugins/platforms into this folder
+    * copy qwindows.dll and qwindowsd.dll from Qt-bin-dir/qtbase/plugins/platforms into this folder
