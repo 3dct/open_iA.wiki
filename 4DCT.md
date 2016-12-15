@@ -1,3 +1,3 @@
 Publication:
 
-Aleksandr Amirkhanov, Artem Amirkhanov, Dietmar Salaberger, Eduard Gröller, Johann Kastner, Christoph Heinzl: "Visual Analysis of Defects in Glass Fiber Reinforced Polymers for 4DCT Interrupted In situ Tests", Computer Graphics Forum (Proceedings Eurographics Conf. Vis. 2016), Vol. 35, No. 3, June 2016.
+Aleksandr Amirkhanov, Artem Amirkhanov, Dietmar Salaberger, Eduard Gröller, Johann Kastner, Christoph Heinzl: "Visual Analysis of Defects in Glass Fiber Reinforced Polymers for 4DCT Interrupted In situ Tests", Computer Graphics Forum (Proceedings Eurographics Conf. Vis. 2016), Vol. 35, No. 3, June 2016. [doi: 10.1111/cgf.12896](doi.org/10.1111/cgf.12896)
