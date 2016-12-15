@@ -3,7 +3,7 @@
 GEMSe is a tool for the visualization-Guided Exploration of Multi-channel Segmentation algorithms.
 That means, it provides tools to sample the parameter space of a multi-channel segmentation algorithm based on Principal Component Analysis (PCA), Support Vector Machines (SVM) and the Extended Random Walker (ERW). This module is the implementation to a paper published at EuroVis '16:
 
-Bernhard Fröhler, Torsten Möller, and Christoph Heinzl, “Visualization-Guided Exploration of multi-channel segmentation algorithms”, Computer Graphics Forum (Proceedings Eurographics Conf. Vis. 2016), Vol. 35, No. 3, June 2016.
+Bernhard Fröhler, Torsten Möller, and Christoph Heinzl, “Visualization-Guided Exploration of multi-channel segmentation algorithms”, Computer Graphics Forum (Proceedings Eurographics Conf. Vis. 2016), Vol. 35, No. 3, June 2016. [doi: 10.1111/cgf.12895](http://doi.wiley.com/10.1111/cgf.12895).
 
 ## Usage Scenario
 
@@ -91,3 +91,4 @@ With a simple synthetic dataset loaded it looks like this:
 
 [[images/GEMSe-analysis-synthetic.png]]
 
+For a detailed description of the views and their interaction, please refer to the paper [linked to above](#Description).
