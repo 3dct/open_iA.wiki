@@ -91,4 +91,4 @@ With a simple synthetic dataset loaded it looks like this:
 
 [[images/GEMSe-analysis-synthetic.png]]
 
-For a detailed description of the views and their interaction, please refer to the paper [linked to above](#Description).
+For a detailed description of the views and their interaction, please refer to the paper [linked to above](#description).
