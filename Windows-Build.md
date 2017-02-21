@@ -102,7 +102,7 @@ When using downloaded source zip:
   * Module_vtkViewsQt
 * Set VTK_RENDERING_BACKEND to "OpenGL2" when compiling version 2016.06, to "OpenGL" if you are building the current develop branch or a newer version (open\_iA 2016.06 source code supports only the new "OpenGL2" backend, but the rendering of multiple volumes does not seem to be properly implemented yet in this new backend; the volume added last will complete occlude any other volumes in the same area; therefore, support for the old OpenGL backend has been added again and will be supported in parallel in the foreseeable future).
 * To remove legacy code and warnings, you can set VTK_LEGACY_SILENT and/or VTK_LEGACY_REMOVE.
-* Cmake options that need to be disabled:
+* Cmake options that need to be disabled (they already should be disabled by default):
   * BUILD_TESTING
   * BUILD_EXAMPLES
 * Run Configure again
