@@ -6,7 +6,7 @@ This document describes how to build open_iA and required libraries with Visual 
 * [git](https://git-scm.com/download/win)
 * OpenCL SDK - depending on your graphics card, choose the appropriate one, e.g. AMD (http://developer.amd.com/tools-and-sdks/opencl-zone/amd-accelerated-parallel-processing-app-sdk/), Intel (https://software.intel.com/en-us/intel-opencl) or Nvidia (https://developer.nvidia.com/cuda-downloads - yes, the CUDA SDK, even though you only need the OpenCL headers from it)
 
-For the libraries below, we usually try to support the latest versions. If those don't work for you, check our [Supported library versions] to see which versions we tested each release with!
+For the libraries below, we usually try to support the latest versions. If those don't work for you, check our [[Supported library versions]] to see which versions we tested each release with!
 
 ## Qt
 
