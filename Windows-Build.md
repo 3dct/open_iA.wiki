@@ -1,7 +1,9 @@
-This document describes how to build open_iA and required libraries with Visual Studio 2015.
+This document describes how to build open\_iA and required libraries with Visual Studio 2015.
+Note that while open\_iA builds under Visual Studio 2017, you will probably still require the Windows 8.1 SDK and Visual Studio 2015 to be installed, as at least in our Windows 7 test system, CMake did not recognize the Windows 10 SDK yet.
 
 ## Prerequisites
 * [Visual Studio 2015](https://www.visualstudio.com/downloads/download-visual-studio-vs) (Community Edition is sufficient)
+* [Windows 8.1 SDK](https://developer.microsoft.com/en-us/windows/downloads/windows-8-1-sdk) (typically installed already by the Visual Studio installer!)
 * [CMake](http://www.cmake.org/cmake/resources/software.html) (>= 3.1.x required for VS2015 generator)
 * [git](https://git-scm.com/download/win)
 * OpenCL SDK - depending on your graphics card, choose the appropriate one, e.g. AMD (http://developer.amd.com/tools-and-sdks/opencl-zone/amd-accelerated-parallel-processing-app-sdk/), Intel (https://software.intel.com/en-us/intel-opencl) or Nvidia (https://developer.nvidia.com/cuda-downloads - yes, the CUDA SDK, even though you only need the OpenCL headers from it)
@@ -70,7 +72,7 @@ MAKEFILE_GENERATOR = MSBUILD
   * there would be `nmake clean` - but I don't recommend it, it's very slow and doesn't seem to clean out everything
   * instead, if you do an out-of-source-build, as recommended above: simply delete the Qt-bin-dir!
 
-* QtWebkit (Qt < 5.6), QtWebEngine: The QtWeb* Modules are very big, needs lots of time to build and are not necessarily needed for open_iA to run. Therefore best skip this module and use your time for productive coding. Exclude them from build (as mentioned above).
+* QtWebkit (Qt < 5.6), QtWebEngine: The QtWeb* Modules are very big, needs lots of time to build and are not necessarily needed for open\_iA to run. Therefore best skip this module and use your time for productive coding. Exclude them from build (as mentioned above).
 
 
 * If building from git source and there are problems with init-repository (e.g. if it's interrupted):
@@ -158,25 +160,25 @@ When using downloaded source zip:
 * At the time of writing, eigen 3.2.8 is current (http://bitbucket.org/eigen/eigen/get/3.2.4.tar.bz2), the module was tested to work with this  version
 * Extract the contents to a directory, e.g. C:\Tools\eigen-3.2.8
 * This is a header-only library; there is no need to build it
-* During open_iA build, set EIGEN3_INCLUDE_DIR to this directory
+* During open\_iA build, set EIGEN3_INCLUDE_DIR to this directory
 
 
-## open_iA
-* Clone from source (https://github.com/3dct/open_iA.git) into an arbitrary source directory open_iA-src-dir, e.g. C:\Tools\open_iA\src
+## open\_iA
+* Clone from source (https://github.com/3dct/open\_iA.git) into an arbitrary source directory open\_iA-src-dir, e.g. C:\Tools\open\_iA\src
 * Run CMake
-* Specify source directory open_iA-src-dir, and an arbitrary open_iA-bin-dir (e.g. C:\Tools\open_iA\bin-vs2015)
+* Specify source directory open\_iA-src-dir, and an arbitrary open\_iA-bin-dir (e.g. C:\Tools\open\_iA\bin-vs2015)
 * Press "Configure"
 * When asked, specify "Visual Studio 14 2015 Win64" as generator, leave "Use default native compilers" checked
 * Enable those from the Module_* that you wish to have available in the solution
 * Set ITK_DIR to itk-bin-dir
 * Set VTK_DIR to vtk-bin-dir
-* Set open_iA_QT_Version to 5
+* Set open\_iA_QT_Version to 5
 * Set Qt5..._DIR variables to correct subpaths in Qt-bin-dir (e.g. Qt5XML_DIR to C:/TOOLS/qt/bin-vs2015-5.6.0/qtbase/lib/cmake/Qt5Xml)
 * If available set EIGEN3_INCLUDE_DIR
 * Enable OPENCL_USE_PLATFORM_*YOUR_PLATFORM*, e.g. OPENCL_USE_PLATFORM_AMD
 * Configure. It should run through without errors
 * Generate
-* Open "open_iA.sln" in open_iA-bin-dir in VS 2015, and build desired configuration(s) (for example Debug)
+* Open "open\_iA.sln" in open\_iA-bin-dir in VS 2015, and build desired configuration(s) (for example Debug)
 
 
 ## Troubleshooting
@@ -187,8 +189,8 @@ When using downloaded source zip:
   * solution: add ICU library to path, or build again without QtWebKit
   * see also http://stackoverflow.com/questions/15953310/what-does-set-path-path-mean-in-a-windows-shell-script-and-how-can
 
-* When running open_iA: "This application failed to start because it could not find or load the Qt platform plugin 'windows'. Reinstalling the application may fix this problem."
-  * Qt related problem which might occour if open_iA was not built on the same machine (e.g. copied from another workstation)
+* When running open\_iA: "This application failed to start because it could not find or load the Qt platform plugin 'windows'. Reinstalling the application may fix this problem."
+  * Qt related problem which might occour if open\_iA was not built on the same machine (e.g. copied from another workstation)
   * Solution: 
-    * create new folder where open_iA.exe is located named 'platforms'
+    * create new folder where open\_iA.exe is located named 'platforms'
     * copy qwindows.dll and qwindowsd.dll from Qt-bin-dir/qtbase/plugins/platforms into this folder
