@@ -32,7 +32,7 @@ A leading `$` in code-formatted parts denotes commands to be executed on the she
 * `$ cd src-5.6.1`
 * We don't need webengine: `$ rm -r qtwebengine`
 * Create separate bin directory for out-of-source build: `$ cd .. && mkdir bin-5.6.1 && cd bin-5.6.1`
-* Configure: `$ ../src-5.6.1/configure -developer-build -opensource -confirm-license -nomake examples -nomake tests`
+* Configure: `$ ../src-5.6.1/configure -opensource -confirm-license -nomake examples -nomake tests`
 * Build: `$ make` (to build in parallel on e.g. 8 cores, use `make -j 8` instead)
 * Optionally, to conserve disk space, you can delete some intermediate build files:
 	* `$ find . -type d -and -name '.obj' | xargs rm -r`
