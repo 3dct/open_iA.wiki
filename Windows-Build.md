@@ -39,7 +39,7 @@ Here we will only describe source zip build:
 * Create a new bin directory (Qt-bin-dir, e.g. `C:\Tools\qt\bin-vs2015-5.6.0`)
 * Start->All Programs->Visual Studio 2015->Visual Studio Tools->Windows Desktop Command Prompts->VS2015 x64 Native Tools Command Prompt
 * Change Directory to Qt-bin-dir, e.g. `cd C:\Tools\qt\bin-vs2015-5.6.0`
-* Run `Qt-src-dir\configure -developer-build -opensource -confirm-license -nomake examples -nomake tests -opengl desktop -mp`.
+* Run `Qt-src-dir\configure -opensource -confirm-license -nomake examples -nomake tests -opengl desktop -mp`.
 * If there are problems, the tool should tell you which dependencies are missing; fix them and re-run configure as in step above until no more errors occur.
 * Run `nmake`
 * If no errors occured, Qt is built and ready to use
