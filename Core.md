@@ -8,6 +8,7 @@ The main functionality of the core is to provide a 3D rendering view for all loa
 
 ## Preferences
 [[images/settings.png]]
+
 The settings button labeled "P" in the bottom toolbar provides access to several program-wide settings such as:
 
 * Whether logs should be written to a logfile (in addition to the console window, which is automatically opening when required and where messages are always shown). The name of the logfile is "debug.log", it is written to the working directory used for starting open\_iA (typically the directory where the executable resides).
