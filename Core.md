@@ -21,7 +21,7 @@ The settings button labeled "P" in the bottom toolbar provides access to several
 
 You can enable or disable any of the views through the right-click-menu of any view's title bar:
 
-[[images/dockwidgets\_customize.png]]
+[[images/dockwidgets_customize.png]]
 
 Detailed description of the available widgets:
 * [[3D Renderer]]
