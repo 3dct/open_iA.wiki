@@ -6,7 +6,7 @@ The main functionality of the core is to provide a 3D rendering view for all loa
 
 [[images/interface.png]]
 
-Several general program preferences and display options for slicer and 3D renderer are available through the settings buttons labeled "P", "S" and "R" in the bottom toolbar:
+General program preferences and display options for slicer and 3D renderer are available through the settings buttons labeled "P", "S" and "R" in the bottom toolbar:
 
 [[images/settings.png]]
 
@@ -19,34 +19,15 @@ The red "P" button provides access to several program-wide settings such as:
 * The size of the magic lens (can also be adapted via Ctrl + Mouse Wheel in the slicer windows) and the magic lens frame width
 * Whether to use Compression for storing MetaImages (default: true), disable if you encounter problems when writing Meta Images (the compression is known to cause problems for file sizes > 4GB).
 
-Widgets:
-* [[3D Renderer]]
-* [[2D Slicers]]
-
-
-## Slicer settings
-The yellow "S" button provides access to slicer settings (which are applied to the 3 axis-aligned slicer dockwidgets), such as:
-
-* "Link Views" (default: false) - whether moving the mouse in the slicer should change the slicing plane in the other slice views
-* "Show Position" (default: true) - whether the position in other slicers should be indicated with a green rectangle (note: currently does not work for images with a spacing below ~ 0.43).
-* "Show Isolines" (default: false) - whether a number of isolines should be generated and shown (see also "Number of Isolines", "Min Isovalue", "Max Isovalue")
-* "Linear Interpolation (default: true) - whether rendering should use linear interploation (less block artefacts, but picture can look blurry)
-* "Number of Isolines" (default: 5) - how many iso lines should be shown if that feature is turned on (see "Show Isolines).
-* "Min Isovalue" (default: 20000) - minimum iso value for isolines feature (see "Show Isolines")
-* "Max Isovalue" (default: 40000) - maximum iso value for isolines feature (see "Show Isolines")
-* "Snake Slices"
-* "Link MDIs" (default: false) - whether to highlight the position in the current slicer also in the other open files.
-
-## Key commands
-
-When the slicer is highlighted (click on it once to highlight it), these key commands are available:
-* 'r' resets the view
-
-## Customize Interface
+## Widgets
 
 You can enable or disable any of the views through the right-click-menu of any view's title bar:
 
 [[images/dockwidgets_customize.png]]
+
+Detailed description of the available widgets:
+* [[3D Renderer]]
+* [[2D Slicers]]
 
 ## Extend open\_iA
 
