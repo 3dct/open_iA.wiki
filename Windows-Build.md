@@ -1,12 +1,13 @@
-This document describes how to build open\_iA and required libraries with Visual Studio 2015.
-Note that while open\_iA builds under Visual Studio 2017, you will probably still require the Windows 8.1 SDK and Visual Studio 2015 to be installed, as at least in our Windows 7 test system, CMake did not recognize the Windows 10 SDK yet.
+This document describes how to build open\_iA and required libraries under Windows.
+
+Even though in this guide we will just refer to the 2015 version, open\_iA also builds with Visual Studio 2013 and 2017. Note under Visual Studio 2017, you will probably still require the Windows 8.1 SDK and Visual Studio 2015 to be installed, as at least in our Windows 7 test system, CMake did not recognize the Windows 10 SDK yet.
 
 ## Prerequisites
 * [Visual Studio 2015](https://www.visualstudio.com/downloads/download-visual-studio-vs) (Community Edition is sufficient)
 * [Windows 8.1 SDK](https://developer.microsoft.com/en-us/windows/downloads/windows-8-1-sdk) (typically installed already by the Visual Studio installer!)
 * [CMake](http://www.cmake.org/cmake/resources/software.html) (>= 3.1.x required for VS2015 generator)
 * [git](https://git-scm.com/download/win)
-* OpenCL SDK - depending on your graphics card, choose the appropriate one, e.g. AMD (http://developer.amd.com/tools-and-sdks/opencl-zone/amd-accelerated-parallel-processing-app-sdk/), Intel (https://software.intel.com/en-us/intel-opencl) or Nvidia (https://developer.nvidia.com/cuda-downloads - yes, the CUDA SDK, even though you only need the OpenCL headers from it)
+* OpenCL SDK - choose any OpenCL/GPU development kit, e.g. from AMD (http://developer.amd.com/tools-and-sdks/opencl-zone/amd-accelerated-parallel-processing-app-sdk/), Intel (https://software.intel.com/en-us/intel-opencl) or Nvidia CUDA SDK (https://developer.nvidia.com/cuda-downloads). You will only need the OpenCL headers and library, so the CLHPP from Khronos (https://github.com/KhronosGroup/OpenCL-CLHPP) should also be enough, but you would have to build that yourself.
 
 For the libraries below, we usually try to support the latest versions. If those don't work for you, check our [[Supported library versions]] to see which versions we tested each release with!
 
