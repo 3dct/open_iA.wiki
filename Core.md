@@ -26,6 +26,7 @@ You can enable or disable any of the views through the right-click-menu of any v
 Detailed description of the available widgets:
 * [[3D Renderer]]
 * [[2D Slicers]]
+* [[Data Modalities]]
 
 ## Extend open\_iA
 
