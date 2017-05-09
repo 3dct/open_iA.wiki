@@ -6,12 +6,9 @@ The main functionality of the core is to provide a 3D rendering view for all loa
 
 [[images/interface.png]]
 
-General program preferences and display options for slicer and 3D renderer are available through the settings buttons labeled "P", "S" and "R" in the bottom toolbar:
-
-[[images/settings.png]]
-
 ## Preferences
-The red "P" button provides access to several program-wide settings such as:
+[[images/settings.png]]
+The settings button labeled "P" in the bottom toolbar provides access to several program-wide settings such as:
 
 * Whether logs should be written to a logfile (in addition to the console window, which is automatically opening when required and where messages are always shown). The name of the logfile is "debug.log", it is written to the working directory used for starting open\_iA (typically the directory where the executable resides).
 * Whether results are shown in a new window (default: yes). If this is set to not checked, processing is performed "in place", that is, the existing window is reused and its image discarded after a filter is finished.
