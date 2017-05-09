@@ -1,6 +1,8 @@
-This document describes how to build open\_iA and required libraries under Windows.
+This document describes how to build open\_iA and required libraries under Windows with Visual Studio.
 
-Even though in this guide we will just refer to the 2015 version, open\_iA also builds with Visual Studio 2013 and 2017. Note under Visual Studio 2017, you will probably still require the Windows 8.1 SDK and Visual Studio 2015 to be installed, as at least in our Windows 7 test system, CMake did not recognize the Windows 10 SDK yet.
+Even though in this guide we will just refer to the 2015 version, open\_iA also builds with Visual Studio 2013 and 2017. *Make sure you replace any reference to a specific Visual Studio version with the one that you actually are using!* 
+
+Note that under Visual Studio 2017, you will probably still require the Windows 8.1 SDK and Visual Studio 2015 to be installed, as at least in our Windows 7 test system, CMake did not recognize the Windows 10 SDK yet.
 
 ## Prerequisites
 * [Visual Studio 2015](https://www.visualstudio.com/downloads/download-visual-studio-vs) (Community Edition is sufficient)
