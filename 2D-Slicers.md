@@ -1,4 +1,6 @@
 ## Settings
+[[images/slicer-settings.png]]
+
 The yellow "S" button in the toolbar provides access to slicer settings (which are applied to the 3 axis-aligned slicer widgets), such as:
 
 * "Link Views" (default: false) - whether moving the mouse in the slicer should change the slicing plane in the other slice views

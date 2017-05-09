@@ -1,4 +1,6 @@
 ## Settings
+[[images/renderer-settings.png]]
+
 The orange "R" button in the toolbar provides access to renderer settings (which are applied to the 3D rendering widget), such as:
 
 * "Show slicers" (default: false) - determines whether the slice axes are also applied in the 3D renderer, meaning that the 3D volume will be cut along each axis at the position currently selected in the respective slicer. Slice direction can be reversed through 'x', 'y' and 'z' keys when the 3D renderer dockwidget has the focus.

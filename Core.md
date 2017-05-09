@@ -7,7 +7,7 @@ The main functionality of the core is to provide a 3D rendering view for all loa
 [[images/interface.png]]
 
 ## Preferences
-[[images/settings.png]]
+[[images/preferences.png]]
 
 The settings button labeled "P" in the bottom toolbar provides access to several program-wide settings such as:
 
@@ -21,7 +21,7 @@ The settings button labeled "P" in the bottom toolbar provides access to several
 
 You can enable or disable any of the views through the right-click-menu of any view's title bar:
 
-[[images/dockwidgets_customize.png]]
+[[images/dockwidgets\_customize.png]]
 
 Detailed description of the available widgets:
 * [[3D Renderer]]
