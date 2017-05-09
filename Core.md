@@ -47,7 +47,7 @@ The yellow "S" button provides access to slicer settings (which are applied to t
 
 ## Key commands
 
-When the 3D renderer window is highlighted, these key commands are available:
+When the 3D renderer window is highlighted (click on it once to highlight it), these key commands are available:
 * 'r' resets the view
 * 'j' switches to joystick navigation mode
 * 't' switches to trackball navigation mode
@@ -55,9 +55,9 @@ When the 3D renderer window is highlighted, these key commands are available:
 * 'c' switches to camera modification mode (interaction will modify the camera perspective)
 
 When the "Show slicers" mode is enabled (see rendering settings, above):
-* pressing the 'x', 'y' and 'z' keys will switch the cutting direction of the respective axis.
+* pressing the 'x', 'y' and 'z' keys will switch the cutting direction of the respective axis ('y' will for example switch the slicing direction in the xz-plane).
 
-When the slicer is highlighted, these key commands are available:
+When the slicer is highlighted (click on it once to highlight it), these key commands are available:
 * 'r' resets the view
 
 ## Customize Interface
