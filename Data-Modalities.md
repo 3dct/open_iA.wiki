@@ -6,6 +6,12 @@ The checkbox in front of each entry in the list on the left determines whether t
 A reference to all the datasets currently shown in this widget are stored when you choose the "Save Project" option from the file menu.
 
 With the "+" button, you can add additional modalities to be analyzed within the same window, with "-" you remove a marked modality from display.
+The "3D Magic Lens" checkbox, when checked, activates a magic lens in the 3D renderer. You can add individual datasets to it via their properties, see below.
+The "Manual Registration" checkbox, when checked, activates an interaction mode in the 3D renderer, where you can move actors around manually. In that mode, the mouse interaction in the renderer is as follows:
+* Mouse Drag: rotates the dataset below the mouse around its center
+* Shift + Mouse Drag: moves the dataset below the mouse
+* Ctrl + Mouse Drag: rotates the dataset around the viewing axis
+
 When pressing the "Edit" button, a dialog appears with which you can modify some aspects of the modality:
 
 [[images/data-modality-properties.png]]
