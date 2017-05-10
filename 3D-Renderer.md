@@ -6,6 +6,7 @@ Navigation works mainly via mouse, you can:
 * Ctrl + Mouse Drag rotates the dataset around the viewing direction
 
 In the top section of the rendering widget, there is a button bar:
+
 [[images/renderer-topbar.png]]
 
 Via the +X/-X, +Y/-Y, +Z/-Z, Iso buttons you can set the camera direction (the renderer typically starts with camera direction Iso). You can also store a screenshot of the current view, or a movie of the rotation of the shown dataset around one of the three coordinate system axes. The rightmost button enlarges the 3D renderer to take up all the space in the current window.
