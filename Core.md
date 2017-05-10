@@ -19,15 +19,18 @@ The settings button labeled "P" in the bottom toolbar provides access to several
 
 ## Widgets
 
-You can enable or disable any of the views through the right-click-menu of any view's title bar:
-
-[[images/dockwidgets_customize.png]]
-
-Detailed description of the available widgets:
+These are the main widgets, which are always available:
 * [[3D Renderer]]
 * [[2D Slicers]]
 * [[Histogram]]
 * [[Data Modalities]]
+* [[Profile Plot]]
+
+More widgets can be added by additional [[Filters]] and [[Tools]].
+
+You can enable or disable any of the views through the right-click-menu of any view's title bar:
+
+[[images/dockwidgets_customize.png]]
 
 ## Extend open\_iA
 
