@@ -1,5 +1,11 @@
 In a standard setup, there are three slicer widgets shown, each shows an axis-aligned cut through the loaded dataset, along a specified and changeable slice number.
 Use the scrollbar on the right or the spin box on the upper left to change the slice currently shown.
+You can zoom in and out via the mouse wheel, and pan the view around (i.e., move the dataset) by pressing Shift + dragging the mouse.
+
+On the top right, a button bar is available:
+[[images/slicer-topbar.png]]
+
+The first button in it stores a movie of scrolling through the whole range of slices in this widget. The second button stores a screenshot of this widget, the third saves an image stack of all slicers. The rightmost button enlarges the slicer widget to take up all the space in the current window.
 
 ## Settings
 [[images/slicer-settings.png]]
