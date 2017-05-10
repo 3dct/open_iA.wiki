@@ -1,3 +1,28 @@
+This widget shows a 3D rendering of the datasets selected in the [[Data Modalities]] widget, appyling the transfer functions specified in the [[Histogram]] widget.
+
+Navigation works mainly via mouse, you can:
+* Mouse Drag (Left-clicking and then moving) the mouse rotates the view around the dataset center
+* Shift + Mouse Drag moves the dataset around
+* Ctrl + Mouse Drag rotates the dataset around the viewing direction
+
+In the top section of the rendering widget, there is a button bar:
+[[images/renderer-topbar.png]]
+
+Via the +X/-X, +Y/-Y, +Z/-Z, Iso buttons you can set the camera direction (the renderer typically starts with camera direction Iso). You can also store a screenshot of the current view, or a movie of the rotation of the shown dataset around one of the three coordinate system axes. The rightmost button enlarges the 3D renderer to take up all the space in the current window.
+
+## Key Commands
+
+When the 3D renderer window is highlighted (click on it once to highlight it), these key commands are available:
+* 'r' resets the view
+* 'j' switches to joystick navigation mode
+* 't' switches to trackball navigation mode
+* 'a' switches to actor modification mode (a single volume or polygon will be modified through the interaction)
+* 'c' switches to camera modification mode (interaction will modify the camera perspective)
+
+When the "Show slicers" mode is enabled (see rendering settings, above):
+* pressing the 'x', 'y' and 'z' keys will switch the cutting direction of the respective axis ('y' will for example switch the slicing direction in the xz-plane).
+
+
 ## Settings
 [[images/renderer-settings.png]]
 
@@ -12,15 +37,3 @@ The orange "R" button in the toolbar provides access to renderer settings (which
 * "Ambient lighting", "Diffuse lighting", "Specular lighting", "Specular power" (default: 0.2, 0.5, 0.7, 10) - parameters to the shading/lighting model used for volume rendering
 * "Background top" (default: #7FAAFF), "Background bottom" (default: #FFFFFF) - colors used for the renderer background (gradient from top to bottom)
 * "Renderer type" - mode used for volume rendering. Typically you should use Default/GPU renderer, as it is faster, but in some instances, you may want to try RayCastRenderMode.
-
-## Key Commands
-
-When the 3D renderer window is highlighted (click on it once to highlight it), these key commands are available:
-* 'r' resets the view
-* 'j' switches to joystick navigation mode
-* 't' switches to trackball navigation mode
-* 'a' switches to actor modification mode (a single volume or polygon will be modified through the interaction)
-* 'c' switches to camera modification mode (interaction will modify the camera perspective)
-
-When the "Show slicers" mode is enabled (see rendering settings, above):
-* pressing the 'x', 'y' and 'z' keys will switch the cutting direction of the respective axis ('y' will for example switch the slicing direction in the xz-plane).
