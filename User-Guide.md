@@ -1,3 +1,3 @@
-* The [[Core]] provides some basic tools for displaying volumetric datasets.
-* Some [[Filters]], implemented in Modules, are included which allow to perform several image processing and analysis tasks.
+* The [[Core]] provides tools for displaying volumetric datasets.
+* Several [[Filters]] are included which perform a variety of image processing algorithms on volumetric datasets.
 * [[Tools]] provide analysis support for specific scenarios.
