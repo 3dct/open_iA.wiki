@@ -9,6 +9,8 @@ The color is specified by entering points (just click anywhere in the chart to a
 In between points, colors are interpolated linearly.
 The y-Axis of the transfer function specifies the opacity - moving a point lower on the chart increases its transparency (i.e., reduces its opacity), moving a point upwards reduces its transparency (i.e., increases its opacity).
 
+The number of bins used for the histogram can be changed in the [program preferences](Core#preferences).
+
 The chart has a context menu (access by right-clicking on it), through which you can access additional functionality such as deleting a point, or saving and loading transfer functions:
 
 [[images/histogram-contextmenu.png]]
