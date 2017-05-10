@@ -17,3 +17,4 @@ The yellow "S" button in the toolbar provides access to slicer settings (which a
 
 When the slicer is highlighted (click on it once to highlight it), these key commands are available:
 * 'r' resets the view
+* 'm' enables a measurement mode. The position under the mouse cursor when pressing 'm' is considered as the starting point. Any further mouse movement causes a line and a circle to be drawn to the current mouse curser, and the tooltip displays the distance from the starting point to the current location. Pressing the Escape key terminates the measurement mode.
