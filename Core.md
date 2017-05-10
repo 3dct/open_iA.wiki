@@ -25,6 +25,8 @@ These are the main widgets, which are always available:
 * [[Histogram]]
 * [[Data Modalities]]
 * [[Profile Plot]]
+* Logs: Shows a history of the actions performed on the current window.
+* Image Properties: Shows a summary of the properties of all datasets currently loaded in this window.
 
 More widgets can be added by additional [[Filters]] and [[Tools]].
 
