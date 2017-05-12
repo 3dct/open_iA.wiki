@@ -4,6 +4,7 @@ By default, these tools are shipped with open_iA:
 * [[FiberScout]]
 * [[FuzzyFeatureTracking]]
 * [[GEMSe]]
+* [[MObjects]]
 * [[PorosityAnalyzer]]
 * [[XRF]]
 
