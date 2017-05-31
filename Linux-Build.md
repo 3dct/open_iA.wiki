@@ -143,3 +143,7 @@ A leading `$` in code-formatted parts denotes commands to be executed on the she
 	* Generate. There should be no more errors.
 * Go back to the command line, and enter the bin directory: `$ cd /workspace/open_iA/bin`
 * Build: `$ make -j 8`
+
+# Troubleshooting
+**Problem:** The open_iA build fails with "[...]dreamcaster.h:25:30: fatal error: ui_dream_caster4.h: File or directory not found"
+Workaround: Run cmake once more
