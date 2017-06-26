@@ -18,7 +18,7 @@ In that case please switch to one of the library versions listed here.
 * ITK 4.9.0 - 4.12.0
 * VTK 7.0.0 - 8.0.0
 * 5.3.0 - 5.9.0
-Eigen 3.2.10 - 3.3.4
+* Eigen 3.2.10 - 3.3.4
 
 # open_iA 2017.05
 
