@@ -11,7 +11,7 @@ Note that under Visual Studio 2017, you will probably still require the Windows 
 * [git](https://git-scm.com/download/win)
 * OpenCL SDK - choose any OpenCL/GPU development kit, e.g. from AMD (http://developer.amd.com/tools-and-sdks/opencl-zone/amd-accelerated-parallel-processing-app-sdk/), Intel (https://software.intel.com/en-us/intel-opencl) or Nvidia CUDA SDK (https://developer.nvidia.com/cuda-downloads). You will only need the OpenCL headers and library, so the CLHPP from Khronos (https://github.com/KhronosGroup/OpenCL-CLHPP) should also be enough, but you would have to build that yourself.
 
-For the libraries below, we usually try to support the latest versions. If those don't work for you, check our [[Supported library versions]] to see which versions we tested each release with!
+For the libraries below, we usually try to support the latest versions. If those don't work for you, check [our list of supported operating systems, library versions and tools](Compatibility)!
 
 ## Qt
 
