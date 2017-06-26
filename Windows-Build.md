@@ -100,15 +100,13 @@ When using downloaded source zip:
 * Turn on advanced mode
 * Press "Configure"
 * CMake options that need to be enabled:
-  * BUILD_SHARED_LIBS
-  * VTK_Group_Rendering
   * VTK_USE_64BIT_IDS
+  * VTK_LEGACY_REMOVE
   * Module_vtkGUISupportQt
   * Module_vtkGUISupportQtOpenGL
   * Module_vtkRenderingQt
   * Module_vtkViewsQt
 * Set VTK_RENDERING_BACKEND to "OpenGL2" when compiling version 2016.06, to "OpenGL" if you are building the current develop branch or a newer version (open\_iA 2016.06 source code supports only the new "OpenGL2" backend, but the rendering of multiple volumes does not seem to be properly implemented yet in this new backend; the volume added last will complete occlude any other volumes in the same area; therefore, support for the old OpenGL backend has been added again and will be supported in parallel in the foreseeable future).
-* To remove legacy code and warnings, you can set VTK_LEGACY_SILENT and/or VTK_LEGACY_REMOVE.
 * Cmake options that need to be disabled (they already should be disabled by default):
   * BUILD_TESTING
   * BUILD_EXAMPLES
@@ -141,9 +139,6 @@ When using downloaded source zip:
   * Module_ITKReview
   * Module_ITKVtkGlue
   * In case you have enabled Module_SCIFIO, note that including this module might have side effects, such as getting an error message when loading files in open\_iA if SCIFIO_PATH environment variable is not set to point to the jar files required by it, see the CMake warning open\_iA generates when building with ITK with SCIFIO enabled.
-* Cmake options that need to be disabled:
-  * BUILD_TESTING
-  * BUILD_EXAMPLES
 * Configure. Depending on your system, it will result in an error regarding missing VTK or OpenCL.
   * For VTK:
     * Set VTK_DIR to your vtk-bin-dir
