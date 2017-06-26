@@ -3,17 +3,38 @@ This page lists the versions of libraries and tools we used to build and test fo
 Other versions might work, it is however possible that you encounter build problems.
 In that case please switch to one of the library versions listed here.
 
-# (Upcoming) open_iA 2017.04
+# (Upcoming) 2017.09
+
+## Operating Systems
+* Windows 7-10
+* **Mac OS 10.12**
+* Several Linux Distributions:
+  * Ubuntu 16.04
+  * Fedora 25
+  * openSUSE Leap 42.1
+  * Debian 7
+
+## Libraries
+* ITK 4.9.0 - 4.12.0
+* VTK 7.0.0 - 8.0.0
+* 5.3.0 - 5.9.0
+Eigen 3.2.10 - 3.3.4
+
+# open_iA 2017.05
 
 ## Operating Systems
 * Windows 7-10
 * Ubuntu 16.04
 * Fedora 25
 * openSUSE Leap 42.1
-* arch Linux ?
+
+## Tools
+* Visual Studio 2013-2017
+* g++ 5.4.0 - 6.3.0
+* CMake 3.5 - 3.9
 
 ## Libraries
-* ITK 4.9.0 - 4.11 (4.11.0 requires a small patch, see [[ITK-4.11-Build-fix]]).
+* ITK 4.9.0 - 4.11.1.
 * VTK 7.0.0 - 7.1.1
 * Qt 5.3.0 - 5.8.0
 * Eigen 3.2.10 - 3.3.3
