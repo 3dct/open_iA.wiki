@@ -99,17 +99,13 @@ When using downloaded source zip:
 * When asked, specify "Visual Studio 14 2015 Win64" as generator, leave "Use default native compilers" checked
 * Turn on advanced mode
 * Press "Configure"
-* CMake options that need to be enabled:
-  * VTK_USE_64BIT_IDS
+* CMake options that need to be enabled (compared to the default configuration):
   * VTK_LEGACY_REMOVE
   * Module_vtkGUISupportQt
   * Module_vtkGUISupportQtOpenGL
   * Module_vtkRenderingQt
   * Module_vtkViewsQt
-* Set VTK_RENDERING_BACKEND to "OpenGL2" when compiling version 2016.06, to "OpenGL" if you are building the current develop branch or a newer version (open\_iA 2016.06 source code supports only the new "OpenGL2" backend, but the rendering of multiple volumes does not seem to be properly implemented yet in this new backend; the volume added last will complete occlude any other volumes in the same area; therefore, support for the old OpenGL backend has been added again and will be supported in parallel in the foreseeable future).
-* Cmake options that need to be disabled (they already should be disabled by default):
-  * BUILD_TESTING
-  * BUILD_EXAMPLES
+* Set VTK_RENDERING_BACKEND to "OpenGL"
 * Run Configure again
 * Set VTK_Qt_VERSION to 5
 * If asked for Qt5 directories, enter, e.g. for Widgets: `Qt-bin-dir/qtbase/lib/cmake/Qt5Widgets`
@@ -132,9 +128,8 @@ When using downloaded source zip:
 * Specify source directory itk-src-dir, and an arbitrary itk-bin-dir (e.g. C:\Tools\itk\bin-vs2015-4.9.0)
 * Press "Configure"
 * When asked, specify "Visual Studio 14 2015 Win64" as generator, leave "Use default native compilers" checked
-* Cmake options that need to be enabled:
+* Cmake options that need to be enabled (compared to the default configuration):
   * BUILD_SHARED_LIBS 
-  * ITK_USE_64BITS_IDS
   * ITK_USE_GPU
   * Module_ITKReview
   * Module_ITKVtkGlue
