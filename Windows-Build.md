@@ -101,6 +101,7 @@ When using downloaded source zip:
 * Press "Configure"
 * CMake options that need to be enabled (compared to the default configuration):
   * VTK_LEGACY_REMOVE
+  * VTK_LEGACY_SILENT
   * Module_vtkGUISupportQt
   * Module_vtkGUISupportQtOpenGL
   * Module_vtkRenderingQt
