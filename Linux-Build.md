@@ -52,9 +52,10 @@ A leading `$` in code-formatted parts denotes commands to be executed on the she
 	* Source: `/workspace/vtk/src-7.0.0`
 	* Binaries: `/workspace/vtk/bin-7.0.0`
 	* Make sure that the option "Advanced" is ticked
-	* Then click on the "Configure" button. A window will pop up. Please then chose the build system you want to use (typically this will be "Eclipse CDT4 - Unix Makefiles"), then press "Finish" button.
-	* After the first configure run, set the following configuration:
-	* When starting from the default config in a new build directory, you have to enable:
+	* Click on the "Configure" button. A window will pop up. Please then chose the build system you want to use (typically this will be "Eclipse CDT4 - Unix Makefiles"), then press "Finish" button.
+	* CMake options that need to be enabled (compared to the default configuration): 
+		- VTK_LEGACY_REMOVE
+		- VTK_LEGACY_SILENT
 		- Module_vtkGUISupportQt
 		- Module_vtkGUISupportQtOpenGL
 		- Module_vtkRenderingQt
