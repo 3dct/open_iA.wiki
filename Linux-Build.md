@@ -60,7 +60,6 @@ A leading `$` in code-formatted parts denotes commands to be executed on the she
 		- Module_vtkGUISupportQtOpenGL
 		- Module_vtkRenderingQt
 		- Module_vtkViewsQt
-	* Add `-std=c++11` to CMAKE_CXX_FLAGS
 	* Set VTK_RENDERING_BACKEND "OpenGL".
 	* Press "Configure" again.
 		* Set VTK_Qt_VERSION to 5
@@ -92,7 +91,6 @@ A leading `$` in code-formatted parts denotes commands to be executed on the she
 		- Module_ITKReview
 		- Module_ITKVtkGlue
 		- VCL_INCLUDE_CXX_0X
-	* Add `-std=c++11` to CMAKE_CXX_FLAGS
 	* In case you have enabled Module_SCIFIO, note that including this module might have side effects, such as getting an error message when loading files in open\_iA if SCIFIO_PATH environment variable is not set to point to the jar files required by it, see the CMake warning open\_iA generates when building with ITK with SCIFIO enabled.
 	* Configure
 	* OpenCL will probably be missed
