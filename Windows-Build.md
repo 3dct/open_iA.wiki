@@ -2,10 +2,10 @@ This document describes how to build open\_iA and required libraries under Windo
 
 Even though in this guide we will just refer to the 2015 version, open\_iA also builds with Visual Studio 2013 and 2017. *Make sure you replace any reference to Visual Studio 2015 with the version that you actually are using!* 
 
-Note that under Visual Studio 2017, you will probably still require the Windows 8.1 SDK and Visual Studio 2015 to be installed, as at least in our Windows 7 test system, CMake did not recognize the Windows 10 SDK yet.
+Note that under Visual Studio 2017, you will probably still require the Windows 8.1 SDK and Visual Studio 2015 to be installed, as at least in our Windows 7 test system, CMake did not recognize the Windows 10 SDK yet. Also, the CUDA framework required by the AstraReconstruction module does not support Visual Studio 2017 yet, so we recommend sticking to Visual Studio 2015 for the time being.
 
 ## Prerequisites
-* [Visual Studio 2015](https://www.visualstudio.com/downloads/download-visual-studio-vs) (Community Edition is sufficient)
+* [Visual Studio >= 2013](https://www.visualstudio.com/downloads/download-visual-studio-vs) (Community Edition is sufficient)
 * [Windows 8.1 SDK](https://developer.microsoft.com/en-us/windows/downloads/windows-8-1-sdk) (typically installed already by the Visual Studio installer!)
 * [CMake](http://www.cmake.org/cmake/resources/software.html) (>= 3.1.x required for VS2015 generator)
 * [git](https://git-scm.com/download/win)
