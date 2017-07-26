@@ -54,15 +54,13 @@ A leading `$` in code-formatted parts denotes commands to be executed on the she
 	* Make sure that the option "Advanced" is ticked
 	* Then click on the "Configure" button. A window will pop up. Please then chose the build system you want to use (typically this will be "Eclipse CDT4 - Unix Makefiles"), then press "Finish" button.
 	* After the first configure run, set the following configuration:
-	* Enable:
-		- VTK_Group_Rendering
-		- VTK_USE_64BIT_IDS
+	* When starting from the default config in a new build directory, you have to enable:
 		- Module_vtkGUISupportQt
 		- Module_vtkGUISupportQtOpenGL
 		- Module_vtkRenderingQt
 		- Module_vtkViewsQt
 	* Add `-std=c++11` to CMAKE_CXX_FLAGS
-	* Set VTK_RENDERING_BACKEND to "OpenGL2" when compiling version 2016.06, to "OpenGL" if you are building the current develop branch or a newer version (open\_iA 2016.06 source code supports only the new "OpenGL2" backend, but the rendering of multiple volumes does not seem to be properly implemented yet in this new backend; the volume added last will complete occlude any other volumes in the same area; therefore, support for the old OpenGL backend has been added again and will be supported in parallel in the foreseeable future).
+	* Set VTK_RENDERING_BACKEND "OpenGL".
 	* Press "Configure" again.
 		* Set VTK_Qt_VERSION to 5
 		* set QT_QMAKE_EXECUTABLE to `/workspace/qt/bin-5.6.1/qtbase/bin/qmake`
@@ -93,9 +91,6 @@ A leading `$` in code-formatted parts denotes commands to be executed on the she
 		- Module_ITKReview
 		- Module_ITKVtkGlue
 		- VCL_INCLUDE_CXX_0X
-	* Disable:
-		- BUILD_EXAMPLES
-		- BUILD_TESTING
 	* Add `-std=c++11` to CMAKE_CXX_FLAGS
 	* In case you have enabled Module_SCIFIO, note that including this module might have side effects, such as getting an error message when loading files in open\_iA if SCIFIO_PATH environment variable is not set to point to the jar files required by it, see the CMake warning open\_iA generates when building with ITK with SCIFIO enabled.
 	* Configure
