@@ -136,8 +136,9 @@ If you want to build Qt yourself, here is our recommended build procedure:
 
 # Build open_iA
 
-- Open a terminal window, type: `$ cd /workspace/open_iA`
-- Clone the open_iA project: `$ git clone https://github.com/3dct/open_iA.git`
+- Create a folder for open_iA, e.g. `/workspace/open_iA`
+- Open a terminal window in that folder
+- Clone the open_iA project into the src subfolder: `$ git clone https://github.com/3dct/open_iA.git src`
 - Open CMake GUI and set:
   - Source: `/workspace/open_iA/src`
   - Binaries: `/workspace/open_iA/bin`
