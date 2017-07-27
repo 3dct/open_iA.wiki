@@ -28,9 +28,10 @@ You have several options:
 
 ## Qt
 You have two options:
-- Install the version included in the distribution's repository (recommended). On Ubuntu, execute:
+- Install the version included in the distribution's repository (recommended).
+  - On Ubuntu, execute:
   `$ sudo apt-get install qtbase5-dev libqt5x11extras5-dev qttools5-dev`
-  or the equivalent packages on your linux distribution. On Arch/Manjaro, this for example would be:
+  - On Arch/Manjaro, you have to execute:
   `$ sudo pacman -S qt5-base qt5-x11extras qt5-tools`
 - Build Qt yourself.
 
