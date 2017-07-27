@@ -23,13 +23,9 @@ A leading `$` in code-formatted parts denotes commands to be executed on the she
 ## Qt
 You have two options:
 * Install the version included in the distribution's repository (recommended). On Ubuntu, execute:
-
-   sudo apt-get install qtbase5-dev libqt5x11extras5-dev qttools5-dev
-
- or the equivalent packages on your linux distribution. On Arch/Manjaro, this for example would be:
-
-  sudo pacman -S qt5-base qt5-x11extras qt5-tools
-
+  `sudo apt-get install qtbase5-dev libqt5x11extras5-dev qttools5-dev`
+  or the equivalent packages on your linux distribution. On Arch/Manjaro, this for example would be:
+  `sudo pacman -S qt5-base qt5-x11extras qt5-tools`
 * Build Qt yourself.
 
 If you want to build Qt yourself, here is our recommended build procedure:
