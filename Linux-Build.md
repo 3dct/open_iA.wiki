@@ -8,7 +8,7 @@ A leading `$` in code-formatted parts denotes commands to be executed on the she
 - VTK (>= 6.0)
 - OpenCL SDK
 - ITK (>= 4.5)
-- optional: ASTRA Toolbox, eigen, fftw
+- optional: ASTRA Toolbox, eigen
 
 ## git
 Install the git version control software. On Ubuntu, this can be achieved by executing the following command in a terminal: `$ sudo apt-get install git`
@@ -113,14 +113,6 @@ If you want to build Qt yourself, here is our recommended build procedure:
   - Generate. There should be no more errors.
 - Open a command line and go to /workspace/itk/bin-4.12.0
 - Build: `make -j 8`
-
-## fftw
-- Download latest version from fftw.org (e.g. 3.3.4, http://www.fftw.org/fftw-3.3.4.tar.gz) to `/workspace`, open command line there
-- Extract: `$ tar xf fftw-3.3.4.tar.gz`
-- Remove archive `$ rm fftw-3.3.4.tar.gz`
-- Enter directory: `$ cd fftw-3.3.4`
-- Configure: `$ ./configure`
-- Build: `$ make`
 
 ## eigen
 - Only used in SegmentationRandomWalker module, and optional there
