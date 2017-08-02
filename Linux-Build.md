@@ -125,7 +125,7 @@ If you want to build Qt yourself, here is our recommended build procedure:
 ## ASTRA Toolbox
 - Only required for the AstraReconstruction module (open_iA >= 2017.08)
 - Building this library requires several other libraries:
-  - NVidia CUDA SDK (install from repositories, e.g. `$ sudo apt-get install nvidia-cuda-dev`, or download installer from https://developer.nvidia.com/cuda-downloads)
+  - NVidia CUDA SDK (install from repositories, e.g. `$ sudo apt-get install nvidia-cuda-dev`, or download installer from https://developer.nvidia.com/cuda-downloads. **Note:** You will also have to make sure CUDA is set up properly, see e.g. http://docs.nvidia.com/cuda/cuda-installation-guide-linux/index.html)
   - Boost (install from repositories: `$ sudo apt-get install libboost1.58-dev`)
   - Automake/Autoconf and libtool (install with `$ sudo apt-get install automake libtool`)
 - Download the latest version from http://astra-toolbox.com (e.g. 1.8, http://astra-toolbox.com/files/astra-1.8/astra-1.8.tar.bz2) to `/workspace/astra`, and open a command line there
