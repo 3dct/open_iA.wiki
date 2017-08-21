@@ -1,9 +1,8 @@
 This document describes how to build open\_iA and required libraries under Windows with Visual Studio.
 
-**Note**: This guide we just refer to the 2015 version, even though _the open\_iA core and most modules_ should also build with Visual Studio 2013 and 2017.
-Under Visual Studio 2017, you will require the Windows 8.1 SDK and Visual Studio 2015 to be installed, as in our tests, CMake couldn't create a configuration for Windows 10 SDK. Also, the CUDA framework required by the AstraReconstruction module does not support Visual Studio 2017 yet. And since we do not explicitly test Visual Studio 2013, it might be that some C++11 or C++14 language feature that we are using isn't supported by VS 2013 version.
+**Note**: This guide refers to Visual Studio version 2015, even though _the open\_iA core and most modules_ should also build with Visual Studio 2013 and 2017. Under Visual Studio 2017, you will however require the Windows 8.1 SDK and Visual Studio 2015 to be installed anyway, as in our experience, CMake cannot create a configuration for Windows 10 SDK yet. Also, the CUDA framework required by the AstraReconstruction module does not support Visual Studio 2017 yet. And since we do not explicitly test Visual Studio 2013, it might be that some C++11 or C++14 language feature that we are using isn't supported by that version.
 
-**At the moment, we therefore highly recommend sticking to Visual Studio 2015!** In case you want to/have to use another version, make sure you replace any reference to Visual Studio 2015 with the appropriate reference for the version that you actually are using; and prepare having to do manual corrections!
+**At the moment, we therefore highly recommend using Visual Studio 2015.** In case you want to/have to use another version, make sure you replace any reference to Visual Studio 2015 with the appropriate reference for the version that you actually are using; and prepare having to do manual corrections!
 
 ## Prerequisites
 * [Visual Studio 2015](https://www.visualstudio.com/de/vs/older-downloads) (Community Edition is sufficient)
