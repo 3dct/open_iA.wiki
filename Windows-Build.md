@@ -6,7 +6,7 @@ Under Visual Studio 2017, you will require the Windows 8.1 SDK and Visual Studio
 **At the moment, we therefore highly recommend sticking to Visual Studio 2015!** In case you want to/have to use another version, make sure you replace any reference to Visual Studio 2015 with the appropriate reference for the version that you actually are using; and prepare having to do manual corrections!
 
 ## Prerequisites
-* [Visual Studio >= 2013](https://www.visualstudio.com/downloads/download-visual-studio-vs) (Community Edition is sufficient)
+* [Visual Studio 2015](https://www.visualstudio.com/de/vs/older-downloads) (Community Edition is sufficient)
 * [Windows 8.1 SDK](https://developer.microsoft.com/en-us/windows/downloads/windows-8-1-sdk) (typically installed already by the Visual Studio installer!)
 * [CMake](http://www.cmake.org/cmake/resources/software.html) (>= 3.1.x required for VS2015 generator)
 * [git](https://git-scm.com/download/win)
