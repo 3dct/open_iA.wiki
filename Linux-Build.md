@@ -3,10 +3,10 @@ A leading `$` in code-formatted parts denotes commands to be executed on the she
 
 # Prerequisites
 - git
-- cmake (>= 3.0)
+- CMake (>= 3.0)
+- OpenCL SDK
 - Qt (> 5.0)
 - VTK (>= 6.0)
-- OpenCL SDK
 - ITK (>= 4.5)
 - optional: ASTRA Toolbox, eigen
 
