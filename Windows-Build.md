@@ -156,6 +156,31 @@ When using downloaded source zip:
 * This is a header-only library; there is no need to build it
 * During open\_iA build, set EIGEN3_INCLUDE_DIR to this directory
 
+## HDF5
+*Optional* - required if you want to be able to read arbitrary HDF5 files (open\_iA > 2017.05).
+
+* Download and install the appropriate binary version for your Windows version from here: https://www.hdfgroup.org/downloads/hdf5/
+
+## ASTRA Toolbox
+*Optional* - only required if you want to build and use the ASTRA reconstruction methods
+
+You have two options:
+* You can use a pre-built version (download the MATLAB version from http://astra-toolbox.com/files/astra-1.8/astra-1.8-matlab-win-x64.zip), or
+* You can build the library on your own (only recommended in case you want to debug into it)
+
+Here's a short introduction into compiling this library (in case you chose option 1 above, no need to continue):
+Building this library requires several other libraries: 
+* NVidia CUDA SDK (install the version for your Windows version from https://developer.nvidia.com/cuda-downloads)
+* boost (e.g. 1.64.0: https://dl.bintray.com/boostorg/release/1.64.0/source/boost_1_64_0.zip) 
+  * To build, first execute  `bootstrap.bat`
+  * Then, to build boost (with VS 2015) in 64 bit, execute in a command line:
+	`b2 -j8 toolset=msvc-14.0 address-model=64 architecture=x86 link=static threading=multi runtime-link=shared --build-type=complete stage`
+  * To verify that the built libs are 64 bit, use this command: `dumpbin /headers boost-nnn.lib | findstr machine` (which should say "8664 machine (x64)" at least once)
+  * see also: https://stackoverflow.com/a/43950508/671366 / https://stackoverflow.com/a/35223257/671366
+
+* Download the latest version of the astra source code for windows from http://astra-toolbox.com (e.g. 1.8, http://astra-toolbox.com/files/astra-1.8/astra-1.8.zip) and extract to C:\Tools\astra
+* Follow the (build instructions on the ASTRA Toolbox homepage)[http://astra-toolbox.com/docs/install.html#windows-from-source-using-visual-studio-2015], except that in Visual Studio, only build the astra_vc14 project (clarification for the boost directions: you should copy the "boost" subdirectory from the boost source zip to the directory "lib/include/", and the boost libraries (.lib files you built before) to "lib/x64" instead of bin/x64.
+
 
 ## open\_iA
 * Clone from source (https://github.com/3dct/open_iA.git) into an arbitrary source directory open\_iA-src-dir, e.g. C:\Tools\open\_iA\src
@@ -169,8 +194,11 @@ When using downloaded source zip:
 * Set open\_iA_QT_Version to 5
 * Set Qt5..._DIR variables to correct subpaths in Qt-bin-dir (e.g. Qt5XML_DIR to C:/TOOLS/qt/bin-vs2015-5.6.0/qtbase/lib/cmake/Qt5Xml)
 * If available set EIGEN3_INCLUDE_DIR
+* If you want to be able to load HDF5 files, set HDF5_DIR to the directory where you installed it (see above), in case it doesn't find it automatically.
 * Enable OPENCL_USE_PLATFORM_*YOUR_PLATFORM*, e.g. OPENCL_USE_PLATFORM_AMD
 * Configure. It should run through without errors
+* Enable any modules you want to build (Module_xyz flags)
+  * For the ASTRA reconstruction module you will have to point the ASTRA_TOOLBOX_DIR to the base directory of your ASTRA Toolbox installation / build.
 * Generate
 * Open "open\_iA.sln" in open\_iA-bin-dir in VS 2015, and build desired configuration(s) (for example Debug)
 
