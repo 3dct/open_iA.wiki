@@ -107,7 +107,7 @@ When using downloaded source zip:
   * Module_vtkRenderingQt
   * Module_vtkViewsQt
 * Set VTK_RENDERING_BACKEND to "OpenGL"
-* Run Configure again
+* Press "Configure" again
 * Set VTK_Qt_VERSION to 5
 * If asked for Qt5 directories, enter, e.g. for Widgets: `Qt-bin-dir/qtbase/lib/cmake/Qt5Widgets`
 * If cmake fails with some message about GlU32, gl32 or some other OpenGL related library (e.g.:):
@@ -135,14 +135,14 @@ When using downloaded source zip:
   * Module_ITKReview
   * Module_ITKVtkGlue
   * In case you have enabled Module_SCIFIO, note that including this module might have side effects, such as getting an error message when loading files in open\_iA if SCIFIO_PATH environment variable is not set to point to the jar files required by it, see the CMake warning open\_iA generates when building with ITK with SCIFIO enabled.
-* Configure. Depending on your system, it will result in an error regarding missing VTK or OpenCL.
+* Press "Configure". Depending on your system, it will result in an error regarding missing VTK or OpenCL.
   * For VTK:
     * Set VTK_DIR to your vtk-bin-dir
-    * Configure again. It should run through without errors regarding VTK
+    * Press "Configure" again. It should run through without errors regarding VTK
   * For OpenCL:
     * Set OPENCL_INCLUDE_DIRS to the "include" subdirectory of the OpenCL SDK installation directory
     * Set OPENCL_LIBRARIES to the "OpenCL.lib" situated inside the "lib" subfolder of the OpenCL SDK installation directory (choose the one from the x86_64 / x64 subfolder).
-    * Configure again. It should run through without errors regarding OpenCL
+    * Press "Configure" again. It should run through without errors regarding OpenCL
 * Generate
 * Open itk.sln in itk-bin-dir in VS 2015, and build desired configuration(s) (for example Debug).
 
@@ -186,20 +186,18 @@ Building this library requires several other libraries:
 * Clone from source (https://github.com/3dct/open_iA.git) into an arbitrary source directory open\_iA-src-dir, e.g. C:\Tools\open\_iA\src
 * Run CMake
 * Specify source directory open\_iA-src-dir, and an arbitrary open\_iA-bin-dir (e.g. C:\Tools\open\_iA\bin-vs2015)
-* Press "Configure"
-* When asked, specify "Visual Studio 14 2015 Win64" as generator, leave "Use default native compilers" checked
-* Enable those from the Module_* that you wish to have available in the solution
+* Press "Configure".
+* When asked, specify "Visual Studio 14 2015 Win64" as generator, leave "Use default native compilers" checked. You will receive an error that CMake couldn't find ITK.
 * Set ITK_DIR to itk-bin-dir
-* Set VTK_DIR to vtk-bin-dir
-* Set open\_iA_QT_Version to 5
-* Set Qt5..._DIR variables to correct subpaths in Qt-bin-dir (e.g. Qt5XML_DIR to C:/TOOLS/qt/bin-vs2015-5.6.0/qtbase/lib/cmake/Qt5Xml)
-* If available set EIGEN3_INCLUDE_DIR
-* If you want to be able to load HDF5 files, set HDF5_DIR to the directory where you installed it (see above), in case it doesn't find it automatically.
-* Enable OPENCL_USE_PLATFORM_*YOUR_PLATFORM*, e.g. OPENCL_USE_PLATFORM_AMD
-* Configure. It should run through without errors
-* Enable any modules you want to build (Module_xyz flags)
-  * For the ASTRA reconstruction module you will have to point the ASTRA_TOOLBOX_DIR to the base directory of your ASTRA Toolbox installation / build.
-* Generate
+* Press "Configure" again.
+* If CMake couldn't determine your Qt installation path, you will receive a corresponding error message. In that case, set Qt5..._DIR variables to the respective subpaths in Qt-bin-dir (e.g. Qt5XML_DIR to C:/TOOLS/qt/bin-vs2015-5.6.0/qtbase/lib/cmake/Qt5Xml).
+* If you want to be able to load HDF5 files, set HDF5_DIR to the directory where you installed it (see the section on HDF5 above), in case it doesn't find it automatically (you will notice whether it has been found or not in the message section in the lower part of CMake: In case it hasn't been found, it will print there: "Could NOT find HDF5 (missing: HDF5_DIR)").
+* Press "Configure". It should run through without errors.
+* Enable any modules you want to build (the Module_xyz flags). These Modules contain the [Filters](https://github.com/3dct/open_iA/wiki/Filters) and [Tools](https://github.com/3dct/open_iA/wiki/Tools) that make up much of the functionality of open\_iA. In case you want to build all modules, you can simply enable the MODULES_BUILD_ALL flag (note that once you have enabled that, you need to disable it again manually before you can disable other modules!)
+  * If you want to build the SegmentationRandomWalker module, and want to improve performance, set EIGEN3_INCLUDE_DIR to the place where you extracted the archive downloadable from the [Eigen library homepage](http://eigen.tuxfamily.org).
+  * If you want to build the ASTRA Toolbox module (Module_AstraReconstruction flag) you will have to set the ASTRA_TOOLBOX_DIR to the base directory of your ASTRA Toolbox installation / build.
+* Press "Configure". it should run through without errors.
+* Press "Generate".
 * Open "open\_iA.sln" in open\_iA-bin-dir in VS 2015, and build desired configuration(s) (for example Debug)
 
 
