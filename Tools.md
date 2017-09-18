@@ -1,4 +1,4 @@
-By default, these tools are shipped with open_iA:
+By default, these tools (implemented in modules) are shipped with open_iA:
 
 * [[4DCT]]
 * [[FeatureScout (formally known as FiberScout)]]
