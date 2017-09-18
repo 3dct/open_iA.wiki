@@ -88,18 +88,18 @@ MAKEFILE_GENERATOR = MSBUILD
 
 
 ## VTK
-You again have two options:
+You have two options for how to retrieve the source:
 * Use git sources (`git clone http://vtk.org/VTK.git`, typically you will want to use the "release" branch) 
 * Use latest source zip from [http://www.vtk.org/VTK/resources/software.html VTK Downloads] (recommended and described here)
 
 When using downloaded source zip:
 * Extract zip to an arbitrary location vtk-src-dir (e.g. C:\Tools\vtk\src-7.0.0)
 * Run CMake
-* Specify source directory vtk-src-dir, and an arbitrary vtk-bin-dir (e.g. C:\Tools\vtk\bin-vs2015-7.0.0)
-* When asked, specify "Visual Studio 14 2015 Win64" as generator, leave "Use default native compilers" checked
 * Turn on advanced mode
+* Specify source directory vtk-src-dir, and an arbitrary vtk-bin-dir (e.g. C:\Tools\vtk\bin-vs2015-7.0.0)
 * Press "Configure"
-* CMake options that need to be enabled (compared to the default configuration):
+* When asked, specify "Visual Studio 14 2015 Win64" as generator, leave "Use default native compilers" checked
+* CMake options that need to be enabled (compared to the default configuration in VTK 7/8):
   * VTK_LEGACY_REMOVE
   * VTK_LEGACY_SILENT
   * Module_vtkGUISupportQt
@@ -107,9 +107,10 @@ When using downloaded source zip:
   * Module_vtkRenderingQt
   * Module_vtkViewsQt
 * Set VTK_RENDERING_BACKEND to "OpenGL"
-* Press "Configure" again
+* Press "Configure" again. You will probably receive Qt-related errors regarding version 4 of Qt not being found or a wrong version of Qt having been found.
 * Set VTK_Qt_VERSION to 5
-* If asked for Qt5 directories, enter, e.g. for Widgets: `Qt-bin-dir/qtbase/lib/cmake/Qt5Widgets`
+* Press "Configure" again.
+* If CMake couldn't determine your Qt 5 installation path, you will receive a corresponding error message. In that case, set `Qt5..._DIR` variables to the respective subpaths in Qt-bin-dir (e.g. `Qt5XML_DIR` to `C:/TOOLS/qt/bin-vs2015-5.6.0/qtbase/lib/cmake/Qt5Xml`).
 * If cmake fails with some message about GlU32, gl32 or some other OpenGL related library (e.g.:):
   * `Failed to find "glu32" in "".`
   * Add a new variable "CMAKE_LIBRARY_PATH", and make it point to the Windows SDK 8.1 library dir, e.g.:
@@ -119,7 +120,7 @@ When using downloaded source zip:
 * Open vtk.sln in vtk-bin-dir in VS 2015, and build desired configuration(s) (for example Debug)
 
 ## ITK
-You again have two options:
+You have two options for how to retrieve the source:
 * Use git sources (`git clone http://itk.org/ITK.git`, typically you will want to use the "release" branch)
 * Use latest source zip from [http://www.itk.org/ITK/resources/software.html ITK Downloads](recommended and described here)
 
@@ -129,21 +130,21 @@ When using downloaded source zip:
 * Specify source directory itk-src-dir, and an arbitrary itk-bin-dir (e.g. C:\Tools\itk\bin-vs2015-4.9.0)
 * Press "Configure"
 * When asked, specify "Visual Studio 14 2015 Win64" as generator, leave "Use default native compilers" checked
-* Cmake options that need to be enabled (compared to the default configuration):
+* Cmake options that need to be enabled (compared to the default configuration in ITK 4.12):
   * BUILD_SHARED_LIBS 
   * ITK_USE_GPU
   * Module_ITKReview
   * Module_ITKVtkGlue
-  * In case you have enabled Module_SCIFIO, note that including this module might have side effects, such as getting an error message when loading files in open\_iA if SCIFIO_PATH environment variable is not set to point to the jar files required by it, see the CMake warning open\_iA generates when building with ITK with SCIFIO enabled.
-* Press "Configure". Depending on your system, it will result in an error regarding missing VTK or OpenCL.
+  * In case you have enabled Module_SCIFIO, note that including this module might have side effects, such as getting an error message when loading files in open\_iA if SCIFIO_PATH environment variable is not set to point to the jar files required by it; see also the CMake warning open\_iA generates when building with ITK with SCIFIO enabled. Note that you do not need this flag to be enabled for open\_iA; so unless you are using the ITK build also for something else and need SCIFIO there, we recommend disabling the flag.
+* Press "Configure". Depending on your system, it will result in an error regarding missing VTK or OpenCL libraries.
   * For VTK:
-    * Set VTK_DIR to your vtk-bin-dir
-    * Press "Configure" again. It should run through without errors regarding VTK
+    * Set VTK_DIR to your vtk-bin-dir (this will also determine the VTK used for open\_iA).
+    * Press "Configure" again. It should run through without errors regarding VTK.
   * For OpenCL:
-    * Set OPENCL_INCLUDE_DIRS to the "include" subdirectory of the OpenCL SDK installation directory
+    * Set OPENCL_INCLUDE_DIRS to the "include" subdirectory of the OpenCL SDK installation directory.
     * Set OPENCL_LIBRARIES to the "OpenCL.lib" situated inside the "lib" subfolder of the OpenCL SDK installation directory (choose the one from the x86_64 / x64 subfolder).
-    * Press "Configure" again. It should run through without errors regarding OpenCL
-* Generate
+    * Press "Configure" again. It should run through without errors regarding OpenCL.
+* Press "Generate".
 * Open itk.sln in itk-bin-dir in VS 2015, and build desired configuration(s) (for example Debug).
 
 
@@ -159,10 +160,10 @@ When using downloaded source zip:
 ## HDF5
 *Optional* - required if you want to be able to read arbitrary HDF5 files (open\_iA > 2017.05).
 
-* Download and install the appropriate binary version for your Windows version from here: https://www.hdfgroup.org/downloads/hdf5/
+* Download and install the appropriate binary version of the 1.10.x branch for your Windows version from here: https://www.hdfgroup.org/downloads/hdf5/
 
 ## ASTRA Toolbox
-*Optional* - only required if you want to build and use the ASTRA reconstruction methods
+*Optional* - only required if you want to build and use the ASTRA Toolbox and its reconstruction methods from within open\_iA.
 
 You have two options:
 * You can use a pre-built version (download the MATLAB version from http://astra-toolbox.com/files/astra-1.8/astra-1.8-matlab-win-x64.zip), or
@@ -194,7 +195,7 @@ Building this library requires several other libraries:
 * If you want to be able to load HDF5 files, set HDF5_DIR to the directory where you installed it (see the section on HDF5 above), in case it doesn't find it automatically (you will notice whether it has been found or not in the message section in the lower part of CMake: In case it hasn't been found, it will print there: "Could NOT find HDF5 (missing: HDF5_DIR)").
 * Press "Configure". It should run through without errors.
 * Enable any modules you want to build (the Module_xyz flags). These Modules contain the [Filters](https://github.com/3dct/open_iA/wiki/Filters) and [Tools](https://github.com/3dct/open_iA/wiki/Tools) that make up much of the functionality of open\_iA. In case you want to build all modules, you can simply enable the MODULES_BUILD_ALL flag (note that once you have enabled that, you need to disable it again manually before you can disable other modules!)
-  * If you enable the Random Walker segmentation module (Module_SegmentationRandomWalker), and want to improve performance, set EIGEN3_INCLUDE_DIR to the place where you extracted the archive downloadable from the [Eigen library homepage](http://eigen.tuxfamily.org). Note that this is optional; in case you don't use the Eigen library, the VNL math library included in VTK will be used.
+  * If you enable the Random Walker segmentation module (Module_SegmentationRandomWalker), and want to improve performance, set EIGEN3_INCLUDE_DIR to the place where you extracted the archive downloadable from the [Eigen library homepage](http://eigen.tuxfamily.org); see also the section on Eigen above.
   * If you enable the ASTRA Toolbox module (Module_AstraReconstruction flag), you have to set the ASTRA_TOOLBOX_DIR to the base directory of your ASTRA Toolbox installation / build.
 * Press "Configure". it should run through without errors.
 * Press "Generate".
