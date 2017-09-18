@@ -194,8 +194,8 @@ Building this library requires several other libraries:
 * If you want to be able to load HDF5 files, set HDF5_DIR to the directory where you installed it (see the section on HDF5 above), in case it doesn't find it automatically (you will notice whether it has been found or not in the message section in the lower part of CMake: In case it hasn't been found, it will print there: "Could NOT find HDF5 (missing: HDF5_DIR)").
 * Press "Configure". It should run through without errors.
 * Enable any modules you want to build (the Module_xyz flags). These Modules contain the [Filters](https://github.com/3dct/open_iA/wiki/Filters) and [Tools](https://github.com/3dct/open_iA/wiki/Tools) that make up much of the functionality of open\_iA. In case you want to build all modules, you can simply enable the MODULES_BUILD_ALL flag (note that once you have enabled that, you need to disable it again manually before you can disable other modules!)
-  * If you want to build the SegmentationRandomWalker module, and want to improve performance, set EIGEN3_INCLUDE_DIR to the place where you extracted the archive downloadable from the [Eigen library homepage](http://eigen.tuxfamily.org).
-  * If you want to build the ASTRA Toolbox module (Module_AstraReconstruction flag) you will have to set the ASTRA_TOOLBOX_DIR to the base directory of your ASTRA Toolbox installation / build.
+  * If you enable the Random Walker segmentation module (Module_SegmentationRandomWalker), and want to improve performance, set EIGEN3_INCLUDE_DIR to the place where you extracted the archive downloadable from the [Eigen library homepage](http://eigen.tuxfamily.org). Note that this is optional; in case you don't use the Eigen library, the VNL math library included in VTK will be used.
+  * If you enable the ASTRA Toolbox module (Module_AstraReconstruction flag), you have to set the ASTRA_TOOLBOX_DIR to the base directory of your ASTRA Toolbox installation / build.
 * Press "Configure". it should run through without errors.
 * Press "Generate".
 * Open "open\_iA.sln" in open\_iA-bin-dir in VS 2015, and build desired configuration(s) (for example Debug)
