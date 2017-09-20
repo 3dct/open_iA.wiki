@@ -2,13 +2,14 @@ This describes how to build open_iA and how to install/build the prerequisites o
 A leading `$` in code-formatted parts denotes commands to be executed on the shell (don't type the '$' character).
 
 # Prerequisites
-- git
-- CMake (>= 3.0)
-- OpenCL SDK
-- Qt (> 5.0)
-- VTK (>= 6.0)
-- ITK (>= 4.5)
-- optional: ASTRA Toolbox, eigen
+* gcc >= 5.3
+* git
+* CMake (>= 3.0)
+* OpenCL SDK
+* Qt, VTK, ITK (installation/build described below)
+* optional: ASTRA Toolbox, eigen, HDF5 (also described below)
+
+For the libraries below, we usually try to support the latest versions. If those don't work for you, check [our list of supported operating systems, library versions and tools](Compatibility)!
 
 ## git
 Install the git version control software. On Ubuntu, this can be achieved by executing the following command in a terminal: `$ sudo apt-get install git`
@@ -122,6 +123,9 @@ If you want to build Qt yourself, here is our recommended build procedure:
 - `$ rm eigen-eigen-07105f7124f9.tar.bz2`
 - No build is required, eigen is a header-only library
 
+## HDF5
+We haven't experimented with HDF5 on Linux yet. If you happen to have instructions for us, we'd be glad to incorporate them here!
+
 ## ASTRA Toolbox
 - Only required for the AstraReconstruction module (open_iA >= 2017.08)
 - Building this library requires several other libraries:
@@ -135,7 +139,6 @@ If you want to build Qt yourself, here is our recommended build procedure:
 - Follow the [build instructions for python on the ASTRA Toolbox homepage](http://www.astra-toolbox.com/docs/install.html#for-python). In the `configure` step, use the following command instead of the one shown there: `./configure --with-cuda=/usr/local/cuda --with-install-type=module`
 
 # Build open_iA
-
 - Create a folder for open_iA, e.g. `/workspace/open_iA`
 - Open a terminal window in that folder
 - Clone the open_iA project into the src subfolder: `$ git clone https://github.com/3dct/open_iA.git src`
