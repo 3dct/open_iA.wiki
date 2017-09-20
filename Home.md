@@ -15,7 +15,7 @@ We also highly welcome improvements to the core libraries, ideally in the form o
 
 ## Building open\_iA
 
-In case you want to start developing for open\_iA, you need to build it from the sources provided in this repository. Use git to clone the source code from https://github.com/3dct/open_iA.git, or [download a zip file containing the sources of the latest release](https://github.com/3dct/open_iA/archive/master.zip).
+In case you want to start developing for open\_iA, you need to build it from the sources provided in this repository. You can either clone this git repository, or [download a zip file containing the sources of the latest release](https://github.com/3dct/open_iA/archive/master.zip).
 We provide descriptions for the build procedure under [[Windows using Visual Studio 2015|Windows Build]], as well as under [[Ubuntu Linux using g++|Linux Build]].
 
 # References
