@@ -8,7 +8,7 @@ In that case please switch to one of the library versions listed here.
 ## Operating Systems
 * Windows 7-10
 * **Mac OS 10.12**
-* Tested Linux Distributions:
+* (Partially) Tested Linux Distributions:
   * Ubuntu 16.04
   * Fedora 25
   * openSUSE Leap 42.1
@@ -24,16 +24,17 @@ In that case please switch to one of the library versions listed here.
 * ITK 4.9.0 - 4.12.0
 * VTK 7.0.0 - 8.0.0
 * Qt 5.3.0 - 5.9.0
-* Eigen 3.2.10 - 3.3.4
+* Eigen 3.2.10 - 3.3.4 (3.3 branch doesn't seem to work under gcc)
 
 
 # open_iA 2017.05
 
 ## Operating Systems
 * Windows 7-10
-* Ubuntu 16.04
-* Fedora 25
-* openSUSE Leap 42.1
+* Linux Distributions:
+  * Ubuntu 16.04
+  * Fedora 25
+  * openSUSE Leap 42.1
 
 ## Tools
 * Visual Studio 2013-2017
@@ -44,21 +45,21 @@ In that case please switch to one of the library versions listed here.
 * ITK 4.9.0 - 4.11.1.
 * VTK 7.0.0 - 7.1.1
 * Qt 5.3.0 - 5.8.0
-* Eigen 3.2.10 - 3.3.3
+* Eigen 3.2.10 - 3.3.3 (3.3 branch doesn't seem to work under gcc)
 
 
 # open_iA 2016.12
+* Windows 7-10
+* Linux Distributions:
+  * Ubuntu 16.04
 
 ## Tools
-* Visual Studio 2013-2017
-* g++ 5.4.0 - 6.3.0
-* CMake 3.5 - 3.8
+* Visual Studio 2010-2015
+* g++ 5.3.0 - 6.3.0
+* CMake 3.5 - 3.7
 
 ## Libraries
-* ITK 4.9 - 4.10.1
-* VTK 7.0 - 7.1.1
+* ITK 4.9.0 - 4.10.1
+* VTK 7.0.0 - 7.1.1
 * Qt 5.3.0 - 5.6.0
-* Eigen 3.2.10 - 3.3.3
-* Visual Studio 2010-2015
-* g++ 5.3.0
-* CMake 3.5 - 3.7
+* Eigen 3.2.10 - 3.3.3 (3.3 branch doesn't seem to work under gcc)
