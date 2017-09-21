@@ -1,4 +1,5 @@
 The DreamCaster module estimates the optimal placement of a specimen using its 3D geometrical model prior to a real scan.
 
-**Publication:**
-C.Heinzl, Artem Amirkhanov, Johann Kastner, Eduard Göller, Michael Reiter: "Fast estimation of optimal specimen placements in 3D X-ray computed tomography", International Symposium on Digital Industrial Radiology and Computed Tomography 2011, 20.-22. June 2011, Berlin/GE.
+**Publications:**
+* Christoph Heinzl, Artem Amirkhanov, Johann Kastner, Eduard Göller, Michael Reiter: "Fast estimation of optimal specimen placements in 3D X-ray computed tomography", International Symposium on Digital Industrial Radiology and Computed Tomography 2011, 20.-22. June 2011, Berlin/GE.
+* Artem Amirkhanov, Christoph Heinzl, Michael Reiter, Eduard Gröller: "Visual Optimality and Stability Analysis of 3DCT Scan Positions", 21st IEEE Visualization Conference, Salt Lake City, Utah, USA, 24-29. October 2010. doi: [10.1109/TVCG.2010.214](http://doi.org/10.1109/TVCG.2010.214.)
