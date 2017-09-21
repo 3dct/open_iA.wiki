@@ -1,7 +1,8 @@
 By default, these tools (implemented in modules) are shipped with open_iA:
 
 * [[4DCT]]
-* [[FeatureScout (formally known as FiberScout)]]
+* [[DreamCaster]]
+* [[FeatureScout (formerly known as FiberScout)]]
 * [[FuzzyFeatureTracking]]
 * [[GEMSe]]
 * [[MObjects]]
