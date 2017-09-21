@@ -1,10 +1,12 @@
 ## Description
 
 GEMSe is a tool for the visualization-Guided Exploration of Multi-channel Segmentation algorithms.
-That means, it provides tools to sample the parameter space of a multi-channel segmentation algorithm based on Principal Component Analysis (PCA), Support Vector Machines (SVM) and the Extended Random Walker (ERW). This module is the implementation to a paper published at EuroVis '16:
 
-**Publication:**
-Bernhard Fröhler, Torsten Möller, and Christoph Heinzl, “Visualization-Guided Exploration of multi-channel segmentation algorithms”, Computer Graphics Forum (Proceedings Eurographics Conf. Vis. 2016), Vol. 35, No. 3, June 2016. [doi: 10.1111/cgf.12895](http://doi.wiley.com/10.1111/cgf.12895).
+It provides tools to sample the parameter space of a (potentially multi-channel and/or multi-modal) segmentation algorithm; the sampled data can then be analyzed in an exploration interface. This module is the implementation part of a paper published at EuroVis '16, and its extension in .
+
+**Publications:**
+* Bernhard Fröhler, Torsten Möller, and Christoph Heinzl, “Visualization-Guided Exploration of multi-channel segmentation algorithms”, Computer Graphics Forum (Proceedings Eurographics Conf. Vis. 2016), Vol. 35, No. 3, June 2016. [doi: 10.1111/cgf.12895](http://doi.wiley.com/10.1111/cgf.12895).
+* Bernhard Fröhler, Christoph Heinzl, Johann Kastner, Torsten Möller, "Parameter-Space Exploration for Computed Tomography Image Analysis Algorithms", 7th Conference on Industrial Computed Tomography (iCT2017), Leuven, Belgium, 2017.
 
 ## Usage Scenario
 
