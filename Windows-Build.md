@@ -1,6 +1,8 @@
 This document describes how to build open\_iA and required libraries under Windows with Visual Studio.
 
-**Note**: This guide refers to Visual Studio version 2015, even though _the open\_iA core and most modules_ should also build with Visual Studio 2013 and 2017. Under Visual Studio 2017, you will however require the Windows 8.1 SDK and Visual Studio 2015 to be installed anyway, as in our experience, CMake cannot create a configuration for Windows 10 SDK yet. Also, the CUDA framework required by the AstraReconstruction module does not support Visual Studio 2017 yet. And since we do not explicitly test Visual Studio 2013, it might be that some C++11 or C++14 language feature that we are using isn't supported by that version.
+### which Visual Studio version to pick?
+
+This guide refers to Visual Studio version 2015, even though _the open\_iA core and most modules_ should also build with Visual Studio 2013 and 2017. Under Visual Studio 2017, you will however require the Windows 8.1 SDK and Visual Studio 2015 to be installed anyway, as in our experience, CMake cannot create a configuration for Windows 10 SDK yet. Also, the CUDA framework required by the AstraReconstruction module does not support Visual Studio 2017 yet. And since we do not explicitly test Visual Studio 2013, it might be that some C++11 or C++14 language feature that we are using isn't supported by that version.
 
 **At the moment, we therefore highly recommend using Visual Studio 2015.** In case you want to/have to use another version, make sure you replace any reference to Visual Studio 2015 with the appropriate reference for the version that you actually are using; and prepare having to do manual corrections!
 
@@ -22,8 +24,10 @@ Two options can be used:
 * Building from source
 
 ### Pre-built binaries
-[Pre-built binaries](https://www.qt.io/download-open-source/#section-2) are available directly from the Qt project.
-Make sure to use the 64-bit VS 2015 binaries, e.g. [version 5.6.0](http://download.qt.io/official_releases/qt/5.6/5.6.0/qt-opensource-windows-x86-msvc2015_64-5.6.0.exe).
+Pre-built binaries are available directly from [the Qt project download site](https://www.qt.io/download-open-source/#section-2). You can use either the online or the offline installer.
+**Note:**
+* For Qt releases up to 5.8, there are separate installers for each build; in case you use one of those, make sure you pick the one fitting for the Visual Studio version you are developing under; in our example case used throughout this guide, this is Visual Studio 2015, 64 bit - you should download and install the file qt-opensource-windows-x86-msvc2013_64-x.y.z.exe (with x.y.z being the Qt version you chose).
+* Starting with version 5.9, Qt provides only the online and offline installer programs, which both offer multiple builds of Qt for installation. In the install wizard, make sure to check the box for the fitting build for the Visual Studio version you are using; in our example case used throughout this guide, this is Visual Studio 2015, 64 bit (named "msvc2015 64-bit" in the installer); for open_iA, you don't need to install anything else (meaning you can uncheck all other checkboxes, unless you need these options for something else).
 
 ### Building from Source
 System Requirements:
@@ -35,7 +39,6 @@ System Requirements:
 Two options are availble for getting the source:
 * Use source in [single zip file](https://www.qt.io/download-open-source/#section-2) (recommended)
 * Use git sources (release branchh from `git clone https://code.qt.io/qt/qt5.git`)
-
 
 Here we will only describe source zip build:
 * Extract files to some directory (Qt-src-dir, e.g. `C:\Tools\qt\src-5.6.0`)
@@ -95,7 +98,7 @@ You have two options for how to retrieve the source:
 * Use latest source zip from [http://www.vtk.org/VTK/resources/software.html VTK Downloads] (recommended and described here)
 
 When using downloaded source zip:
-* Extract zip to an arbitrary location vtk-src-dir (e.g. C:\Tools\vtk\src-7.0.0)
+* Extract zip to an arbitrary location vtk-src-dir (e.g. C:\Tools\vtk\src-7.0.0). Make sure that the full path you choose for vtk-src-dir (and vtk-bin-dir, below) is not too long, otherwise you might see errors regarding the command line for moc being to long (see also troubleshooting below).
 * Run CMake
 * Turn on advanced mode
 * Specify source directory vtk-src-dir, and an arbitrary vtk-bin-dir (e.g. C:\Tools\vtk\bin-vs2015-7.0.0)
@@ -127,7 +130,7 @@ You have two options for how to retrieve the source:
 * Use latest source zip from [http://www.itk.org/ITK/resources/software.html ITK Downloads](recommended and described here)
 
 When using downloaded source zip:
-* Extract to an arbitrary location itk-src-dir (e.g. C:\Tools\itk\src-4.9.0)
+* Extract to an arbitrary location itk-src-dir (e.g. C:\Tools\itk\src-4.9.0). Make sure that the full path you choose for itk-src-dir (and itk-bin-dir, below) is not too long, otherwise you might see errors regarding the command line for moc being to long (see also troubleshooting below).
 * Run CMake
 * Specify source directory itk-src-dir, and an arbitrary itk-bin-dir (e.g. C:\Tools\itk\bin-vs2015-4.9.0)
 * Press "Configure"
@@ -186,7 +189,7 @@ Building this library requires several other libraries:
 
 
 ## open\_iA
-* Clone from source (https://github.com/3dct/open_iA.git) into an arbitrary source directory open\_iA-src-dir, e.g. C:\Tools\open\_iA\src
+* Clone from source (https://github.com/3dct/open_iA.git) into an arbitrary source directory open\_iA-src-dir, e.g. C:\Tools\open\_iA\src. Make sure that the full path you choose for vtk-src-dir (and vtk-bin-dir, below) is not too long, otherwise you might see errors regarding the command line for moc being to long (see also troubleshooting below).
 * Run CMake
 * Specify source directory open\_iA-src-dir, and an arbitrary open\_iA-bin-dir (e.g. C:\Tools\open\_iA\bin-vs2015)
 * Press "Configure".
@@ -205,6 +208,10 @@ Building this library requires several other libraries:
 
 
 ## Troubleshooting
+
+* During the vtk/itk/open_iA build process, you get an error for `moc.exe`, which looks something like this: `AutoMoc : error : moc process failed for`
+  * This is due to a too long path name in one or all of the vtk/itk/open_iA binary or source directories.
+  * The only currently known workaround is to use shorter folder names for the source and binary directories.
 
 * uic.exe fails with error 0xc00000135:
   * probably uic.exe fails to find icu dlls. try to start it from explorer and see error message
