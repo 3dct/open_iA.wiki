@@ -219,9 +219,9 @@ Building this library requires several other libraries:
   * see also http://stackoverflow.com/questions/15953310/what-does-set-path-path-mean-in-a-windows-shell-script-and-how-can
 
 * When running open\_iA, you get one of the following error messages: "Procedure entry point ... was not found in the DLL ... " or "This program can't start because some-dll-file is missing from your computer..."
-  * In case this happens when you run open_iA.exe directly from the explorer / from the command line:
-    * This is as intended; open\_iA must be deployed first before it can be run directly.
-    * See our page on [Creating an installer package](https://github.com/3dct/open_iA/wiki/Building-open_iA#creating-an-installer-package) for more information on how to deploy open_iA
+  * In case this happens when you run open_iA.exe directly from the explorer / from the command line: open\_iA must be deployed first before it can be run directly. You have two options:
+      * Use cpack to easily create an installer package. See our page on [Creating an installer package](https://github.com/3dct/open_iA/wiki/Building-open_iA#creating-an-installer-package) for information on how to deploy open\_iA.
+      * You could copy the Qt/VTK/ITK dll files mentioned in the error message from their respective binary directories (make sure you choose the appropriate configurations) to the same folder as open\_iA.exe.
   * In case this happens when starting open\_iA from Visual Studio: The problem is that CMake should create a configuration file for Visual Studio that specifies the paths of all required libraries in the first successful configure run, but apparently this has failed here. Solution:
     * If the open\_iA solution is opened in Visual Studio, close it
     * Go to open\_iA-bin-dir, remove the file ALL_BUILD.vcxproj.user
