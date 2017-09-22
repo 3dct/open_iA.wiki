@@ -218,7 +218,7 @@ Building this library requires several other libraries:
   * solution: add ICU library to path, or build again without QtWebKit
   * see also http://stackoverflow.com/questions/15953310/what-does-set-path-path-mean-in-a-windows-shell-script-and-how-can
 
-* When running open\_iA, you get one of the following error messages: "Procedure entry point ... was not found in the DLL ... " or "This program can't start because <dll file> is missing from your computer..."
+* When running open\_iA, you get one of the following error messages: "Procedure entry point ... was not found in the DLL ... " or "This program can't start because some-dll-file is missing from your computer..."
   * In case this happens when you run open_iA.exe directly from the explorer / from the command line:
     * This is as intended; open\_iA must be deployed first before it can be run directly.
     * See our page on [Creating an installer package](https://github.com/3dct/open_iA/wiki/Building-open_iA#creating-an-installer-package) for more information on how to deploy open_iA
