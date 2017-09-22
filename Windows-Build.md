@@ -218,8 +218,28 @@ Building this library requires several other libraries:
   * solution: add ICU library to path, or build again without QtWebKit
   * see also http://stackoverflow.com/questions/15953310/what-does-set-path-path-mean-in-a-windows-shell-script-and-how-can
 
-* When running open\_iA: "This application failed to start because it could not find or load the Qt platform plugin 'windows'. Reinstalling the application may fix this problem."
-  * Qt related problem which might occour if open\_iA was not built on the same machine (e.g. copied from another workstation)
-  * Solution: 
+* When running open\_iA, you get one of the following error messages: "Procedure entry point ... was not found in the DLL ... " or "This program can't start because <dll file> is missing from your computer..."
+  * In case this happens when you run open_iA.exe directly from the explorer / from the command line:
+    * This is as intended; open\_iA must be deployed first before it can be run directly.
+    * See our page on [Creating an installer package](https://github.com/3dct/open_iA/wiki/Building-open_iA#creating-an-installer-package) for more information on how to deploy open_iA
+  * In case this happens when starting open\_iA from Visual Studio: The problem is that CMake should create a configuration file for Visual Studio that specifies the paths of all required libraries in the first successful configure run, but apparently this has failed here. Solution:
+    * If the open\_iA solution is opened in Visual Studio, close it
+    * Go to open\_iA-bin-dir, remove the file ALL_BUILD.vcxproj.user
+    * Go to the subdirectory "gui" of the open\_iA-bin-dir folder, and remove the file open_iA.vcxproj.user
+    * Open CMake, enter your open\_iA-bin-dir under "Where to build the binaries"
+    * Press "Configure"
+    * Make sure that the files you deleted in step 2 and 3 were recreated
+    * Open "open\_iA.sln" in open\_iA-bin-dir in Visual Studio 2015
+    * You can check whether the paths were properly set:
+      * Go to the ALL_BUILD or open_iA project
+      * Right click on the project, select "Properties"
+      * Select "Debugging" on the left
+      * Make sure the appropriate configuration (i.e. the one you tried to start before) is selected in the dropdown on top (e.g. Debug)
+      * Check the "Environment" entry. There you should see an assignment to PATH, containing a semicolon-separated list of library paths, containing at least your VTK, ITK and Qt library paths.
+    * open_iA should now start fine when started from Visual Studio.
+
+* When running open\_iA, you get an error message: "This application failed to start because it could not find or load the Qt platform plugin 'windows'. Reinstalling the application may fix this problem." 
+  * Qt related problem which might occour if open\_iA was not built on the same machine (e.g. copied from another)
+  * Solution: (**note:** see point above before trying this!
     * create new folder where open\_iA.exe is located named 'platforms'
     * copy qwindows.dll and qwindowsd.dll from Qt-bin-dir/qtbase/plugins/platforms into this folder
