@@ -124,7 +124,9 @@ If you want to build Qt yourself, here is our recommended build procedure:
 - No build is required, eigen is a header-only library
 
 ## HDF5
-We haven't experimented with HDF5 on Linux yet. If you happen to have instructions for us, we'd be glad to incorporate them here!
+* Download the CMake build files for the 1.10.x line from here: https://support.hdfgroup.org/HDF5/release/cmakebuild.html
+* Follow the build instructions on that page
+* After the build and test has finished, extract the created file "HDF5-1.10.x-Linux.tar.gz" to a location of your choice; if you want to shorten the path, only the content of the 1.10.x directory under HDF_Group/HDF5 is required.
 
 ## ASTRA Toolbox
 - Only required for the AstraReconstruction module (open_iA >= 2017.08)
@@ -151,6 +153,7 @@ We haven't experimented with HDF5 on Linux yet. If you happen to have instructio
   - Set ITKDir: /workspace/ITK/bin-4.12.0`
   - CMAKE_EXE_LINKER_FLAGS: add `-fopenmp` (to enable OpenMP)
   - CMAKE_CXX_FLAGS: add `-std=c++11`
+  - In case you want to enable HDF5 support, set HDF5_DIR to the HDF_Group/HDF5/1.10.x/share/cmake subdirectory of where you extracted the HDF5 build files.
   - Enable the modules you'd like to build (Module_ prefix options)
   - Configure
   - In case you're building any Module_GPU_* module, OpenCL will probably be missed. In that case, add a reference to your OpenCL SDK via OPENCL_INCLUDE_DIRS and OPENCL_LIBRARIES (in _LIBRARIES, reference libOpenCL.so)
