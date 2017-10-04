@@ -178,9 +178,13 @@ Building this library requires several other libraries:
 * NVidia CUDA SDK (install the version for your Windows version from https://developer.nvidia.com/cuda-downloads)
 * boost (e.g. 1.64.0: https://dl.bintray.com/boostorg/release/1.64.0/source/boost_1_64_0.zip) 
   * To build, first execute  `bootstrap.bat`
-  * Then, to build boost (with VS 2015) in 64 bit, execute in a command line:
+  * Then, to build boost (with VS 2015) in 64 bit, open a Visual Studio 2015 command line ("VS2015 x64 Native Tools Command Prompt")
+  * In that command prompt, execute this command:
 	`b2 -j8 toolset=msvc-14.0 address-model=64 architecture=x86 link=static threading=multi runtime-link=shared --build-type=complete stage`
-  * To verify that the built libs are 64 bit, use this command: `dumpbin /headers boost-nnn.lib | findstr machine` (which should say "8664 machine (x64)" at least once)
+  * (Optional:) To verify that the built libs are 64 bit, use this command: `dumpbin /headers stage/libs/boost-xyz.lib | findstr machine` 
+    * Make sure you replace "boost-xyzlib" with the actual name of one of the .lib files in the stage/libs directory
+    * There should be some output (if there's none, the path to the .lib is probably not correct)
+    * If there is output, and it shows "8664 machine (x64)" at least once, then the boost libraries were successfully built for 64 bit
   * see also: https://stackoverflow.com/a/43950508/671366 / https://stackoverflow.com/a/35223257/671366
 
 * Download the latest version of the astra source code for windows from http://astra-toolbox.com (e.g. 1.8, http://astra-toolbox.com/files/astra-1.8/astra-1.8.zip) and extract to C:\Tools\astra
