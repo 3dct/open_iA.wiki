@@ -10,6 +10,7 @@ open\_iA includes these libraries:
 * libsvm (https://www.csie.ntu.edu.tw/~cjlin/libsvm/), released under the modified BSD license.
 * parts of the libQxt widgets library (https://bitbucket.org/libqxt/libqxt/wiki/Home).
 * the QCustomPlot library (http://www.qcustomplot.com/), released under the GNU General Public License (GPLv3).
+* parts of ITKTools (https://github.com/ITKTools/ITKTools), released under the Apache-2.0 License
 
 open_iA itself is licensed under the GNU GPL license v3.
 
