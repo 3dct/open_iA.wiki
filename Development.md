@@ -4,5 +4,5 @@ First, make sure you have a [[working build environment set up for open_iA|Build
 It might also help to familiarize yourself with our [[Coding Guidelines]] and our [[Branching Strategy]].
 
 For starting module development, we have the following tutorials available at the moment:
-1. [Developing a simple module]
-2. [Developing a filter module]
+1. [[Developing a simple module]]
+2. [[Developing a filter module]]
