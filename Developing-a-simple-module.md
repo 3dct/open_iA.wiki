@@ -82,4 +82,4 @@ Congratulations, you have just finished your first open\_iA module!
 Of course, this module does not yet do much.
 We will expand it in the next step to access some of the API's that the core of open\_iA offers, for example for accessing the elements of a specific mdi child, its slicers, or even the magic lens inside these slicers.
 
-You might be interested in trying [Developing a filter module] next.
+You might be interested in trying [[Developing a filter module]] next.
