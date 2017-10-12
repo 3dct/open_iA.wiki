@@ -31,7 +31,7 @@ You have several options:
 You have two options:
 - Install the version included in the distribution's repository (recommended).
   - On Ubuntu, execute:
-  `$ sudo apt-get install qtbase5-dev libqt5x11extras5-dev qttools5-dev`
+  `$ sudo apt-get install qtbase5-dev libqt5x11extras5-dev qttools5-dev qt5-default`
   - On Arch/Manjaro, you have to execute:
   `$ sudo pacman -S qt5-base qt5-x11extras qt5-tools`
 - Build Qt yourself.
