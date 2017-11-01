@@ -125,7 +125,7 @@ If you want to build Qt yourself, here is our recommended build procedure:
 
 ## HDF5
 * Download the CMake build files for the 1.10.x line from here: https://support.hdfgroup.org/HDF5/release/cmakebuild.html
-* Follow the build instructions on that page
+* Follow the build instructions on that page; before executing the build_unix.sh, edit HDF5config.cmake and add this line: `SET (STATIC_ONLY OFF)`
 * After the build and test has finished, extract the created file "HDF5-1.10.x-Linux.tar.gz" to a location of your choice; if you want to shorten the path, only the content of the 1.10.x directory under HDF_Group/HDF5 is required.
 
 ## ASTRA Toolbox
