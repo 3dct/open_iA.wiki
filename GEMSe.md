@@ -56,8 +56,8 @@ Before sampling can be started, all information channels need to be loaded in op
 	
   1. Specify the "Number of Samples": this is the amount of runs of the full pipeline that are going to be performed, so depending on the size of the dataset, you might want to choose a number appropriate for the time you allow the sampling to take.
   2. Specify the "Number of Labels". Currently, GEMSe does not perform a check whether the label images actually contain this amount of labels; the color-coding used for the label images will be limited to this number, so make sure to input a number equal or bigger than the actual label number.
-  3. Specify an "Executable". The program entered here will be called for each generated parameter set. See [GEMSe Algorithms](GEMSe Algorithms) for details, e.g. on the order of arguments.
-  4. Specify a "Parameter Descriptor". This is a file that contains a description of all parameters that the given executable accepts and that should be sampled over. For more details, see the [Parameter Descriptor File Format](GEMSe Parameter Descriptor). As soon as the path to a valid parameter descriptor file is entered, the sampling dialog will update to show sampling ranges for all described parameters:  
+  3. Specify an "Executable". The program entered here will be called for each generated parameter set. See [[GEMSe Algorithms]] for details, e.g. on the order of arguments.
+  4. Specify a "Parameter Descriptor". This is a file that contains a description of all parameters that the given executable accepts and that should be sampled over. For more details, see the [[Parameter Descriptor File Format|Gemse Parameter Descriptor]]. As soon as the path to a valid parameter descriptor file is entered, the sampling dialog will update to show sampling ranges for all described parameters:  
 
      [[images/GEMSe-sampling-settings-dialog-parameter-descriptor-loaded.png]]
 
