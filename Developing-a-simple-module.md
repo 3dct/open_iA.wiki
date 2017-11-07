@@ -79,7 +79,6 @@ Here's a short tutorial on writing a simple open\_iA module.
 6. Start open\_iA, and press the new entry "Test" in the filters menu
 
 Congratulations, you have just finished your first open\_iA module!
-Of course, this module does not yet do much.
-We will expand it in the next step to access some of the API's that the core of open\_iA offers, for example for accessing the elements of a specific mdi child, its slicers, or even the magic lens inside these slicers.
 
-You might be interested in trying [[Developing a filter module]] next.
+Of course, this module does not yet do much.
+The simplest thing a module can do is to add an image processing filter to open\_iA. This is what we will explore in the next section: [[Developing a filter module]].
