@@ -2,28 +2,8 @@ Here's a short tutorial on writing a simple open\_iA module.
 
 1. Create a new folder in the `modules` subdirectory of the open\_iA source directory, with the name of your module. Here we will use the name "Test".
 2. In that new subdirectory, the creation of several new files is required:
-  * Dependencies.cmake with the following content:
-
-    ```
-    # Modules which are used by the given module
-    SET( DEPENDENCIES_MODULES
-    )
-    
-    # Cmake defines which are used by the given module
-    SET( DEPENDENCIES_CMAKE
-    )
-    
-    # Libraries which are used by the module
-    SET( DEPENDENCIES_LIBRARIES
-    )
-    
-    # Toolkit directories
-    SET( DEPENDENCIES_IA_TOOLKIT_DIRS
-    )
-    ```
-
-    As you can see, all depency lists are empty, meaning our module doesn't have any dependencies (yet, you can add them later should the need arise).
-  * CMakeLists.txt:
+  * Create an empty Dependencies.cmake file (we don't have any dependencies). You can add dependencies to libraries such as the CUDA library later, should the need arise. See other modules for how to specify dependencies, e.g. the [[ASTRAReconstruction module|https://github.com/3dct/open_iA/blob/develop/modules/AstraReconstruction/Dependencies.cmake]] with references to the ASTRA toolbox and CUDA.
+  * Create a CMakeLists.txt with the following content:
 
     ```
     SET( MODULE_DESCRIPTION_OUT
