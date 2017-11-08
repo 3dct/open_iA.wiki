@@ -13,51 +13,19 @@ This guide refers to Visual Studio version 2015, even though the open\_iA core a
 * [git](https://git-scm.com/download/win)
 * OpenCL SDK - choose any OpenCL/GPU development kit, e.g. from AMD (http://developer.amd.com/tools-and-sdks/opencl-zone/amd-accelerated-parallel-processing-app-sdk/), Intel (https://software.intel.com/en-us/intel-opencl) or Nvidia CUDA SDK (https://developer.nvidia.com/cuda-downloads). You will only need the OpenCL headers and library, so the CLHPP from Khronos (https://github.com/KhronosGroup/OpenCL-CLHPP) should also be enough, but you would have to build that yourself.
 * Qt, ITK, VTK (installation/build described below)
-* optional: ASTRA Toolbox, eigen, HDF5 (also described below)
+* optional: ASTRA Toolbox + CUDA, eigen, HDF5 (also described below)
 
 For the libraries below, we usually try to support the latest versions. If those don't work for you, check [our list of supported operating systems, library versions and tools](Compatibility)!
 
 ## Qt
 
-Two options can be used:
-* Pre-built binaries (recommended)
-* Building from source
+Typically you will want to use the pre-built binaries, see below. Only in very rare cases (when you're e.g. building with a Visual Studio version unsupported by Qt) you need to [[build Qt from source|Qt build from source]].
 
 ### Pre-built binaries
 Pre-built binaries are available directly from [the Qt project download site](https://www.qt.io/download-open-source/#section-2). You can use either the online or the offline installer.
 **Note:**
-* For Qt releases up to 5.8, there are separate installers for each build; in case you use one of those, make sure you pick the one fitting for the Visual Studio version you are developing under; in our example case used throughout this guide, this is Visual Studio 2015, 64 bit - you should download and install the file qt-opensource-windows-x86-msvc2013_64-x.y.z.exe (with x.y.z being the Qt version you chose).
+* For Qt releases up to 5.8, there are separate installers for each build; in case you use one of those, make sure you pick the one fitting for the Visual Studio version you are developing under; in our example case used throughout this guide, this is Visual Studio 2015, 64 bit - you should download and install the file qt-opensource-windows-x86-msvc2015_64-x.y.z.exe (with x.y.z being the Qt version you chose).
 * Starting with version 5.9, Qt provides only the online and offline installer programs, which both offer multiple builds of Qt for installation. In the install wizard, make sure to check the box for the fitting build for the Visual Studio version you are using; in our example case used throughout this guide, this is Visual Studio 2015, 64 bit (named "msvc2015 64-bit" in the installer); for open_iA, you don't need to install anything else (meaning you can uncheck all other checkboxes, unless you need these options for something else).
-
-### Building from Source
-System Requirements:
-* [Perl](http://www.activestate.com/activeperl/downloads) (>=5.14)
-* [Python](https://www.python.org/downloads/) (>=2.6.x, since recently can also be Python >= 3.x)
-* Make sure perl and python binary folders are in your PATH
-* make sure the Git\cmd folder occurs in PATH after perl folder.
-
-Two options are availble for getting the source:
-* Use source in [single zip file](https://www.qt.io/download-open-source/#section-2) (recommended)
-* Use git sources (release branchh from `git clone https://code.qt.io/qt/qt5.git`)
-
-Here we will only describe source zip build:
-* Extract files to some directory (Qt-src-dir, e.g. `C:\Tools\qt\src-5.6.0`)
-* Delete the qtwebengine" folders to not build them (as well as "qtwebkit" and "qtwebkit-examples" in versions < 5.6, they are NOT required).
-* Set `QMAKESPEC` environment variable in system settings, `QMAKESPEC=win32-msvc2015`
-* Create a new bin directory (Qt-bin-dir, e.g. `C:\Tools\qt\bin-vs2015-5.6.0`)
-* Start->All Programs->Visual Studio 2015->Visual Studio Tools->Windows Desktop Command Prompts->VS2015 x64 Native Tools Command Prompt
-* Change Directory to Qt-bin-dir, e.g. `cd C:\Tools\qt\bin-vs2015-5.6.0`
-* Run `Qt-src-dir\configure -opensource -confirm-license -nomake examples -nomake tests -opengl desktop -mp`.
-* If there are problems, the tool should tell you which dependencies are missing; fix them and re-run configure as in step above until no more errors occur.
-* Run `nmake`
-* If no errors occured, Qt is built and ready to use
-* To gain disk space after the build is finished, you can delete the intermediate build files. In a bash shell (e.g. the git bash), type:
-```
-$ cd Qt-bin-dir
-$ find . -type d -and -name '.obj' | xargs rm -r
-$ rm qtbase/qmake/*.obj
-$ find . -type d -name '.pch' | xargs rm -r
-```
 
 ### Qt VS Addin
 
@@ -65,45 +33,16 @@ To enable expansion of Qt types in Visual Studio debugger, you might want to ins
 
 For versions 2010 and 2013 of Visual Studio 2015, use the Visual Studio Addin from here: https://download.qt.io/official_releases/vsaddin/.
 
-When trying to add a self-built out-of-source-build via Qt5 -> Qt Options in Visual Studio, you will get the message "This qt version uses an unsupported makefile generator (used: , supported MSVC.NET, MSBUILD)".
-To fix this:
-* Locate the "win32-msvc2015" folder, located in Qt-src-dir/qtbase/mkspecs/
-* Copy it to Qt-bin-dir/qtbase/mkspecs/
-* Edit the file Qt-bin-dir/qtbase/mkspecs/win32-msvc2015/qmake.conf
-* Insert the following line at the end:
-```
-MAKEFILE_GENERATOR = MSBUILD
-```
-
-### Troubleshooting
-* To clean and start the build anew:
-  * there would be `nmake clean` - but I don't recommend it, it's very slow and doesn't seem to clean out everything
-  * instead, if you do an out-of-source-build, as recommended above: simply delete the Qt-bin-dir!
-
-* QtWebkit (Qt < 5.6), QtWebEngine: The QtWeb* Modules are very big, needs lots of time to build and are not necessarily needed for open\_iA to run. Therefore best skip this module and use your time for productive coding. Exclude them from build (as mentioned above).
-
-* If building from git source and there are problems with init-repository (e.g. if it's interrupted):
-  * remove the subdirectory causing the problems (in my case e.g. qtqa).
-  * Then run again: `perl init-repository -f`
-  * Quick way of cleaning (especially useful for in-source-builds):
-    * In the command line or git bash, enter:
-    * `git submodule foreach --recursive "git clean -dfx"`
-    * This will remove everything which is not in the git repository, and it's much faster than nmake distclean)
-
-
 ## VTK
-You have two options for how to retrieve the source:
-* Use git sources (`git clone http://vtk.org/VTK.git`, typically you will want to use the "release" branch) 
-* Use latest source zip from [http://www.vtk.org/VTK/resources/software.html VTK Downloads] (recommended and described here)
-
-When using downloaded source zip:
+* Download the latest release source zip from [http://www.vtk.org/VTK/resources/software.html VTK Downloads]
 * Extract zip to an arbitrary location vtk-src-dir (e.g. C:\Tools\vtk\src-7.0.0). Make sure that the full path you choose for vtk-src-dir (and vtk-bin-dir, below) is not too long, otherwise you might see errors regarding the command line for moc being to long (see also troubleshooting below).
 * Run CMake
 * Turn on advanced mode
 * Specify source directory vtk-src-dir, and an arbitrary vtk-bin-dir (e.g. C:\Tools\vtk\bin-vs2015-7.0.0)
 * Press "Configure"
 * When asked, specify "Visual Studio 14 2015 Win64" as generator, leave "Use default native compilers" checked
-* CMake options that need to be enabled (compared to the default configuration in VTK 7/8):
+* CMake options that need to be enabled:
+  * BUILD_SHARED_LIBS
   * VTK_LEGACY_REMOVE
   * VTK_LEGACY_SILENT
   * Module_vtkGUISupportQt
@@ -114,21 +53,12 @@ When using downloaded source zip:
 * Press "Configure" again. You will probably receive Qt-related errors regarding version 4 of Qt not being found or a wrong version of Qt having been found.
 * Set VTK_Qt_VERSION to 5
 * Press "Configure" again.
-* If CMake couldn't determine your Qt 5 installation path, you will receive a corresponding error message. In that case, set `Qt5..._DIR` variables to the respective subpaths in Qt-bin-dir (e.g. `Qt5XML_DIR` to `C:/TOOLS/qt/bin-vs2015-5.6.0/qtbase/lib/cmake/Qt5Xml`).
-* If cmake fails with some message about GlU32, gl32 or some other OpenGL related library (e.g.:):
-  * `Failed to find "glu32" in "".`
-  * Add a new variable "CMAKE_LIBRARY_PATH", and make it point to the Windows SDK 8.1 library dir, e.g.:
-  * `CMAKE_LIBRARY_PATH=C:\Program Files (x86)\Windows Kits\8.1\Lib\winv6.3\um\x64`
-  * Restart CMake, then the error should be gone
-* When Configure runs through without errors, Generate
+* You might receive an error message that Qt5_DIR couldn't be determined. In that case, set the `Qt5_DIR` variable to the `version/buildtype/lib/cmake/Qt5` sub-directory of the Qt installation folder (with Qt 5.9.x and the Visual Studio 2015 64 bit build installed, this would be Qt-installation-dir/5.9/msvc2015_64/lib/cmake )
+* When Configure runs through without errors, press "Generate".
 * Open vtk.sln in vtk-bin-dir in VS 2015, and build desired configuration(s) (for example Debug)
 
 ## ITK
-You have two options for how to retrieve the source:
-* Use git sources (`git clone http://itk.org/ITK.git`, typically you will want to use the "release" branch)
-* Use latest source zip from [http://www.itk.org/ITK/resources/software.html ITK Downloads](recommended and described here)
-
-When using downloaded source zip:
+* Download the latest release source zip from [http://www.itk.org/ITK/resources/software.html ITK Downloads]
 * Extract to an arbitrary location itk-src-dir (e.g. C:\Tools\itk\src-4.9.0). Make sure that the full path you choose for itk-src-dir (and itk-bin-dir, below) is not too long, otherwise you might see errors regarding the command line for moc being to long (see also troubleshooting below).
 * Run CMake
 * Specify source directory itk-src-dir, and an arbitrary itk-bin-dir (e.g. C:\Tools\itk\bin-vs2015-4.9.0)
@@ -199,7 +129,7 @@ Building this library requires several other libraries:
 * When asked, specify "Visual Studio 14 2015 Win64" as generator, leave "Use default native compilers" checked. You will receive an error that CMake couldn't find ITK.
 * Set ITK_DIR to itk-bin-dir
 * Press "Configure" again.
-* If CMake couldn't determine your Qt installation path, you will receive a corresponding error message. In that case, set Qt5..._DIR variables to the respective subpaths in Qt-bin-dir (e.g. Qt5XML_DIR to C:/TOOLS/qt/bin-vs2015-5.6.0/qtbase/lib/cmake/Qt5Xml).
+* You might receive an error message that Qt5_DIR couldn't be determined. In that case, set the `Qt5_DIR` variable to the `version/buildtype/lib/cmake/Qt5` sub-directory of the Qt installation folder (with Qt 5.9.x and the Visual Studio 2015 64 bit build installed, this would be Qt-installation-dir/5.9/msvc2015_64/lib/cmake )
 * If you want to be able to load HDF5 files, set HDF5_DIR to the directory where you installed it (see the section on HDF5 above), in case it doesn't find it automatically (you will notice whether it has been found or not in the message section in the lower part of CMake: In case it hasn't been found, it will print there: "Could NOT find HDF5 (missing: HDF5_DIR)").
 * Press "Configure". It should run through without errors.
 * Enable any modules you want to build (the Module_xyz flags). These Modules contain the [Filters](https://github.com/3dct/open_iA/wiki/Filters) and [Tools](https://github.com/3dct/open_iA/wiki/Tools) that make up much of the functionality of open\_iA. In case you want to build all modules, you can simply enable the MODULES_BUILD_ALL flag (note that once you have enabled that, you need to disable it again manually before you can disable other modules!)
@@ -216,6 +146,12 @@ Building this library requires several other libraries:
   * This is due to a too long path name in one or all of the vtk/itk/open_iA binary or source directories.
   * The only currently known workaround is to use shorter folder names for the source and binary directories.
 
+* During the vtk build, cmake might fail with some message about GlU32, gl32 or some other OpenGL related library (e.g.:):
+  * `Failed to find "glu32" in "".`
+  * Add a new variable "CMAKE_LIBRARY_PATH", and make it point to the Windows SDK 8.1 library dir, e.g.:
+  * `CMAKE_LIBRARY_PATH=C:\Program Files (x86)\Windows Kits\8.1\Lib\winv6.3\um\x64`
+  * Restart CMake, then the error should be gone
+
 * uic.exe fails with error 0xc00000135:
   * probably uic.exe fails to find icu dlls. try to start it from explorer and see error message
   * Note: Only webkit (and maybe webengine?) uses ICU. So this is an indicator that you have built those. You might want to consider doing a new build without them.
@@ -224,7 +160,7 @@ Building this library requires several other libraries:
 
 * When running open\_iA, you get one of the following error messages: "Procedure entry point ... was not found in the DLL ... " or "This program can't start because some-dll-file is missing from your computer..."
   * In case this happens when you run open_iA.exe directly from the explorer / from the command line: open\_iA must be deployed first before it can be run directly. You have two options:
-      * Use cpack to easily create an installer package. See our page on [Creating an installer package](https://github.com/3dct/open_iA/wiki/Building-open_iA#creating-an-installer-package) for information on how to deploy open\_iA.
+      * Use cpack to easily create an installer package. See the section [Creating an installer package](https://github.com/3dct/open_iA/wiki/Building-open_iA#creating-an-installer-package) for information on how to deploy open\_iA.
       * You could copy the Qt/VTK/ITK dll files mentioned in the error message from their respective binary directories (make sure you choose the appropriate configurations) to the same folder as open\_iA.exe.
   * In case this happens when starting open\_iA from Visual Studio: The problem is that CMake should create a configuration file for Visual Studio that specifies the paths of all required libraries in the first successful configure run, but apparently this has failed here. Solution:
     * If the open\_iA solution is opened in Visual Studio, close it
@@ -246,4 +182,4 @@ Building this library requires several other libraries:
   * Qt related problem which might occour if open\_iA was not built on the same machine (e.g. copied from another)
   * Solution: (**note:** see point above before trying this!
     * create new folder where open\_iA.exe is located named 'platforms'
-    * copy qwindows.dll and qwindowsd.dll from Qt-bin-dir/qtbase/plugins/platforms into this folder
+    * copy qwindows.dll and qwindowsd.dll from Qt-installation-dir/qtbase/plugins/platforms into this folder
