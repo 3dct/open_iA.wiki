@@ -45,7 +45,7 @@ Here's a short tutorial on writing a simple open\_iA module.
     	QMenu * filtersMenu = m_mainWnd->getFiltersMenu();  // alternatively, you can use getToolsMenu() here if you want to add a tool
     	QAction * actionTest = new QAction( m_mainWnd );
     	actionTest->setText( QApplication::translate( "MainWindow", "Test", 0 ) );
-    	AddActionToMenuAlphabeticallySorted(filtersMenu,  actionTest );
+    	AddActionToMenuAlphabeticallySorted(filtersMenu,  actionTest, false );
     	connect( actionTest, SIGNAL( triggered() ), this, SLOT( TestAction() ) );
     }
     
@@ -54,6 +54,7 @@ Here's a short tutorial on writing a simple open\_iA module.
     	QMessageBox::information(m_mainWnd, "Test Module", "This is the Test Module!");
     }
     ```
+    The `Initialize` method is called when the plugin gets loaded by open\_iA (which happens when the program starts). Here, we add a single menu entry called "Test" to the filters menu (retrieved via the reference to the Main Window, given by the `m_mainWnd` variable inherited from the `ModuleInterface` class. By specifying `false` in the third parameter to  `AddActionToMenuAlphabeticallySorted` we say that the menu entry should not depend on the availability of an open file (if you say true here, the menu entry will only be enabled if a file is open). The added menu entry is linked to the method `TestAction` via the call to the `connect` method (inherited from `QObject`). In the `TestAction` we just open a simple information message box.
 
 3. With these files created, open CMake, and configure open\_iA again. When it finished, you will see a new option pop up: `Module_Test`
 4. Check this option and "Generate"
