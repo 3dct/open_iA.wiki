@@ -9,7 +9,7 @@ This document describes how to build open\_iA and required libraries under Windo
 * Qt, ITK, VTK (installation/build described below)
 * optional: ASTRA Toolbox + CUDA, eigen, HDF5 (also described below)
 
-For the libraries below, we usually try to support the latest versions. If those don't work for you, check [our list of supported operating systems, library versions and tools](Compatibility)!
+For the libraries below, we usually try to support the latest versions. If those don't work for you, check [[our list of supported operating systems, library versions and tools|Compatibility]]!
 
 ### Which Visual Studio version should I pick?
 
@@ -34,7 +34,7 @@ To enable expansion of Qt types in Visual Studio debugger, you might want to ins
 For versions 2010 and 2013 of Visual Studio 2015, use the Visual Studio Addin from here: https://download.qt.io/official_releases/vsaddin/.
 
 ## VTK
-* Download the latest release source zip from [http://www.vtk.org/VTK/resources/software.html VTK Downloads]
+* Download the latest release source zip from [VTK Downloads](http://www.vtk.org/VTK/resources/software.html).
 * Extract zip to an arbitrary location vtk-src-dir (e.g. C:\Tools\vtk\src-7.0.0). Make sure that the full path you choose for vtk-src-dir (and vtk-bin-dir, below) is not too long, otherwise you might see errors regarding the command line for moc being to long (see also troubleshooting below).
 * Run CMake
 * Turn on advanced mode
@@ -58,7 +58,7 @@ For versions 2010 and 2013 of Visual Studio 2015, use the Visual Studio Addin fr
 * Open vtk.sln in vtk-bin-dir in VS 2015, and build desired configuration(s) (for example Debug)
 
 ## ITK
-* Download the latest release source zip from [http://www.itk.org/ITK/resources/software.html ITK Downloads]
+* Download the latest release source zip from [ITK Downloads](http://www.itk.org/ITK/resources/software.html)
 * Extract to an arbitrary location itk-src-dir (e.g. C:\Tools\itk\src-4.9.0). Make sure that the full path you choose for itk-src-dir (and itk-bin-dir, below) is not too long, otherwise you might see errors regarding the command line for moc being to long (see also troubleshooting below).
 * Run CMake
 * Specify source directory itk-src-dir, and an arbitrary itk-bin-dir (e.g. C:\Tools\itk\bin-vs2015-4.9.0)
@@ -113,7 +113,7 @@ Building this library requires several other libraries:
   * see also: https://stackoverflow.com/a/43950508/671366 / https://stackoverflow.com/a/35223257/671366
 
 * Download the latest version of the astra source code for windows from http://astra-toolbox.com (e.g. 1.8, http://astra-toolbox.com/files/astra-1.8/astra-1.8.zip) and extract to C:\Tools\astra
-* Follow the (build instructions on the ASTRA Toolbox homepage)[http://astra-toolbox.com/docs/install.html#windows-from-source-using-visual-studio-2015], except that in Visual Studio, only build the astra_vc14 project.
+* Follow the [build instructions on the ASTRA Toolbox homepage](http://astra-toolbox.com/docs/install.html#windows-from-source-using-visual-studio-2015), except that in Visual Studio, only build the astra_vc14 project.
 
 **Note:** To properly run with larger datasets, currently the GPU timeout has to be increased. See e.g. https://stackoverflow.com/a/17187135/671366 for details. In short, add a DWORD key named `TdrDelay` in the registry under `HKEY_LOCAL_MACHINE\System\CurrentControlSet\Control\GraphicsDrivers`, and enter some numeric value, which is the new timeout in seconds (default is 2, try e.g. 30 or 60). You'll have to restart your Windows for this change to be effective.
 
@@ -128,12 +128,12 @@ Building this library requires several other libraries:
 * You might receive an error message that Qt5_DIR couldn't be determined. In that case, set the `Qt5_DIR` variable to the `version/buildtype/lib/cmake/Qt5` sub-directory of the Qt installation folder (with Qt 5.9.x and the Visual Studio 2015 64 bit build installed, this would be Qt-installation-dir/5.9/msvc2015_64/lib/cmake )
 * If you want to be able to load HDF5 files, set HDF5_DIR to the directory where you installed it (see the section on HDF5 above), in case it doesn't find it automatically (you will notice whether it has been found or not in the message section in the lower part of CMake: In case it hasn't been found, it will print there: "Could NOT find HDF5 (missing: HDF5_DIR)").
 * Press "Configure". It should run through without errors.
-* Enable any modules you want to build (the Module_xyz flags). These Modules contain the [Filters](https://github.com/3dct/open_iA/wiki/Filters) and [Tools](https://github.com/3dct/open_iA/wiki/Tools) that make up much of the functionality of open\_iA. In case you want to build all modules, you can simply enable the MODULES_BUILD_ALL flag (note that once you have enabled that, you need to disable it again manually before you can disable other modules!)
-  * If you enable the Random Walker segmentation module (Module_SegmentationRandomWalker), and want to improve performance, set EIGEN3_INCLUDE_DIR to the place where you extracted the archive downloadable from the [Eigen library homepage](http://eigen.tuxfamily.org); see also the section on Eigen above.
-  * If you enable the ASTRA Toolbox module (Module_AstraReconstruction flag), you have to set the ASTRA_TOOLBOX_DIR to the base directory of your ASTRA Toolbox installation / build. 
+* Enable any modules you want to build (the Module_xyz flags). These Modules contain the [[Filters]] and [[Tools]] that make up much of the functionality of open\_iA. In case you want to build all modules, you can simply enable the `MODULES_BUILD_ALL` flag (note that once you have enabled that, you need to disable it again manually before you can disable other modules!)
+  * If you enable the Random Walker segmentation module (Module_SegmentationRandomWalker), and want to improve performance, set `EIGEN3_INCLUDE_DIR` to the place where you extracted the archive downloadable from the [Eigen library homepage](http://eigen.tuxfamily.org); see also the section on Eigen above.
+  * If you enable the ASTRA Toolbox module (Module_AstraReconstruction flag), you have to set the `ASTRA_TOOLBOX_DIR` to the base directory of your ASTRA Toolbox build.
 * Press "Configure". it should run through without errors.
 * Press "Generate".
-* Open "open\_iA.sln" in open\_iA-bin-dir in VS 2015, and build desired configuration(s) (for example Debug)
+* Open "open\_iA.sln" in open\_iA-bin-dir in VS 2015, and build the desired configuration(s) (for example Debug).
 
 
 ## Troubleshooting
@@ -142,26 +142,26 @@ Building this library requires several other libraries:
   * This is due to a too long path name in one or all of the vtk/itk/open_iA binary or source directories.
   * The only currently known workaround is to use shorter folder names for the source and binary directories.
 
-* During the vtk build, cmake might fail with some message about GlU32, gl32 or some other OpenGL related library (e.g.:):
+* During the vtk build, CMake might fail with some message about GlU32, gl32 or some other OpenGL related library (e.g.:):
   * `Failed to find "glu32" in "".`
   * Add a new variable "CMAKE_LIBRARY_PATH", and make it point to the Windows SDK 8.1 library dir, e.g.:
   * `CMAKE_LIBRARY_PATH=C:\Program Files (x86)\Windows Kits\8.1\Lib\winv6.3\um\x64`
   * Restart CMake, then the error should be gone
 
-* uic.exe fails with error 0xc00000135:
-  * probably uic.exe fails to find icu dlls. try to start it from explorer and see error message
+* During a build in Visual Studio, uic.exe fails with error 0xc00000135:
+  * Probably uic.exe fails to find icu dlls. try to start it from explorer and see error message
   * Note: Only webkit (and maybe webengine?) uses ICU. So this is an indicator that you have built those. You might want to consider doing a new build without them.
-  * solution: add ICU library to path, or build again without QtWebKit
-  * see also http://stackoverflow.com/questions/15953310/what-does-set-path-path-mean-in-a-windows-shell-script-and-how-can
+  * Solution: add ICU library to path, or build again without QtWebKit
+  * See also http://stackoverflow.com/questions/15953310/what-does-set-path-path-mean-in-a-windows-shell-script-and-how-can
 
 * When running open\_iA, you get one of the following error messages: "Procedure entry point ... was not found in the DLL ... " or "This program can't start because some-dll-file is missing from your computer..."
   * In case this happens when you run open_iA.exe directly from the explorer / from the command line: open\_iA must be deployed first before it can be run directly. You have two options:
       * Use cpack to easily create an installer package. See the section [Creating an installer package](https://github.com/3dct/open_iA/wiki/Building-open_iA#creating-an-installer-package) for information on how to deploy open\_iA.
       * You could copy the Qt/VTK/ITK dll files mentioned in the error message from their respective binary directories (make sure you choose the appropriate configurations) to the same folder as open\_iA.exe.
   * In case this happens when starting open\_iA from Visual Studio: The problem is that CMake should create a configuration file for Visual Studio that specifies the paths of all required libraries in the first successful configure run, but apparently this has failed here. Solution:
-    * If the open\_iA solution is opened in Visual Studio, close it
-    * Go to open\_iA-bin-dir, remove the file ALL_BUILD.vcxproj.user
-    * Go to the subdirectory "gui" of the open\_iA-bin-dir folder, and remove the file open_iA.vcxproj.user
+    * If the open\_iA solution is opened in Visual Studio, close it.
+    * Go to open\_iA-bin-dir, remove the file `ALL_BUILD.vcxproj.user`
+    * Go to the subdirectory "gui" of the open\_iA-bin-dir folder, and remove the file `open_iA.vcxproj.user`
     * Open CMake, enter your open\_iA-bin-dir under "Where to build the binaries"
     * Press "Configure"
     * Make sure that the files you deleted in step 2 and 3 were recreated
@@ -176,6 +176,6 @@ Building this library requires several other libraries:
 
 * When running open\_iA, you get an error message: "This application failed to start because it could not find or load the Qt platform plugin 'windows'. Reinstalling the application may fix this problem." 
   * Qt related problem which might occour if open\_iA was not built on the same machine (e.g. copied from another)
-  * Solution: (**note:** see point above before trying this!
-    * create new folder where open\_iA.exe is located named 'platforms'
-    * copy qwindows.dll and qwindowsd.dll from Qt-installation-dir/qtbase/plugins/platforms into this folder
+  * Solution: (**note:** see point above before trying this!)
+    * Create new folder where open\_iA.exe is located named 'platforms'
+    * Copy qwindows.dll and qwindowsd.dll from Qt-installation-dir/qtbase/plugins/platforms into this folder
