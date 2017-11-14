@@ -12,13 +12,11 @@ This document describes how to build open\_iA and required libraries under Windo
 For the libraries below, we usually try to support the latest versions. If those don't work for you, check [[our list of supported operating systems, library versions and tools|Compatibility]]!
 
 ### Which Visual Studio version should I pick?
-
 This guide refers to Visual Studio version 2015, even though the open\_iA core and most modules will also build with Visual Studio 2013 and 2017. Under Visual Studio 2017, you will however require the Windows 8.1 SDK and Visual Studio 2015 to be installed anyway, as in our experience, CMake cannot create a configuration for Windows 10 SDK yet. And since we do not explicitly test Visual Studio 2013 anymore, it might be that some C++11 or C++14 language feature that we are using isn't supported by that version.
 
 **At the moment, we therefore recommend to use Visual Studio 2015.** In case you want to or have to use another version, make sure you replace any reference to Visual Studio 2015 in this guide with the appropriate reference for the version that you actually are using; and prepare having to do manual corrections!
 
 ## Qt
-
 Typically you will want to use the pre-built binaries, see below. Only in very rare cases (when you're e.g. building with a Visual Studio version unsupported by Qt) you need to [[build Qt from source|Qt build from source]].
 
 ### Pre-built binaries
@@ -28,7 +26,6 @@ Pre-built binaries are available directly from [the Qt project download site](ht
 * Starting with version 5.9, Qt provides only the online and offline installer programs, which both offer multiple builds of Qt for installation. In the install wizard, make sure to check the box for the fitting build for the Visual Studio version you are using; in our example case used throughout this guide, this is Visual Studio 2015, 64 bit (named "msvc2015 64-bit" in the installer); for open_iA, you don't need to install anything else (meaning you can uncheck all other checkboxes, unless you need these options for something else).
 
 ### Qt VS Addin
-
 To enable expansion of Qt types in Visual Studio debugger, you might want to install the latest Qt VS addin from here: https://visualstudiogallery.msdn.microsoft.com/c89ff880-8509-47a4-a262-e4fa07168408
 
 For versions 2010 and 2013 of Visual Studio 2015, use the Visual Studio Addin from here: https://download.qt.io/official_releases/vsaddin/.
@@ -59,9 +56,10 @@ For versions 2010 and 2013 of Visual Studio 2015, use the Visual Studio Addin fr
 
 ## ITK
 * Download the latest release source zip from [ITK Downloads](http://www.itk.org/ITK/resources/software.html)
-* Extract to an arbitrary location itk-src-dir (e.g. C:\Tools\itk\src-4.9.0). Make sure that the full path you choose for itk-src-dir (and itk-bin-dir, below) is not too long, otherwise you might see errors regarding the command line for moc being to long (see also troubleshooting below).
-* Run CMake
-* Specify source directory itk-src-dir, and an arbitrary itk-bin-dir (e.g. C:\Tools\itk\bin-vs2015-4.9.0)
+* Extract to an arbitrary location from now on referred to as itk-src-dir (e.g. C:\Tools\itk\src-4.12.2). Make sure that the full path you choose for itk-src-dir (and itk-bin-dir, below) is not too long, otherwise you might see errors regarding the command line for moc being to long (see also troubleshooting below).
+* In case you (have to) use an ITK version before 4.12, check the [[ITK build fixes]] page.
+* Run CMake.
+* Specify itk-src-dir as source directory, and an arbitrary itk-bin-dir (e.g. C:\Tools\itk\bin-vs2015-4.12.2)
 * Press "Configure"
 * When asked, specify "Visual Studio 14 2015 Win64" as generator, leave "Use default native compilers" checked
 * Cmake options that need to be enabled (compared to the default configuration in ITK 4.12):
@@ -85,16 +83,14 @@ For versions 2010 and 2013 of Visual Studio 2015, use the Visual Studio Addin fr
 ## Eigen
 *Optional* - only a soft requirement for SegmentationRandomWalker module; it works without Eigen, using vtk's vnl math libraries, but will be a bit faster with it.
 
-* Download latest version from http://eigen.tuxfamily.org
-* At the time of writing, eigen 3.2.8 is current (http://bitbucket.org/eigen/eigen/get/3.2.4.tar.bz2), the module was tested to work with this  version
-* Extract the contents to a directory, e.g. C:\Tools\eigen-3.2.8
-* This is a header-only library; there is no need to build it
-* During open\_iA build, set EIGEN3_INCLUDE_DIR to this directory
+* Download latest version from the [Eigen page](http://eigen.tuxfamily.org).
+* Extract the contents to a directory, e.g. C:\Tools\eigen-3.3.4
+* This is a header-only library; there is no need to build it.
+* During open\_iA build, set EIGEN3_INCLUDE_DIR to this directory (eigen extracts its own subfolder, e.g. `eigen-eigen-5a0156e40feb` for version 3.3.4; you can of course rename this folder, just make sure the directory you use as EIGEN3_INCLUDE_DIR is the topmost one from the zip file that contains a `README.md`).
 
 ## HDF5
 *Optional* - required if you want to be able to read arbitrary HDF5 files (open\_iA > 2017.05).
-
-* Download and install the appropriate binary version of the 1.10.x branch for your Windows version from here: https://www.hdfgroup.org/downloads/hdf5/
+* 
 
 ## ASTRA Toolbox
 *Optional* - only required if you want to build and use the ASTRA Toolbox and its reconstruction methods from within open\_iA.
