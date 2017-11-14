@@ -1,3 +1,4 @@
+# Windows
 ## System Requirements:
 * [Perl](http://www.activestate.com/activeperl/downloads) (>=5.14)
 * [Python](https://www.python.org/downloads/) (>=2.6.x, since recently can also be Python >= 3.x)
@@ -54,3 +55,25 @@ MAKEFILE_GENERATOR = MSBUILD
     * In the command line or git bash, enter:
     * `git submodule foreach --recursive "git clean -dfx"`
     * This will remove everything which is not in the git repository, and it's much faster than nmake distclean)
+
+
+# Linux
+* Install build dependencies. On Ubuntu, execute:
+  * `$ sudo apt-get build-dep qt5-default`
+  * `$ sudo apt-get install libxcb-xinerama0-dev`
+* Find the latest source release archive from https://download.qt.io/official_releases/qt/ (e.g. http://download.qt.io/official_releases/qt/5.6/5.6.1-1/single/qt-everywhere-opensource-src-5.6.1-1.tar.xz for release 5.6.1-1)
+* Download archive to e.g. `/workspace/qt` and open terminal there (we use the version 5.6.1 here, adapt that to the actual version you are using)
+* Extract: `$ tar xf qt-everywhere-opensource-src-5.6.1-1.tar.xz`
+* `$ mv qt-everywhere-opensource-src-5.6.1 src-5.6.1`
+* Remove archive: `$ rm qt-everywhere-opensource-src-5.6.1-1.tar.xz`
+* `$ cd src-5.6.1`
+* We don't need webengine: `$ rm -r qtwebengine`
+* Create separate bin directory for out-of-source build: `$ cd .. && mkdir bin-5.6.1 && cd bin-5.6.1`
+* Configure: `$ ../src-5.6.1/configure -opensource -confirm-license -nomake examples -nomake tests`
+* Build: `$ make` (to build in parallel on e.g. 8 cores, use `make -j 8` instead)
+* Optionally, to conserve disk space, you can delete some intermediate build files:
+  * `$ find . -type d -and -name '.obj' | xargs rm -r`
+  * `$ rm qtbase/qmake/*.o`
+  * `$ find qtbase/config.tests/ -name '*.o' -delete`
+  * `$ find . -type d -name '.pch' | xargs rm -r`
+  * That should shrink down the binary directory from ~7.6GB to 1.2GB while still retaining all files needed when using this build for open\_iA. The only downside here is that future builds would be a full build again (but if you e.g. reconfigure it is recommended to build into a new or cleaned out directory anyway).
