@@ -13,9 +13,9 @@ For the libraries below, we usually try to support the latest versions. If those
 
 ### Which Visual Studio version should I pick?
 
-This guide refers to Visual Studio version 2015, even though the open\_iA core and most modules will also build with Visual Studio 2013 and 2017. Under Visual Studio 2017, you will however require the Windows 8.1 SDK and Visual Studio 2015 to be installed anyway, as in our experience, CMake cannot create a configuration for Windows 10 SDK yet. Also, the CUDA framework required by the AstraReconstruction module does not support Visual Studio 2017 yet. And since we do not explicitly test Visual Studio 2013 anymore, it might be that some C++11 or C++14 language feature that we are using isn't supported by that version.
+This guide refers to Visual Studio version 2015, even though the open\_iA core and most modules will also build with Visual Studio 2013 and 2017. Under Visual Studio 2017, you will however require the Windows 8.1 SDK and Visual Studio 2015 to be installed anyway, as in our experience, CMake cannot create a configuration for Windows 10 SDK yet. And since we do not explicitly test Visual Studio 2013 anymore, it might be that some C++11 or C++14 language feature that we are using isn't supported by that version.
 
-**At the moment, we therefore highly recommend using Visual Studio 2015.** In case you want to or have to use another version, make sure you replace any reference to Visual Studio 2015 in this guide with the appropriate reference for the version that you actually are using; and prepare having to do manual corrections!
+**At the moment, we therefore recommend to use Visual Studio 2015.** In case you want to or have to use another version, make sure you replace any reference to Visual Studio 2015 in this guide with the appropriate reference for the version that you actually are using; and prepare having to do manual corrections!
 
 ## Qt
 
@@ -98,28 +98,24 @@ For versions 2010 and 2013 of Visual Studio 2015, use the Visual Studio Addin fr
 
 ## ASTRA Toolbox
 *Optional* - only required if you want to build and use the ASTRA Toolbox and its reconstruction methods from within open\_iA.
-
-You have two options:
-* You can use a pre-built version (download the MATLAB version from http://astra-toolbox.com/files/astra-1.8/astra-1.8-matlab-win-x64.zip), or
-* You can build the library on your own (only recommended in case you want to debug into it)
-
-Here's a short introduction into compiling this library (in case you chose option 1 above, no need to continue):
-Building this library requires several other libraries: 
+Building this library requires several other libraries:
 * NVidia CUDA SDK (install the version for your Windows version from https://developer.nvidia.com/cuda-downloads)
 * boost (e.g. 1.64.0: https://dl.bintray.com/boostorg/release/1.64.0/source/boost_1_64_0.zip) 
   * To build, first execute  `bootstrap.bat`
   * Then, to build boost (with VS 2015) in 64 bit, open a Visual Studio 2015 command line ("VS2015 x64 Native Tools Command Prompt")
   * In that command prompt, execute this command:
 	`b2 -j8 toolset=msvc-14.0 address-model=64 architecture=x86 link=static threading=multi runtime-link=shared --build-type=complete stage`
-  * (Optional:) To verify that the built libs are 64 bit, use this command: `dumpbin /headers stage/libs/boost-xyz.lib | findstr machine` 
-    * Make sure you replace "boost-xyzlib" with the actual name of one of the .lib files in the stage/libs directory
+  * (Optional:) To verify that the built libs are 64 bit: 
+    * In the command prompt opened before, use this command: `dumpbin /headers stage/libs/boost-xyz.lib | findstr machine` 
+    * Make sure you replace "boost-xyz.lib" with the actual name of one of the .lib files in the stage/libs directory (e.g. libboost_chrono-vc140-mt-1_64.lib for version 1.64 of boost and version 2015 of visual studio)
     * There should be some output (if there's none, the path to the .lib is probably not correct)
     * If there is output, and it shows "8664 machine (x64)" at least once, then the boost libraries were successfully built for 64 bit
   * see also: https://stackoverflow.com/a/43950508/671366 / https://stackoverflow.com/a/35223257/671366
 
 * Download the latest version of the astra source code for windows from http://astra-toolbox.com (e.g. 1.8, http://astra-toolbox.com/files/astra-1.8/astra-1.8.zip) and extract to C:\Tools\astra
-* Follow the (build instructions on the ASTRA Toolbox homepage)[http://astra-toolbox.com/docs/install.html#windows-from-source-using-visual-studio-2015], except that in Visual Studio, only build the astra_vc14 project (clarification for the boost directions: you should copy the "boost" subdirectory from the boost source zip to the directory "lib/include/", and the boost libraries (.lib files you built before) to "lib/x64" instead of bin/x64.
+* Follow the (build instructions on the ASTRA Toolbox homepage)[http://astra-toolbox.com/docs/install.html#windows-from-source-using-visual-studio-2015], except that in Visual Studio, only build the astra_vc14 project.
 
+**Note:** To properly run with larger datasets, currently the GPU timeout has to be increased. See e.g. https://stackoverflow.com/a/17187135/671366 for details. In short, add a DWORD key named `TdrDelay` in the registry under `HKEY_LOCAL_MACHINE\System\CurrentControlSet\Control\GraphicsDrivers`, and enter some numeric value, which is the new timeout in seconds (default is 2, try e.g. 30 or 60). You'll have to restart your Windows for this change to be effective.
 
 ## open\_iA
 * Clone from source (https://github.com/3dct/open_iA.git) into an arbitrary source directory open\_iA-src-dir, e.g. C:\Tools\open\_iA\src. Make sure that the full path you choose for vtk-src-dir (and vtk-bin-dir, below) is not too long, otherwise you might see errors regarding the command line for moc being to long (see also troubleshooting below).
@@ -134,7 +130,7 @@ Building this library requires several other libraries:
 * Press "Configure". It should run through without errors.
 * Enable any modules you want to build (the Module_xyz flags). These Modules contain the [Filters](https://github.com/3dct/open_iA/wiki/Filters) and [Tools](https://github.com/3dct/open_iA/wiki/Tools) that make up much of the functionality of open\_iA. In case you want to build all modules, you can simply enable the MODULES_BUILD_ALL flag (note that once you have enabled that, you need to disable it again manually before you can disable other modules!)
   * If you enable the Random Walker segmentation module (Module_SegmentationRandomWalker), and want to improve performance, set EIGEN3_INCLUDE_DIR to the place where you extracted the archive downloadable from the [Eigen library homepage](http://eigen.tuxfamily.org); see also the section on Eigen above.
-  * If you enable the ASTRA Toolbox module (Module_AstraReconstruction flag), you have to set the ASTRA_TOOLBOX_DIR to the base directory of your ASTRA Toolbox installation / build.
+  * If you enable the ASTRA Toolbox module (Module_AstraReconstruction flag), you have to set the ASTRA_TOOLBOX_DIR to the base directory of your ASTRA Toolbox installation / build. 
 * Press "Configure". it should run through without errors.
 * Press "Generate".
 * Open "open\_iA.sln" in open\_iA-bin-dir in VS 2015, and build desired configuration(s) (for example Debug)
