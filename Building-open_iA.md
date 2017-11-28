@@ -1,6 +1,7 @@
 We use CMake as build system. The currently supported (i.e. tested and known to be working) build environments are:
 * [[Windows using Visual Studio 2015|Windows Build]]
 * [[Ubuntu Linux using g++|Linux Build]]
+* [[OS X High Sierra using clang|OS X Build]]
 
 ## Creating an installer package
 You can easily create an installer package. Make sure you have a working build (see above), then follow these steps:
