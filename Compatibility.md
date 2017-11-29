@@ -3,29 +3,32 @@ This page lists the versions of libraries and tools we used to build and test fo
 Other versions might work, it is however possible that you encounter build problems.
 In that case please switch to one of the library versions listed here.
 
-# (Upcoming) 2017.09
+# 2017.11
+The released installers were built with:
+* Windows version: Windows 10, Visual Studio 2017 (15.4.5), CMake 3.10, Eigen 3.3.4
+* Linux version: Debian 7 (glibc 2.13), g++ 4.7.2, CMake 3.8.1, Eigen 3.2.10
+* Library versions used in both: Qt 5.9.3, VTK 8.0.1, ITK 4.12.2
 
-## Operating Systems
+## Supported Build Operating Systems
 * Windows 7-10
-* **Mac OS 10.12**
 * (Partially) Tested Linux Distributions:
   * Ubuntu 16.04
   * Fedora 25
   * openSUSE Leap 42.1
   * Debian 7
   * Manjaro 17.0.2
+* Mac OS 10.13 High Sierra
 
-## Tools
+## Supported Build Tools
 * Visual Studio 2013-2017 (recommended: 2015)
 * g++ 5.4.x - 7.1.x
-* CMake 3.5 - 3.9
+* CMake 3.5 - 3.10
 
-## Libraries
-* ITK 4.9.0 - 4.12.0
-* VTK 7.0.0 - 8.0.0
-* Qt 5.3.0 - 5.9.0
+## Supported Libraries
+* ITK 4.9.0 - 4.12.2
+* VTK 7.0.0 - 8.0.1
+* Qt 5.3.0 - 5.9.3
 * Eigen 3.2.10 - 3.3.4 (3.3 branch doesn't seem to work under gcc)
-
 
 # open_iA 2017.05
 
