@@ -4,7 +4,7 @@ Other versions might work, it is however possible that you encounter build probl
 In that case please switch to one of the library versions listed here.
 
 # 2017.11
-The released installers were built with:
+The [(to be) released installers](https://github.com/3dct/open_iA/releases) were built with:
 * Windows version: Windows 10, Visual Studio 2017 (15.4.5), CMake 3.10, Eigen 3.3.4
 * Linux version: Debian 7 (glibc 2.13), g++ 4.7.2, CMake 3.8.1, Eigen 3.2.10
 * Library versions used in both: Qt 5.9.3, VTK 8.0.1, ITK 4.12.2
