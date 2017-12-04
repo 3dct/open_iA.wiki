@@ -40,8 +40,8 @@ For versions 2010 and 2013 of Visual Studio 2015, use the Visual Studio Addin fr
 * When asked, specify "Visual Studio 14 2015 Win64" as generator, leave "Use default native compilers" checked
 * CMake options that need to be enabled:
   * BUILD_SHARED_LIBS
-  * VTK_LEGACY_REMOVE
-  * VTK_LEGACY_SILENT (enabling that causes problems on 8.1.0RC1, disable it there)
+  * VTK_LEGACY_REMOVE (enabling that causes problems on 8.1.x, disable it there)
+  * VTK_LEGACY_SILENT (enabling that causes problems on 8.1.x, disable it there)
   * Module_vtkGUISupportQt
   * Module_vtkGUISupportQtOpenGL
   * Module_vtkRenderingQt
@@ -158,6 +158,7 @@ Building this library requires several other libraries:
     * If the open\_iA solution is opened in Visual Studio, close it.
     * Go to open\_iA-bin-dir, remove the file `ALL_BUILD.vcxproj.user`
     * Go to the subdirectory "gui" of the open\_iA-bin-dir folder, and remove the file `open_iA.vcxproj.user`
+    * Go to the subdirectory "cmd" of the open\_iA-bin-dir folder, and remove the file `open_iA_cmd.vcxproj.user`
     * Open CMake, enter your open\_iA-bin-dir under "Where to build the binaries"
     * Press "Configure"
     * Make sure that the files you deleted in step 2 and 3 were recreated
