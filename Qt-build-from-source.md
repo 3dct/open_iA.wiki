@@ -13,12 +13,12 @@ Here we will only describe source zip build:
 
 ## Build Steps
 * Extract files to some directory (Qt-src-dir, e.g. `C:\Tools\qt\src-5.6.0`)
-* Delete the qtwebengine" folders to not build them (as well as "qtwebkit" and "qtwebkit-examples" in versions < 5.6, they are NOT required).
 * Set `QMAKESPEC` environment variable in system settings, `QMAKESPEC=win32-msvc2015`
 * Create a new bin directory (Qt-bin-dir, e.g. `C:\Tools\qt\bin-vs2015-5.6.0`)
 * Start->All Programs->Visual Studio 2015->Visual Studio Tools->Windows Desktop Command Prompts->VS2015 x64 Native Tools Command Prompt
 * Change Directory to Qt-bin-dir, e.g. `cd C:\Tools\qt\bin-vs2015-5.6.0`
 * Run `Qt-src-dir\configure -opensource -confirm-license -nomake examples -nomake tests -opengl desktop -mp`.
+  For a drastically reduced build size, see the configure script used in the Linux section below (consider the '-skip xyz' entries)
 * If there are problems, the tool should tell you which dependencies are missing; fix them and re-run configure as in step above until no more errors occur.
 * Run `nmake`
 * If no errors occured, Qt is built and ready to use
@@ -58,22 +58,17 @@ MAKEFILE_GENERATOR = MSBUILD
 
 
 # Linux
-* Install build dependencies. On Ubuntu, execute:
+* Install build dependencies. On Ubuntu/Debian, execute:
   * `$ sudo apt-get build-dep qt5-default`
   * `$ sudo apt-get install libxcb-xinerama0-dev`
-* Find the latest source release archive from https://download.qt.io/official_releases/qt/ (e.g. http://download.qt.io/official_releases/qt/5.6/5.6.1-1/single/qt-everywhere-opensource-src-5.6.1-1.tar.xz for release 5.6.1-1)
-* Download archive to e.g. `/workspace/qt` and open terminal there (we use the version 5.6.1 here, adapt that to the actual version you are using)
-* Extract: `$ tar xf qt-everywhere-opensource-src-5.6.1-1.tar.xz`
-* `$ mv qt-everywhere-opensource-src-5.6.1 src-5.6.1`
-* Remove archive: `$ rm qt-everywhere-opensource-src-5.6.1-1.tar.xz`
-* `$ cd src-5.6.1`
-* We don't need webengine: `$ rm -r qtwebengine`
-* Create separate bin directory for out-of-source build: `$ cd .. && mkdir bin-5.6.1 && cd bin-5.6.1`
-* Configure: `$ ../src-5.6.1/configure -opensource -confirm-license -nomake examples -nomake tests`
-* Build: `$ make` (to build in parallel on e.g. 8 cores, use `make -j 8` instead)
-* Optionally, to conserve disk space, you can delete some intermediate build files:
-  * `$ find . -type d -and -name '.obj' | xargs rm -r`
-  * `$ rm qtbase/qmake/*.o`
-  * `$ find qtbase/config.tests/ -name '*.o' -delete`
-  * `$ find . -type d -name '.pch' | xargs rm -r`
-  * That should shrink down the binary directory from ~7.6GB to 1.2GB while still retaining all files needed when using this build for open\_iA. The only downside here is that future builds would be a full build again (but if you e.g. reconfigure it is recommended to build into a new or cleaned out directory anyway).
+* Find the latest source release archive from https://download.qt.io/official_releases/qt/ (e.g. http://download.qt.io/official_releases/qt/5.9/5.9.3/single/qt-everywhere-opensource-src-5.9.3.tar.xz for release 5.9.3)
+* Download archive to e.g. `/workspace/qt` and open terminal there (we use the version 5.9.3 here, adapt that to the actual version you are using)
+* Extract: `$ tar xf qt-everywhere-opensource-src-5.9.3.tar.xz`
+* `$ mv qt-everywhere-opensource-src-5.9.3 src-5.9.3`
+* Remove archive: `$ rm qt-everywhere-opensource-src-5.9.3.tar.xz`
+* `$ cd src-5.9.3`
+* Create separate bin directory for out-of-source build: `$ cd .. && mkdir bin-5.9.3 && cd bin-5.9.3`
+* Configure (make sure to adapt the /dir-to-install-... to the path where you want to install the final build): `$../src-5.9.3/configure -release -opensource -confirm-license -nomake examples -nomake tests -nomake tools -skip qtandroidextras -skip qtconnectivity -skip qtdeclarative -skip qtgamepad -skip qtlocation -skip qtmacextras -skip qtsensors -skip qtserialbus -skip qtserialport -skip qtwebchannel -skip qtwebengine -skip qtwebsockets -skip qtwayland -skip qtvirtualkeyboard -qt-xcb -prefix /dir-to-install-qt-5.9.3`
+* Build: you'll typically want to utilize multiple cores. To compile using e.g. 8 threads, use `$ make -j 8`
+* Install: `$ make install`
+* After you have verified that the build works (by building and running vtk, itk and open\_iA using the install directory), and when you're not planning to re-build that same qt version again, you can conserve space by deleting the `src-5.9.3` directory
