@@ -22,7 +22,7 @@ private:
 
 The `Create` method and the fact that the constructor is private will ensure that the class can only be constructed with the help of a shared pointer, which helps open\_iA with memory management.
 The `Run` method will contain the actual execution of the filter, the constructor sets up the filter description. 
-Since this class declaration looks basically the same for all simple filters, there is a macro for shortening this d declaration. Instead of the above, you could also simply write the iADerivative.h as:
+Since this class declaration looks basically the same for all simple filters, there is a macro for shortening this declaration. Instead of the above, you could also simply write the iADerivative.h as:
 ```
 #pragma once
 
@@ -31,7 +31,7 @@ Since this class declaration looks basically the same for all simple filters, th
 IAFILTER_DEFAULT_CLASS(iADerivative);
 ```
 
-Next, let's take a look at the implementation of the method of the class:
+Next, let's take a look at the implementation of the methods of the class:
 
 iADerivative.cpp:
 ```
@@ -89,9 +89,9 @@ As you can see, you don't have to write the definition of the `Create` method yo
 The `Run` method takes care of performing the actual filter operation. The parameters are passed in a `QMap`, and, as shown, can be accessed by the name they are given in the constructor. Here we make use of the `ITK_TYPED_CALL` macro and a function templated on the pixel type to be able to perform the filter on input images of arbitrary pixel type. The member `m_con` of the `iAFilter`-derived class contains the input image in the form of an [[iAConnector class|https://github.com/3dct/open_iA/blob/develop/core/src/iAConnector.h]]. It provides access to the image either as a smart pointer to vtkImageData or as a generic ITK image data pointer.
 
 The constructor describes the filter: The first argument to the parent constructor is the name of the filter, followed by its category. The filter will automatically get a menu entry based on these two values, as we will explain in more detail in the required changes to the module interface initialization below. The description in the third parameter will be displayed in the parameter dialog and can, as shown, contain HTML.
-In the body of the constructor we define the parameters that this filter accepts. Here we only accept two discrete parameters, the radius of the kernel in each axis direction. The type of parameters is [[an iAValueType|https://github.com/3dct/open_iA/blob/develop/core/src/iAValueType.h#L23-L31]] the third parameter to `AddParameter` is the default value, the fourth the minimum value. See the [[iAFilter::AddParameter method|https://github.com/3dct/open_iA/blob/develop/core/src/iAFilter.h#L92-L103]] for more details on the available options for defining parameters.
+In the body of the constructor we define the parameters that this filter accepts. Here we only accept two discrete parameters, the order of the derivative, and the axis direction in which to calculate the derivative. The type of parameters is an [[iAValueType|https://github.com/3dct/open_iA/blob/develop/core/src/iAValueType.h#L23-L31]] the third parameter to `AddParameter` is the default value, the fourth the minimum value. See the [[iAFilter::AddParameter method|https://github.com/3dct/open_iA/blob/develop/core/src/iAFilter.h#L92-L103]] for more details on the available options for defining parameters.
 
-With theses parameter descriptions, open\_iA can create a dialog to show to the user so that he can adapt the parameter values to his current needs. open\_iA will also store the values entered by the user in the platform-specific settings store (on Windows in the registry, on Mac OS and Linux in some file in the user's home directory).
+With theses parameter descriptions, open\_iA can creates a dialog to show to the user so that he can adapt the parameter values to his current needs. open\_iA will also store the values entered by the user in the platform-specific settings store (on Windows in the registry, on Mac OS and Linux in some file in the user's home directory).
 Yet for these things to happen, and for the menu entry to be created, as mentioned above, we need to register the filter with the core. We do that in the module interface:
 
 iADerivativeModuleInterface.h:
@@ -123,8 +123,8 @@ void iADerivativeModuleInterface::Initialize()
 
 The Module Interface only needs to implement the `Initialize` method, which will be executed by the open_iA core on startup of the program, if the module dll resides in the plugin folder at that time (and is compatible with the version of open\_iA used, which typically means that it was compiled together; you will get a warning in the console window in case open\_iA has troubles loading a plugin library). Calling the macro `REGISTER_FILTER` with the name of your filter class derived from `iAFilter`, as shown above for the `iADerivative` class, enters the filter into the central filter registry. For all filters registered there, open\_iA will create menu entries as well as handlers for when these menu entries are clicked. The automatic handler will take care of reading the previously used parameter settings from the settings store, displaying the dialog for specifying the parmeters, storing these parameters back to the settings store if the user closed the dialog with "OK", and subsequently running the filter in a separate thread.
 
-There are some hooks in place to customize this procedure. If you for example have some additional checks to run on your parameters before the filter thread is created, you can override the [[iAFilter::CheckParameters|https://github.com/3dct/open_iA/blob/develop/core/src/iAFilter.h#L80-L88] method. Or you could use the [[REGISTER_FILTER_WITH_CALLBACK|https://github.com/3dct/open_iA/blob/develop/core/src/iAFilterRegistry.h#L100-L104] macro to register a callback (inheriting from [[iAFilterRunCallback|https://github.com/3dct/open_iA/blob/develop/core/src/iAFilterRegistry.h#L41-L49]]) which will get called once the thread running the filter has been created (and will get passed a pointer to this thread).
+There are some hooks in place to customize this procedure. If you for example have some additional checks to run on your parameters before the filter thread is created, you can override the [[iAFilter::CheckParameters|https://github.com/3dct/open_iA/blob/develop/core/src/iAFilter.h#L81-L91]] method. Or you could use the [[REGISTER_FILTER_WITH_RUNNER|https://github.com/3dct/open_iA/blob/develop/core/src/iAFilterRegistry.h#L126-L128]] macro to register your filter with a custom GUI runner (inheriting from [[iAFilterRunnerGUI|https://github.com/3dct/open_iA/blob/develop/core/src/iAFilterRunnerGUI.h]]), in which you can override all the stages of running the filter via the GUI.
 
-The filters will also be available in the open\_iA\_cmd application, which lets you trigger these filters from the command line.
+The filters will also be available in the open\_iA\_cmd application, which lets you trigger these filters from the command line. Note that the overrides in a custom iAFilterRunnerGUI will only be executed when the filter runs via the GUI, but not when the filter is run via the command line.
 
-For more information on the API details, check the [[iAFilter|https://github.com/3dct/open_iA/blob/develop/core/src/iAFilter.h]] and [[iAFilterRegistry|https://github.com/3dct/open_iA/blob/develop/core/src/iAFilterRegistry.h]] classes.
+For more information and API details, check the [[iAFilter|https://github.com/3dct/open_iA/blob/develop/core/src/iAFilter.h]], [[iAFilterRegistry|https://github.com/3dct/open_iA/blob/develop/core/src/iAFilterRegistry.h]] and [[iAFilterRunnerGUI|https://github.com/3dct/open_iA/blob/develop/core/src/iAFilterRunnerGUI.h]] implementation files.
