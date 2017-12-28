@@ -15,7 +15,7 @@ The settings button labeled "P" in the bottom toolbar provides access to several
 * Whether results are shown in a new window (default: yes). If this is set to not checked, processing is performed "in place", that is, the existing window is reused and its image discarded after a filter is finished.
 * How many bins the histogram uses (default: 2048).
 * The size of the magic lens (can also be adapted via Ctrl + Mouse Wheel in the slicer windows) and the magic lens frame width
-* Whether to use Compression for storing MetaImages (default: true), disable if you encounter problems when writing Meta Images (the compression is known to cause problems for file sizes > 4GB).
+* Whether to use Compression for storing MetaImages (default: true), disable if you encounter problems when writing Meta Images (the compression is known to cause problems for file sizes > 4GB, in case ITK < 4.12.2 is used, see also https://github.com/3dct/open_iA/issues/9).
 
 ## Widgets
 
