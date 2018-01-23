@@ -16,6 +16,8 @@ This guide refers to Visual Studio version 2015, even though the open\_iA core a
 
 **At the moment, we therefore recommend to use Visual Studio 2015.** In case you want to or have to use another version, make sure you replace any reference to Visual Studio 2015 in this guide with the appropriate reference for the version that you actually are using; and prepare having to do manual corrections!
 
+**Note:** In case you are thinking about building the ASTRA module, make sure to choose a version of Visual Studio supported by the CUDA toolkit! This is currently for example not the case for the newest Visual Studio version - NVidia CUDA SDK 9.1 is not compatible with Visual Studio 2017 version 15.5.x, only with version 15.4.x!
+
 ## Qt
 Typically you will want to use the pre-built binaries, see below. Only in very rare cases (when you're e.g. building with a Visual Studio version unsupported by Qt) you need to [[build Qt from source|Qt build from source]].
 
