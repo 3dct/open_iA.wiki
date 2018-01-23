@@ -12,7 +12,7 @@ This document describes how to build open\_iA and required libraries under Windo
 For the libraries below, we usually try to support the latest versions. If those don't work for you, check [[our list of supported operating systems, library versions and tools|Compatibility]]!
 
 ### Which Visual Studio version should I pick?
-This guide refers to Visual Studio version 2015, even though the open\_iA core and most modules will also build with Visual Studio 2013 and 2017. Under Visual Studio 2017, you will however require the Windows 8.1 SDK and Visual Studio 2015 to be installed anyway, as in our experience, CMake cannot create a configuration for Windows 10 SDK yet. And since we do not explicitly test Visual Studio 2013 anymore, it might be that some C++11 or C++14 language feature that we are using isn't supported by that version.
+This guide refers to Visual Studio version 2015, even though the open\_iA core and most modules will also build with Visual Studio 2013 and 2017. Since we do not explicitly test Visual Studio 2013 anymore, it might be that some C++11 or C++14 language feature that we are using isn't supported by that version.
 
 **At the moment, we therefore recommend to use Visual Studio 2015.** In case you want to or have to use another version, make sure you replace any reference to Visual Studio 2015 in this guide with the appropriate reference for the version that you actually are using; and prepare having to do manual corrections!
 
