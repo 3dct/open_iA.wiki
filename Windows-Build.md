@@ -92,7 +92,21 @@ For versions 2010 and 2013 of Visual Studio 2015, use the Visual Studio Addin fr
 
 ## HDF5
 *Optional* - required if you want to be able to read arbitrary HDF5 files (open\_iA > 2017.05).
-* 
+* In the following we only list the essential build steps. For more detailed information, please refer to the [HDF5 group's support page on building with CMake](https://support.hdfgroup.org/HDF5/release/cmakebuild.html)
+* Prerequisites: [NSIS (Nullsoft Scriptable Installer System)](http://nsis.sourceforge.net) must be installed.
+* Download the source for windows from the [HDF5 group source code download page, CMake section](https://www.hdfgroup.org/downloads/hdf5/source-code/#cmake).
+* Unpack into a directory of your choice.
+* Find the build script for your operating system and build environment. On Windows, for Visual Studio 2015 64 bit, this is build-VS2015-64.bat
+* Add STATIC_ONLY=NO to the build options in build script. The line will then probably read like this:
+    ctest -S HDF5config.cmake,BUILD_GENERATOR=VS201564,STATIC_ONLY=NO -C Release -V -O hdf5.log
+* Execute the build script
+  * First, the library will be built
+  * Then some tests will run
+  * In the end, it should print something like this:
+    100% tests passed, 0 tests failed out of 1969
+* Find the generated installer. This is an executable file, e.g. HDF5-1.10.1-win64.exe
+* Run the installer
+* Note down the location where you install the library, you later have to add the 'cmake' subdirectory of the install location as 'HDF5_DIR' during CMake-Configuration of open_iA
 
 ## ASTRA Toolbox
 *Optional* - only required if you want to build and use the ASTRA Toolbox and its reconstruction methods from within open\_iA.
@@ -124,7 +138,7 @@ Building this library requires several other libraries:
 * Set ITK_DIR to itk-bin-dir
 * Press "Configure" again.
 * You might receive an error message that Qt5_DIR couldn't be determined. In that case, set the `Qt5_DIR` variable to the `version/buildtype/lib/cmake/Qt5` sub-directory of the Qt installation folder (with Qt 5.9.x and the Visual Studio 2015 64 bit build installed, this would be Qt-installation-dir/5.9/msvc2015_64/lib/cmake )
-* If you want to be able to load HDF5 files, set HDF5_DIR to the directory where you installed it (see the section on HDF5 above), in case it doesn't find it automatically (you will notice whether it has been found or not in the message section in the lower part of CMake: In case it hasn't been found, it will print there: "Could NOT find HDF5 (missing: HDF5_DIR)").
+* If you want to be able to load HDF5 files, set HDF5_DIR to the 'cmake' subdirectory of where you installed the HDF5 library (see the section on HDF5 above).
 * Press "Configure". It should run through without errors.
 * Enable any modules you want to build (the Module_xyz flags). These Modules contain the [[Filters]] and [[Tools]] that make up much of the functionality of open\_iA. In case you want to build all modules, you can simply enable the `MODULES_BUILD_ALL` flag (note that once you have enabled that, you need to disable it again manually before you can disable other modules!)
   * If you enable the Random Walker segmentation module (Module_SegmentationRandomWalker), and want to improve performance, set `EIGEN3_INCLUDE_DIR` to the place where you extracted the archive downloadable from the [Eigen library homepage](http://eigen.tuxfamily.org); see also the section on Eigen above.
