@@ -1,6 +1,6 @@
 Here's a short tutorial on writing a simple open\_iA module.
 
-1. Create a new folder in the `modules` subdirectory of the open\_iA source directory, with the name of your module. Here we will use the name "Test".
+1. Create a new folder in the `modules` subdirectory of the open\_iA source directory, with the name of your module. Here we will use the name "Test". Make sure that you create all the source files mentioned here in the source directory. For example Visual Studio will typically propose to store files in the binary directory if you have set up an out-of-source build environment, as recommended and as described in our [[Build Instructions|Building-open_iA]]. Note that CMake only detects source files in the source folder when run. Any source files in the binary folder are ignored, and since the project files are recreated, files in the binary folders will be removed from the project on running CMake, in case they were manually added to it before.
 2. In that new subdirectory, the creation of several new files is required:
   * Create an empty Dependencies.cmake file (we don't have any dependencies). You can add dependencies to libraries such as the CUDA library later, should the need arise. See other modules for how to specify dependencies, e.g. the [[ASTRAReconstruction module|https://github.com/3dct/open_iA/blob/develop/modules/AstraReconstruction/Dependencies.cmake]] with references to the ASTRA toolbox and CUDA.
   * Create a CMakeLists.txt with the following content:
