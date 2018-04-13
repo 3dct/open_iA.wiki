@@ -147,6 +147,12 @@ Building this library requires several other libraries:
 * Press "Generate".
 * Open "open\_iA.sln" in open\_iA-bin-dir in VS 2015, and build the desired configuration(s) (for example Debug).
 
+## Additional open_iA build options
+
+During CMake configuration, you can set some additional options:
+* COMPRESS_PDB: Disabled by default, only available when building with Visual Studio. When enabled, .pdb files are generated as compressed file. This can save considerable disk space for the generated debbuger symbol (.pdb) files (reduction to approximately a third of the file size), but might lead to slightly slower debugging performance.
+* TESTING_ENABLED: Disabled by default. When enabled, a few additional targets/projects are generated, such as "Nightly", "Experimental" and so on, which are used for building and running tests using CTest/CDash. Only enable this if you want to run CDash builds or the unit tests.
+* open_iA_TEST_ITK: Disabled by default, only available when the TESTING_ENABLED flag is enabled. This creates a special ITK test project.
 
 ## Troubleshooting
 
