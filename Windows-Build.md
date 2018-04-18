@@ -140,7 +140,7 @@ Building this library requires several other libraries:
 * You might receive an error message that Qt5_DIR couldn't be determined. In that case, set the `Qt5_DIR` variable to the `version/buildtype/lib/cmake/Qt5` sub-directory of the Qt installation folder (with Qt 5.9.x and the Visual Studio 2015 64 bit build installed, this would be Qt-installation-dir/5.9/msvc2015_64/lib/cmake )
 * If you want to be able to load HDF5 files, set HDF5_DIR to the 'cmake' subdirectory of where you installed the HDF5 library (see the section on HDF5 above).
 * Press "Configure". It should run through without errors.
-* Enable any modules you want to build (the Module_xyz flags). These Modules contain the [[Filters]] and [[Tools]] that make up much of the functionality of open\_iA. In case you want to build all modules, you can simply enable the `MODULES_BUILD_ALL` flag (note that once you have enabled that, you need to disable it again manually before you can disable other modules!)
+* Enable any modules you want to build (the Module_xyz flags). These Modules contain the [[Filters]] and [[Tools]] that make up much of the functionality of open\_iA. In case you want to build all modules, set the `openiA_BUILD_ALL_MODULES` flag (see the notes on that in the "Additional open_iA build options" section below).
   * If you enable the Random Walker segmentation module (Module_SegmentationRandomWalker), and want to improve performance, set `EIGEN3_INCLUDE_DIR` to the place where you extracted the archive downloadable from the [Eigen library homepage](http://eigen.tuxfamily.org); see also the section on Eigen above.
   * If you enable the ASTRA Toolbox module (Module_AstraReconstruction flag), you have to set the `ASTRA_TOOLBOX_DIR` to the base directory of your ASTRA Toolbox build.
 * Press "Configure". it should run through without errors.
@@ -150,6 +150,7 @@ Building this library requires several other libraries:
 ## Additional open_iA build options
 
 During CMake configuration, you can set some additional options:
+* openiA_BUILD_ALL_MODULES: Disabled by default. When enabled, always all modules (all Module_ options) will be automatically enabled. Note that you need to disable this option if you want to disable any single module option!
 * openiA_COMPRESS_PDB: Enabled by default, only available when building with Visual Studio. When enabled, .pdb files are generated as compressed file. This can save considerable disk space for the generated debbuger symbol (.pdb) files (reduction to approximately a third of the file size), but might lead to slightly slower debugging performance.
 * openiA_TESTING_ENABLED: Disabled by default. When enabled, a few additional targets/projects are generated, such as "Nightly", "Experimental" and so on, which are used for building and running tests using CTest/CDash. Only enable this if you want to run CDash builds or the unit tests.
 * BUILD_TESTING: Disabled by default, only available when the TESTING_ENABLED flag is enabled. When enabled, unit tests are created.
