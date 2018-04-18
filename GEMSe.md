@@ -49,7 +49,7 @@ Before sampling can be started, all information channels need to be loaded in op
 4. Repeat step 3 for all modalities you want to use in the pipeline.
 
 ### Step 2: Sampling
-1. Select Tools -> GEMSe (in newer versions of open_iA: "Segmentation Ensembles") -> GEMSe; the "GEMSe Control" widget should get visible.
+1. Select Tools -> Image Ensembles -> GEMSe (open_iA < 2018.4: Tools -> GEMSe or Tools -> Segmentation Ensembles -> GEMSe); the "GEMSe Control" widget should get visible.
 2. Click the "Start..." button in the "Sampling" row of the "GEMSE Control" widget to open the Sampling Configuration dialog:
 
    [[images/GEMSe-sampling-settings-dialog-empty.png]]
