@@ -8,7 +8,7 @@ In that case please switch to one of the library versions listed here.
 
 The [(to be) released installers](https://github.com/3dct/open_iA/releases) were built with:
 * Windows version: Windows 10, Visual Studio 2013 (12.0.40629.00 Update 5), CMake 3.11.0, Qt 5.10.1, VTK 8.1.0 (OpenGL backend), ITK 4.13.0, Eigen 3.3.4, HDF5 1.10.2
-* Linux version: Debian 7 (glibc 2.13), g++ 4.7.2, CMake 3.8.1, Qt 5.9.3, VTK 8.0.1, ITK 4.12.2, Eigen 3.2.10, HDF5 1.10.2
+* Linux version: Debian 7 (glibc 2.13), g++ 4.7.2 (Debian 4.7.2-5), CMake 3.8.1, Qt 5.9.3, VTK 7.1.1, ITK 4.13.0, Eigen 3.2.10, HDF5 1.10.1
 
 ## Typical Build Operating Systems
 * Windows 7/10
