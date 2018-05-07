@@ -3,17 +3,39 @@ This page lists the versions of libraries and tools we used to build and test fo
 Other versions might work, it is however possible that you encounter build problems.
 In that case please switch to one of the library versions listed here.
 
+
 # open_iA 2018.05
+
 The [(to be) released installers](https://github.com/3dct/open_iA/releases) were built with:
-* Windows version: Windows 10, Visual Studio 2013 (12.0.40629.00 Update 5), CMake 3.11.0, Qt 5.10.1, VTK 8.1.0 (OpenGL backend), ITK 4.13.0, Eigen 3.3.4
-* Linux version: Debian 7 (glibc 2.13), g++ 4.7.2, CMake 3.8.1, Qt 5.9.3, VTK 8.0.1, ITK 4.12.2, Eigen 3.2.10
+* Windows version: Windows 10, Visual Studio 2013 (12.0.40629.00 Update 5), CMake 3.11.0, Qt 5.10.1, VTK 8.1.0 (OpenGL backend), ITK 4.13.0, Eigen 3.3.4, HDF5 1.10.2
+* Linux version: Debian 7 (glibc 2.13), g++ 4.7.2, CMake 3.8.1, Qt 5.9.3, VTK 8.0.1, ITK 4.12.2, Eigen 3.2.10, HDF5 1.10.2
+
+## Typical Build Operating Systems
+* Windows 7/10
+* Linux Distributions:
+  * Ubuntu 16.04 LTS
+  * Debian 7
+* Mac OS 10.13 High Sierra
+
+## Typical Build Tools
+* Visual Studio 2013-2017 (recommended: 2015)
+* g++ 5.4.x - 7.1.x
+* CMake 3.9 - 3.11
+
+## Typical Libraries
+* ITK 4.9.0 - 4.13.0
+* VTK 7.0.0 - 8.1.0
+* Qt 5.9.3 - 5.10.1
+* Eigen 3.2.10 - 3.3.4 (3.3 branch doesn't seem to work under gcc)
+* HDF5 1.10.1-1.10.2
 
 # open_iA 2017.11
+
 The [released installers](https://github.com/3dct/open_iA/releases) were built with:
 * Windows version: Windows 10, Visual Studio 2017 (15.4.5), CMake 3.10, Qt 5.9.2, VTK 8.0.1 (OpenGL backend), ITK 4.12.2, Eigen 3.3.4
 * Linux version: Debian 7 (glibc 2.13), g++ 4.7.2, CMake 3.8.1, Qt 5.9.3, VTK 8.0.1, ITK 4.12.2, Eigen 3.2.10
 
-## Supported Build Operating Systems
+## Typical Build Operating Systems
 * Windows 7-10
 * (Partially) Tested Linux Distributions:
   * Ubuntu 16.04
@@ -23,44 +45,46 @@ The [released installers](https://github.com/3dct/open_iA/releases) were built w
   * Manjaro 17.0.2
 * Mac OS 10.13 High Sierra
 
-## Supported Build Tools
+## Typical Build Tools
 * Visual Studio 2013-2017 (recommended: 2015)
 * g++ 5.4.x - 7.1.x
 * CMake 3.5 - 3.10
 
-## Supported Libraries
+## Typical Libraries
 * ITK 4.9.0 - 4.12.2
 * VTK 7.0.0 - 8.0.1
 * Qt 5.3.0 - 5.9.3
 * Eigen 3.2.10 - 3.3.4 (3.3 branch doesn't seem to work under gcc)
 
+
 # open_iA 2017.05
 
-## Operating Systems
+## Typical Operating Systems
 * Windows 7-10
 * Linux Distributions:
   * Ubuntu 16.04
   * Fedora 25
   * openSUSE Leap 42.1
 
-## Tools
+## Typical Build Tools
 * Visual Studio 2013-2017
 * g++ 5.4.0 - 6.3.0
 * CMake 3.5 - 3.9
 
-## Libraries
-* ITK 4.9.0 - 4.11.1.
+## Typical Libraries
+* ITK 4.9.0 - 4.11.1
 * VTK 7.0.0 - 7.1.1
 * Qt 5.3.0 - 5.8.0
 * Eigen 3.2.10 - 3.3.3 (3.3 branch doesn't seem to work under gcc)
 
 
 # open_iA 2016.12
+
 * Windows 7-10
 * Linux Distributions:
   * Ubuntu 16.04
 
-## Tools
+## Typical Build Tools
 * Visual Studio 2010-2015
 * g++ 5.3.0 - 6.3.0
 * CMake 3.5 - 3.7
