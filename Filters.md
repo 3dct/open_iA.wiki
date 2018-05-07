@@ -7,3 +7,5 @@ open\_iA provides several filters for image processing, for example:
 These filters are available via the "Filters" menu entry.
 
 All these filters either modify the currently open image, or create a new child window containing the modified image. Via the preferences (red "P" in the toolbar on the bottom) the desired behavior can be configured (Checkbox "Results in new window").
+
+The first thing that comes up when selecting any filter from the Filters menu is their parameter input dialog. In this dialog, for most filters you will find a detailed description on how to parameterize them and what input they require.
