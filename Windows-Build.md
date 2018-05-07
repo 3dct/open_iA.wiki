@@ -91,11 +91,12 @@ For versions 2010 and 2013 of Visual Studio 2015, use the Visual Studio Addin fr
 * During open\_iA build, set EIGEN3_INCLUDE_DIR to this directory (eigen extracts its own subfolder, e.g. `eigen-eigen-5a0156e40feb` for version 3.3.4; you can of course rename this folder, just make sure the directory you use as EIGEN3_INCLUDE_DIR is the topmost one from the zip file that contains a `README.md`).
 
 ## HDF5
-*Optional* - required if you want to be able to read arbitrary HDF5 files (open\_iA > 2017.05).
-* In the following we only list the essential build steps. For more detailed information, please refer to the [HDF5 group's support page on building with CMake](https://support.hdfgroup.org/HDF5/release/cmakebuild.html)
+*Optional* - required if you want to be able to read arbitrary HDF5 files (open\_iA >= 2017.11).
+
+* In the following we only list the essential build steps. For more detailed information, please refer to the [HDF5 group's support page on CMake build instructions](https://confluence.hdfgroup.org/display/support/Building+HDF5+with+CMake)
 * Prerequisites: [NSIS (Nullsoft Scriptable Installer System)](http://nsis.sourceforge.net) must be installed.
-* Download the source for windows from the [HDF5 group source code download page, CMake section](https://www.hdfgroup.org/downloads/hdf5/source-code/#cmake).
-* Unpack into a directory of your choice.
+* Go to the [HDF5 group download page](https://confluence.hdfgroup.org/display/support/Downloads), click on the latest 1.10.x release there in the "Looking for a specific release?" section (e.g. 1.10.2), there download respective CMake source bundle (e.g. CMake-hdf5-1.10.2.zip).
+* Unpack this zip file into a directory of your choice.
 * Find the build script for your operating system and build environment. On Windows, for Visual Studio 2015 64 bit, this is build-VS2015-64.bat
 * Add STATIC_ONLY=NO to the build options in build script. The line will then probably read like this:
     ctest -S HDF5config.cmake,BUILD_GENERATOR=VS201564,STATIC_ONLY=NO -C Release -V -O hdf5.log
