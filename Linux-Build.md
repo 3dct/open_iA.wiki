@@ -51,8 +51,8 @@ If you want to build Qt yourself, see [[Qt build from source]] for our recommend
   * Click on the "Configure" button. A window will pop up. Please then chose the build system you want to use (typically this will be "Eclipse CDT4 - Unix Makefiles"), then press "Finish" button.
   * Make sure the following CMake options are enabled:
     * BUILD_SHARED_LIBS
-    * VTK_LEGACY_REMOVE
-    * VTK_LEGACY_SILENT
+    * VTK_LEGACY_REMOVE (do not set this flag on VTK > 8, as open_iA currently still requires QVTKWidget(2))
+    * VTK_LEGACY_SILENT (do not set this flag on VTK 8.1.x, as this causes build errors)
     * Module_vtkGUISupportQt
     * Module_vtkGUISupportQtOpenGL
     * Module_vtkRenderingQt
