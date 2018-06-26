@@ -1,4 +1,21 @@
-# Coding Style
+# Code Format
+
+* Classes in open_iA should start with the "iA" prefix.
+* Place the opening brace on the line after the thing you're starting; example:
+```
+class Test
+{
+    // ...
+}
+
+void foo()
+{
+    if (bar)
+    {
+        // ...
+    }
+}
+```
 
 # Includes
 There should be as few includes as possible in a header file (ideally none). You only need to include a header file here if you:
