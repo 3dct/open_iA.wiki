@@ -32,10 +32,10 @@ In the cpp file, includes should be sorted from application-specific to the most
 * header files from the same module
 * header files from the core
 * library headers:
-** itk
-** vtk
-** Qt
-** STL & system/platform-specific includes
+  * itk
+  * vtk
+  * Qt
+  * STL & system/platform-specific includes
 
 # Include Guards / Pragma Once
 
