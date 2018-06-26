@@ -1,9 +1,11 @@
+# Coding Style
+
 # Includes
 There should be as few includes as possible in a header file (ideally none). You only need to include a header file here if you:
 * Derive from a class/struct
 * Use a class/struct as member (but not if you are only using a pointer, reference or smart pointer to that class!)
 
-In all other cases (e.g. when declaring a pointer to a class member , forward-declare any referenced classes).
+In all other cases (e.g. when declaring a pointer to a class member), forward-declare any referenced classes!
 
 Example header file:
 ```
@@ -26,19 +28,21 @@ Example header file:
  };
 ```
 In the cpp file, includes should be sorted from application-specific to the most generic headers (typically STL), in order of dependency (http://stackoverflow.com/questions/2762568/c-c-include-file-order-best-practices). The ideal order for our application code therefore is:
-* itk includes
-* vtk includes
-* Qt includes
-* STL & system/platform-specific includes
+* header file for this .cpp file
+* header files from the same module
+* header files from the core
+* library headers:
+** itk
+** vtk
+** Qt
+** STL & system/platform-specific includes
 
 # Include Guards / Pragma Once
 
 Since all supported compilers (Visual C++, g++) support it, the simpler `#pragma once` should be used.
 
 # Precompiled headers
-''Note:'' This is work in progress and may not fully work.
-Enable by marking iAnalyse_USE_PRECOMPILED_HEADERS in cmake.
-You'll have to use an adapted version of CMake for it to insert the required `#include "pch.h"` in the _automoc.cpp files. Ask BF for the adapted CMake version.
+Enable by marking openiA_USE_COTIRE in CMake. This will enable precompiled headers through the COmpile TIme REduction library for CMake. However, in our experiments, it only slightly decreases the build time, but significantly increases the binary directory size.
 
 # ITK vs. VTK image types
 Rule of Thumb: Use ITK images whenever possible (rationale: I/O is much faster, more processing filters available). Only when you need to show an image, convert it to vtkImageData using an iAConnector.
