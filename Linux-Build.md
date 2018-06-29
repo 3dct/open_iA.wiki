@@ -2,15 +2,25 @@ This describes how to build open_iA and how to install/build the prerequisites o
 A leading `$` in code-formatted parts denotes commands to be executed on the shell (don't type the '$' character).
 
 # Prerequisites
-* gcc >= 5.3
+* Gnu C++ Compiler >= 5.3
 * git
 * CMake (>= 3.0)
-* build tool (e.g. make or ninja)
+* Build Tool (e.g. make or ninja)
 * OpenCL SDK
 * Qt, VTK, ITK (installation/build described below)
 * optional: ASTRA Toolbox, eigen, HDF5 (also described below), an IDE such as Eclipse CDT
 
 For the libraries below, we usually try to support the latest versions. If those don't work for you, check [[our list of supported operating systems, library versions and tools|Compatibility]]!
+
+## Gnu C++
+
+Under Ubuntu, install g++ via `$ sudo apt-get install g++`
+
+## Build Tool
+
+Either make or ninja are required:
+* `$ sudo apt-get install make` OR
+* `$ sudo apt-get install ninja`
 
 ## git
 Install the git version control software. On Ubuntu, this can be achieved by executing the following command in a terminal: `$ sudo apt-get install git`
