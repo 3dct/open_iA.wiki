@@ -71,6 +71,7 @@ If you want to build Qt yourself, see [[Qt build from source]] for our recommend
     * Module_vtkRenderingQt
     * Module_vtkViewsQt
   * If building open_iA <= 2018.05, set VTK_RENDERING_BACKEND "OpenGL". Otherwise (e.g. if you build the latest develop branch), choose the "OpenGL2" backend.
+  * Set `CMAKE_BUILD_TYPE` to the build type you want to create (e.g., Debug if you plan to fix problems in open_iA, Release if you plan to use it productively and run long-running operations).
   * Click "Configure" again.
   * In case there is any problem, CMake will tell you so in a red font in the log console at the bottom of its main window; the error message should also give you a hint as to what you have to do to resolve the problem.
   * Click "Configure" again when you have resolved all problems. There should be no more errors, and "Configuring done" should show at the bottom of the log.
@@ -94,13 +95,14 @@ If you want to build Qt yourself, see [[Qt build from source]] for our recommend
   * In the dialog opening next, chose the "generator" - the build system (and IDE) you want to use: Depending on whether you installed make or ninja-build above, choose either "Unix Makefiles" or "Ninja" (or the respective option with IDE, for example, to create an eclipse CDT project with the ninja build system, choose "Eclipse CDT4 - Ninja").
   * "Use default native compilers" should be selected in the radio buttons below the geberator selection, leave it like it is.
   * Confirm the build system choice by pressing the "Finish" button.
-  * After the first configure run, set the following configuration:
+  * After the first configure run, set the following settings:
   * Enable:
     * BUILD_SHARED_LIBS
     * ITK_USE_GPU
     * ITK_USE_64BITS_IDS
     * Module_ITKReview
     * Module_ITKVtkGlue
+  * Set `CMAKE_BUILD_TYPE` to the same value you used for VTK.
   * In case you have enabled Module_SCIFIO, note that including this module might have side effects, such as getting an error message when loading files in open\_iA if SCIFIO_PATH environment variable is not set to point to the jar files required by it, see the CMake warning open\_iA generates when building with ITK with SCIFIO enabled.
   * Click "Configure" again.
   * There will be an error that VTK could not be found automatically. Set the VTK_DIR to `/workspace/vtk/bin-8.1.1`
@@ -152,6 +154,7 @@ If you want to build Qt yourself, see [[Qt build from source]] for our recommend
   * Confirm the build system choice by pressing the "Finish" button.
   * Wait for the configure run to finish.
   * There will be some errors. Set the following configuration:
+  * Set `CMAKE_BUILD_TYPE` to the same value you used for VTK and ITK.
   * Set ITK_DIR: /workspace/ITK/bin-4.13.0`
   * In case you want to enable HDF5 support, set HDF5_DIR to the HDF_Group/HDF5/1.10.x/share/cmake subdirectory of where you extracted the HDF5 build files.
   * Enable the modules you'd like to build (Module_ prefix options)
