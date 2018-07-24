@@ -48,15 +48,15 @@ We recommend to install the version included in the distribution's repository.
 If you want to build Qt yourself, see [[Qt build from source]] for our recommended build procedure.
 
 ## VTK
-* Find latest release archive tar.gz (e.g. 8.0.0: http://www.vtk.org/files/release/8.0/VTK-8.0.0.tar.gz)
-* Download archive to `/workspace/vtk` and open terminal there (we use the version 8.0.0 here, adapt that to the actual version you are using)
-* Extract: `$ tar xf VTK-8.0.0.tar.gz`
-* `$ mv VTK-8.0.0 src-8.0.0`
-* Remove archive: `$ rm VTK-8.0.0.tar.gz`
+* Find latest release archive tar.gz (e.g. 8.1.1: https://www.vtk.org/files/release/8.1/VTK-8.1.1.tar.gz)
+* Download archive to `/workspace/vtk` and open terminal there (we use the version 8.1.1 here, adapt that to the actual version you are using)
+* Extract: `$ tar xf VTK-8.1.1.tar.gz`
+* `$ mv VTK-8.1.1 src-8.1.1`
+* Remove archive: `$ rm VTK-8.1.1.tar.gz`
 * Open CMake GUI and set:
   * Generator: "[any] Unix Makefiles" (choose your preferred IDE under [any], or choose the one without prefix for just-command-line builds), and leave "Use default native compilers" checked
-  * Source: `/workspace/vtk/src-8.0.0`
-  * Binaries: `/workspace/vtk/bin-8.0.0`
+  * Source: `/workspace/vtk/src-8.1.1`
+  * Binaries: `/workspace/vtk/bin-8.1.1`
   * Make sure that the option "Advanced" is ticked
   * Click on the "Configure" button. A window will pop up. Please then chose the build system you want to use (typically this will be "Eclipse CDT4 - Unix Makefiles"), then press "Finish" button.
   * Make sure the following CMake options are enabled:
@@ -74,19 +74,20 @@ If you want to build Qt yourself, see [[Qt build from source]] for our recommend
   * Configure again
   * Make sure the Qt directory have been recognized properly; if not (error in red font in log or set accordingly, e.g. Qt5_DIR `/workspace/qt/bin-5.6.1/qtbase/lib/cmake/Qt5`, and configure again 
   * Generate. There should be no more errors.
-* Open a command line and go to /workspace/vtk/bin-8.0.0
+* Open a command line and go to /workspace/vtk/bin-8.1.1
 * Build: `make -j 8`
 
 ## ITK
-* Find latest 4.x release archive tar.gz or tar.xz from itk.org (e.g. 4.12.0: https://netix.dl.sourceforge.net/project/itk/itk/4.12/InsightToolkit-4.12.0.tar.xz)
-* Download archive to `/workspace/itk` and open terminal there (we use the version 4.12.0 here, adapt that to the actual version you are using)
-* Extract: `$ tar xf InsightToolkit-4.12.0.tar.xz`
-* `$ mv InsightToolkit-4.12.0 src-4.12.0`
-* Remove archive: `$ rm InsightToolkit-4.12.0.tar.xz`
+* Note: We use ITK version 4.13.0 here, adapt that to the actual version you are using!
+* Find latest 4.x release archive tar.gz or tar.xz from itk.org (for 4.13.0: https://netix.dl.sourceforge.net/project/itk/itk/4.13/InsightToolkit-4.13.0.tar.xz)
+* Download archive to `/workspace/itk` and open terminal there
+* Extract: `$ tar xf InsightToolkit-4.13.0.tar.xz`
+* `$ mv InsightToolkit-4.13.0 src-4.13.0`
+* Remove archive: `$ rm InsightToolkit-4.13.0.tar.xz`
 * For versions before 4.12 make sure to check our [[ITK build fixes]] page.
 * Open CMake GUI and set:
-  * Source: `/workspace/itk/src-4.12.0`
-  * Binaries: `/workspace/itk/bin-4.12.0`
+  * Source: `/workspace/itk/src-4.13.0`
+  * Binaries: `/workspace/itk/bin-4.13.0`
   *  Click on the "Configure" button. A window will pop up. Please then chose the build system you want to use (typically this will be "Eclipse CDT4 - Unix Makefiles"), then press "Finish" button.
   * After the first configure run, set the following configuration:
   * Enable:
@@ -99,9 +100,9 @@ If you want to build Qt yourself, see [[Qt build from source]] for our recommend
   * Configure
   * OpenCL will probably be missed. In that case, add a reference to your OpenCL SDK via OPENCL_INCLUDE_DIRS and OPENCL_LIBRARIES (in _LIBRARIES, reference libOpenCL.so)
   * Configure again, either VTK will be found automatically or you have to set the VTK_DIR:
-  * set VTK_DIR: `/workspace/vtk/bin-8.0.0`
+  * set VTK_DIR: `/workspace/vtk/bin-8.1.1`
   * Generate. There should be no more errors.
-* Open a command line and go to /workspace/itk/bin-4.12.0
+* Open a command line and go to /workspace/itk/bin-4.13.0
 * Build: `make -j 8`
 
 ## eigen
@@ -142,7 +143,7 @@ If you want to build Qt yourself, see [[Qt build from source]] for our recommend
   * Binaries: `/workspace/open_iA/bin`
   * Then click on the "Configure" button. A window will pop up. Please then chose the build system you want to use (typically this will be "Eclipse CDT4 - Unix Makefiles"), then press "Finish" button.
   * After the first configure run, there will be errors. Set the following configuration:
-  * Set ITK_DIR: /workspace/ITK/bin-4.12.0`
+  * Set ITK_DIR: /workspace/ITK/bin-4.13.0`
   * CMAKE_EXE_LINKER_FLAGS: add `-fopenmp` (to enable OpenMP)
   * CMAKE_CXX_FLAGS: add `-std=c++11`
   * In case you want to enable HDF5 support, set HDF5_DIR to the HDF_Group/HDF5/1.10.x/share/cmake subdirectory of where you extracted the HDF5 build files.
