@@ -1,4 +1,4 @@
-This describes how to build open_iA and how to install/build the prerequisites on Linux.
+This describes how to build open_iA and how to install/build the prerequisites on Ubuntu 18.04. For older versions of Ubuntu you might have to adapt the names of the packages to install, for other Linux distributions you might have to use completely different commands to install packages and the package names might also differ; please consult the manuals of the respective distributions!
 A leading `$` in code-formatted parts denotes commands to be executed on the shell (don't type the '$' character).
 
 # Prerequisites
@@ -14,25 +14,26 @@ For the libraries below, we usually try to support the latest versions. If those
 
 ## Gnu C++
 
-Under Ubuntu, install g++ via `$ sudo apt-get install g++`
+Install via `$ sudo apt-get install g++`
 
 ## Build Tool
 
 Either make or ninja are required:
 * `$ sudo apt-get install make` OR
-* `$ sudo apt-get install ninja`
+* `$ sudo apt-get install ninja-build`
 
 ## git
-Install the git version control software. On Ubuntu, this can be achieved by executing the following command in a terminal: `$ sudo apt-get install git`
+
+Install via `$ sudo apt-get install git`
 
 ## CMake
-You need the CMake build tool. On Ubuntu, this can be achieved by executing the following command in a terminal: `$ sudo apt-get install cmake-qt-gui`
-**Note:** On ubuntu 14.04, you need install it from a custom ppa to get a version >= 3 which open_iA requires. See http://askubuntu.com/a/610352
+
+Install via `$ sudo apt-get install cmake-qt-gui`
 
 ## OpenCL SDK
 This is required for some GPU-accelerated filters in ITK and open\_iA.
 You have several options:
-* Install distribution-provided packages (recommended). On Ubuntu, this can be achieved by executing the following command in a terminal: `$ sudo apt-get install ocl-icd-opencl-dev opencl-headers`
+* Install distribution-provided packages (recommended). Install via `$ sudo apt-get install ocl-icd-opencl-dev opencl-headers opencl-clhpp-headers`
 * Alternatively, you can install either:
   * [Nvidia CUDA Toolkit](https://developer.nvidia.com/cuda-downloads)
   * [AMD APP SDK](http://developer.amd.com/amd-accelerated-parallel-processing-app-sdk/)
@@ -40,45 +41,45 @@ You have several options:
 
 ## Qt
 We recommend to install the version included in the distribution's repository.
-* On Ubuntu 17.10, execute:
-  `$ sudo apt-get install qtbase5-dev libqt5x11extras5-dev qttools5-dev qt5-default libxt-dev`
-* On Arch/Manjaro, you have to execute:
-  `$ sudo pacman -S qt5-base qt5-x11extras qt5-tools`
+* Install via `$ sudo apt-get install qtbase5-dev libqt5x11extras5-dev qttools5-dev qt5-default libxt-dev`
 
 If you want to build Qt yourself, see [[Qt build from source]] for our recommended build procedure.
 
 ## VTK
-* Find latest release archive tar.gz (e.g. 8.1.1: https://www.vtk.org/files/release/8.1/VTK-8.1.1.tar.gz)
-* Download archive to `/workspace/vtk` and open terminal there (we use the version 8.1.1 here, adapt that to the actual version you are using)
+* Note: We use VTK version 8.1.1 here, adapt that to the actual version you are using
+* Find latest release archive tar.gz (for 8.1.1: https://www.vtk.org/files/release/8.1/VTK-8.1.1.tar.gz)
+* Download archive to `/workspace/vtk` and open terminal there
 * Extract: `$ tar xf VTK-8.1.1.tar.gz`
 * `$ mv VTK-8.1.1 src-8.1.1`
 * Remove archive: `$ rm VTK-8.1.1.tar.gz`
 * Open CMake GUI and set:
-  * Generator: "[any] Unix Makefiles" (choose your preferred IDE under [any], or choose the one without prefix for just-command-line builds), and leave "Use default native compilers" checked
   * Source: `/workspace/vtk/src-8.1.1`
   * Binaries: `/workspace/vtk/bin-8.1.1`
-  * Make sure that the option "Advanced" is ticked
-  * Click on the "Configure" button. A window will pop up. Please then chose the build system you want to use (typically this will be "Eclipse CDT4 - Unix Makefiles"), then press "Finish" button.
-  * Make sure the following CMake options are enabled:
-    * BUILD_SHARED_LIBS
+  * Click on the "Configure" button.
+  * Say "Yes" when asked whether the build directory should be created.
+  * In the dialog opening next, chose the "generator" - the build system (and IDE) you want to use: Depending on whether you installed make or ninja-build above, choose either "Unix Makefiles" or "Ninja" (or the respective option with IDE, for example, to create an eclipse CDT project with the ninja build system, choose "Eclipse CDT4 - Ninja").
+  * "Use default native compilers" should be selected in the radio buttons below the geberator selection, leave it like it is.
+  * Confirm the build system choice by pressing the "Finish" button.
+  * Wait for the configure run to finish.
+  * Make sure that the "Advanced" checkbox in CMake's main window is ticked.
+  * Make sure the following CMake options in the list are enabled:
+    * BUILD_SHARED_LIBS (should be enabled by default)
     * VTK_LEGACY_REMOVE (do not set this flag on VTK > 8, as open_iA currently still requires QVTKWidget(2))
     * VTK_LEGACY_SILENT (do not set this flag on VTK 8.1.x, as this causes build errors)
     * Module_vtkGUISupportQt
     * Module_vtkGUISupportQtOpenGL
     * Module_vtkRenderingQt
     * Module_vtkViewsQt
-  * Set VTK_RENDERING_BACKEND "OpenGL".
-  * Press "Configure" again.
-    * Set VTK_Qt_VERSION to 5
-    * set QT_QMAKE_EXECUTABLE to `/workspace/qt/bin-5.6.1/qtbase/bin/qmake`
-  * Configure again
-  * Make sure the Qt directory have been recognized properly; if not (error in red font in log or set accordingly, e.g. Qt5_DIR `/workspace/qt/bin-5.6.1/qtbase/lib/cmake/Qt5`, and configure again 
-  * Generate. There should be no more errors.
-* Open a command line and go to /workspace/vtk/bin-8.1.1
-* Build: `make -j 8`
+  * If building open_iA <= 2018.05, set VTK_RENDERING_BACKEND "OpenGL". Otherwise (e.g. if you build the latest develop branch), choose the "OpenGL2" backend.
+  * Click "Configure" again.
+  * In case there is any problem, CMake will tell you so in a red font in the log console at the bottom of its main window; the error message should also give you a hint as to what you have to do to resolve the problem.
+  * Click "Configure" again when you have resolved all problems. There should be no more errors, and "Configuring done" should show at the bottom of the log.
+  * Click "Generate".
+* Open a command line in /workspace/vtk/bin-8.1.1
+* Build VTK. If you chose the make build system, run `$ make -j 8`, for ninja run `$ ninja`
 
 ## ITK
-* Note: We use ITK version 4.13.0 here, adapt that to the actual version you are using!
+* Note: We use ITK version 4.13.0 here, adapt that to the actual version you are using
 * Find latest 4.x release archive tar.gz or tar.xz from itk.org (for 4.13.0: https://netix.dl.sourceforge.net/project/itk/itk/4.13/InsightToolkit-4.13.0.tar.xz)
 * Download archive to `/workspace/itk` and open terminal there
 * Extract: `$ tar xf InsightToolkit-4.13.0.tar.xz`
@@ -88,7 +89,11 @@ If you want to build Qt yourself, see [[Qt build from source]] for our recommend
 * Open CMake GUI and set:
   * Source: `/workspace/itk/src-4.13.0`
   * Binaries: `/workspace/itk/bin-4.13.0`
-  *  Click on the "Configure" button. A window will pop up. Please then chose the build system you want to use (typically this will be "Eclipse CDT4 - Unix Makefiles"), then press "Finish" button.
+  * Click on the "Configure" button.
+  * Say "Yes" when asked whether the build directory should be created.
+  * In the dialog opening next, chose the "generator" - the build system (and IDE) you want to use: Depending on whether you installed make or ninja-build above, choose either "Unix Makefiles" or "Ninja" (or the respective option with IDE, for example, to create an eclipse CDT project with the ninja build system, choose "Eclipse CDT4 - Ninja").
+  * "Use default native compilers" should be selected in the radio buttons below the geberator selection, leave it like it is.
+  * Confirm the build system choice by pressing the "Finish" button.
   * After the first configure run, set the following configuration:
   * Enable:
     * BUILD_SHARED_LIBS
@@ -97,13 +102,12 @@ If you want to build Qt yourself, see [[Qt build from source]] for our recommend
     * Module_ITKReview
     * Module_ITKVtkGlue
   * In case you have enabled Module_SCIFIO, note that including this module might have side effects, such as getting an error message when loading files in open\_iA if SCIFIO_PATH environment variable is not set to point to the jar files required by it, see the CMake warning open\_iA generates when building with ITK with SCIFIO enabled.
-  * Configure
-  * OpenCL will probably be missed. In that case, add a reference to your OpenCL SDK via OPENCL_INCLUDE_DIRS and OPENCL_LIBRARIES (in _LIBRARIES, reference libOpenCL.so)
-  * Configure again, either VTK will be found automatically or you have to set the VTK_DIR:
-  * set VTK_DIR: `/workspace/vtk/bin-8.1.1`
-  * Generate. There should be no more errors.
-* Open a command line and go to /workspace/itk/bin-4.13.0
-* Build: `make -j 8`
+  * Click "Configure" again.
+  * There will be an error that VTK could not be found automatically. Set the VTK_DIR to `/workspace/vtk/bin-8.1.1`
+  * Click "Configure" again. There should be no more errors.
+  * Click "Generate".
+* Open a command line in /workspace/itk/bin-4.13.0
+* Build ITK. If you chose the make build system, run `$ make -j 8`, for ninja run `$ ninja`
 
 ## eigen
 * Only used in SegmentationRandomWalker module, and optional there
