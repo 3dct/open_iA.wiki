@@ -113,7 +113,7 @@ If you want to build Qt yourself, see [[Qt build from source]] for our recommend
 * Only used in SegmentationRandomWalker module, and optional there
 * Download the latest version from http://eigen.tuxfamily.org (e.g. 3.2.10 from http://bitbucket.org/eigen/eigen/get/3.2.10.tar.bz2) to `/workspace/`.
   **Note:** For some reason, the 3.3.x branch of eigen doesn't seem to work on Linux at the moment.and open a command line there; for the time being best stick to the 3.2.x branch
-* Open a command line in the `/workspace` folder.
+* Open a command line in `/workspace`.
 * Extract: `$ tar xf 3.2.10.tar.bz2`
 * `$ mv eigen-eigen-b9cd8366d4e8 eigen-3.2.10`
 * `$ rm 3.2.10.tar.bz2`
@@ -145,19 +145,22 @@ If you want to build Qt yourself, see [[Qt build from source]] for our recommend
 * Open CMake GUI and set:
   * Source: `/workspace/open_iA/src`
   * Binaries: `/workspace/open_iA/bin`
-  * Then click on the "Configure" button. A window will pop up. Please then chose the build system you want to use (typically this will be "Eclipse CDT4 - Unix Makefiles"), then press "Finish" button.
-  * After the first configure run, there will be errors. Set the following configuration:
+  * Click on the "Configure" button.
+  * Say "Yes" when asked whether the build directory should be created.
+  * In the dialog opening next, chose the "generator" - the build system (and IDE) you want to use: Depending on whether you installed make or ninja-build above, choose either "Unix Makefiles" or "Ninja" (or the respective option with IDE, for example, to create an eclipse CDT project with the ninja build system, choose "Eclipse CDT4 - Ninja").
+  * "Use default native compilers" should be selected in the radio buttons below the geberator selection, leave it like it is.
+  * Confirm the build system choice by pressing the "Finish" button.
+  * Wait for the configure run to finish.
+  * There will be some errors. Set the following configuration:
   * Set ITK_DIR: /workspace/ITK/bin-4.13.0`
-  * CMAKE_EXE_LINKER_FLAGS: add `-fopenmp` (to enable OpenMP)
-  * CMAKE_CXX_FLAGS: add `-std=c++11`
   * In case you want to enable HDF5 support, set HDF5_DIR to the HDF_Group/HDF5/1.10.x/share/cmake subdirectory of where you extracted the HDF5 build files.
   * Enable the modules you'd like to build (Module_ prefix options)
-  * Configure
+  * Click "Configure" again.
   * In case you're building any Module_GPU_* module, OpenCL will probably be missed. In that case, add a reference to your OpenCL SDK via OPENCL_INCLUDE_DIRS and OPENCL_LIBRARIES (in _LIBRARIES, reference libOpenCL.so)
   * Set CMAKE_BUILD_TYPE to Release or Debug according to your needs. (default value is "Debug").
-  * Generate. There should be no more errors.
-* Go back to the command line, and enter the bin directory: `$ cd /workspace/open_iA/bin`
-* Build: `$ make -j 8`
+  * When CMake does not report errors anymore when Configuring, click "Generate". 
+* Open a command line in `/workspace/open_iA/bin`
+* Build open_iA If you chose the make build system, run `$ make -j 8`, for ninja run `$ ninja`
 
 # Troubleshooting
 **Problem:** The open_iA build fails with "[...]dreamcaster.h:25:30: fatal error: ui_dream_caster4.h: File or directory not found"
