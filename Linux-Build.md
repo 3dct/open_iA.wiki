@@ -111,12 +111,12 @@ If you want to build Qt yourself, see [[Qt build from source]] for our recommend
 
 ## eigen
 * Only used in SegmentationRandomWalker module, and optional there
-* Download the latest version from http://eigen.tuxfamily.org (e.g. 3.2.8, http://bitbucket.org/eigen/eigen/get/3.2.8.tar.bz2) to `/workspace/`.
+* Download the latest version from http://eigen.tuxfamily.org (e.g. 3.2.10 from http://bitbucket.org/eigen/eigen/get/3.2.10.tar.bz2) to `/workspace/`.
   **Note:** For some reason, the 3.3.x branch of eigen doesn't seem to work on Linux at the moment.and open a command line there; for the time being best stick to the 3.2.x branch
 * Open a command line in the `/workspace` folder.
-* Extract: `$ tar xf eigen-eigen-07105f7124f9.tar.bz2`
-* `$ mv eigen-eigen-bdd17ee3b1b3 eigen-3.2.8`
-* `$ rm eigen-eigen-07105f7124f9.tar.bz2`
+* Extract: `$ tar xf 3.2.10.tar.bz2`
+* `$ mv eigen-eigen-b9cd8366d4e8 eigen-3.2.10`
+* `$ rm 3.2.10.tar.bz2`
 * No build is required, eigen is a header-only library.
 
 ## HDF5
