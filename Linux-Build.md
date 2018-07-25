@@ -157,10 +157,8 @@ If you want to build Qt yourself, see [[Qt build from source]] for our recommend
   * Set `CMAKE_BUILD_TYPE` to the same value you used for VTK and ITK.
   * Set ITK_DIR: /workspace/ITK/bin-4.13.0`
   * In case you want to enable HDF5 support, set HDF5_DIR to the HDF_Group/HDF5/1.10.x/share/cmake subdirectory of where you extracted the HDF5 build files.
-  * Enable the modules you'd like to build (Module_ prefix options)
+  * Enable the modules you want to build (by enabling any of the Module_[ModuleName] options, or by enabling openiA_BUILD_ALL_MODULES to automatically enable all modules)
   * Click "Configure" again.
-  * In case you're building any Module_GPU_* module, OpenCL will probably be missed. In that case, add a reference to your OpenCL SDK via OPENCL_INCLUDE_DIRS and OPENCL_LIBRARIES (in _LIBRARIES, reference libOpenCL.so)
-  * Set CMAKE_BUILD_TYPE to Release or Debug according to your needs. (default value is "Debug").
   * When CMake does not report errors anymore when Configuring, click "Generate". 
 * Open a command line in `/workspace/open_iA/bin`
 * Build open_iA If you chose the make build system, run `$ make -j 8`, for ninja run `$ ninja`
