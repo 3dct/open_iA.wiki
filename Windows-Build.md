@@ -12,11 +12,11 @@ This document describes how to build open\_iA and required libraries under Windo
 For the libraries below, we usually try to support the latest versions. If those don't work for you, check [[our list of supported operating systems, library versions and tools|Compatibility]]!
 
 ### Which Visual Studio version should I pick?
-This guide refers to Visual Studio version 2015, even though the open\_iA core and most modules will also build with Visual Studio 2013 and 2017. Since we do not explicitly test Visual Studio 2013 anymore, it might be that some C++11 or C++14 language feature that we are using isn't supported by that version.
+This guide refers to [Visual Studio version 2015](https://my.visualstudio.com/Downloads?q=visual%20studio%202015&wt.mc_id=o~msft~vscom~older-downloads), even though the open\_iA core and most modules will also build with Visual Studio 2013 and 2017. Since we do not explicitly test Visual Studio 2013 anymore, it might be that some C++11 or C++14 language feature that we are using isn't supported by that version.
 
 **At the moment, we therefore recommend to use Visual Studio 2015.** In case you want to or have to use another version, make sure you replace any reference to Visual Studio 2015 in this guide with the appropriate reference for the version that you actually are using; and prepare having to do manual corrections!
 
-**Note:** In case you are thinking about building the ASTRA module, make sure to choose a version of Visual Studio supported by the CUDA toolkit! This is currently for example not the case for the newest Visual Studio version - NVidia CUDA SDK 9.1 is not compatible with Visual Studio 2017 version 15.5.x, only with version 15.4.x!
+**Note:** In case you are thinking about building the ASTRA module, make sure to choose a version of Visual Studio supported by the CUDA toolkit! This is currently for example not the case for the newest Visual Studio version - NVidia CUDA SDK 9.2 is only compatible with [Visual Studio 2017 version 15.6.x](https://docs.microsoft.com/en-us/visualstudio/productinfo/installing-an-earlier-release-of-vs2017), but not with the latest 15.7.x versions! 
 
 ## Qt
 Typically you will want to use the pre-built binaries, see below. Only in very rare cases (when you're e.g. building with a Visual Studio version unsupported by Qt) you need to [[build Qt from source|Qt build from source]].
