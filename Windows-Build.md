@@ -34,10 +34,10 @@ For versions 2010 and 2013 of Visual Studio 2015, use the Visual Studio Addin fr
 
 ## VTK
 * Download the latest release source zip from [VTK Downloads](http://www.vtk.org/VTK/resources/software.html).
-* Extract zip to an arbitrary location vtk-src-dir (e.g. C:\Tools\vtk\src-7.0.0). Make sure that the full path you choose for vtk-src-dir (and vtk-bin-dir, below) is not too long, otherwise you might see errors regarding the command line for moc being to long (see also troubleshooting below).
+* Extract zip to an arbitrary location vtk-src-dir (e.g. C:\Tools\vtk\src-8.1.1). Make sure that the full path you choose for vtk-src-dir (and vtk-bin-dir, below) is not too long, otherwise you might see errors regarding the command line for moc being to long (see also troubleshooting below).
 * Run CMake
 * Turn on advanced mode
-* Specify source directory vtk-src-dir, and an arbitrary vtk-bin-dir (e.g. C:\Tools\vtk\bin-vs2015-7.0.0)
+* Specify source directory vtk-src-dir, and an arbitrary vtk-bin-dir (e.g. C:\Tools\vtk\bin-8.1.1)
 * Press "Configure"
 * When asked, specify "Visual Studio 14 2015 Win64" as generator, leave "Use default native compilers" checked
 * CMake options that need to be enabled:
@@ -58,13 +58,13 @@ For versions 2010 and 2013 of Visual Studio 2015, use the Visual Studio Addin fr
 
 ## ITK
 * Download the latest release source zip from [ITK Downloads](http://www.itk.org/ITK/resources/software.html)
-* Extract to an arbitrary location from now on referred to as itk-src-dir (e.g. C:\Tools\itk\src-4.12.2). Make sure that the full path you choose for itk-src-dir (and itk-bin-dir, below) is not too long, otherwise you might see errors regarding the command line for moc being to long (see also troubleshooting below).
+* Extract to an arbitrary location from now on referred to as itk-src-dir (e.g. C:\Tools\itk\src-4.13.0). Make sure that the full path you choose for itk-src-dir (and itk-bin-dir, below) is not too long, otherwise you might see errors regarding the command line for moc being to long (see also troubleshooting below).
 * In case you (have to) use an ITK version before 4.12, check the [[ITK build fixes]] page.
 * Run CMake.
-* Specify itk-src-dir as source directory, and an arbitrary itk-bin-dir (e.g. C:\Tools\itk\bin-vs2015-4.12.2)
+* Specify itk-src-dir as source directory, and an arbitrary itk-bin-dir (e.g. C:\Tools\itk\bin-vs2015-4.13.0)
 * Press "Configure"
 * When asked, specify "Visual Studio 14 2015 Win64" as generator, leave "Use default native compilers" checked
-* Cmake options that need to be enabled (compared to the default configuration in ITK 4.12):
+* Cmake options that need to be enabled (compared to the default configuration in ITK 4.13.0):
   * BUILD_SHARED_LIBS 
   * ITK_USE_GPU
   * Module_ITKReview
