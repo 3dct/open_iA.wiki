@@ -166,3 +166,9 @@ If you want to build Qt yourself, see [[Qt build from source]] for our recommend
 # Troubleshooting
 **Problem:** The open_iA build fails with "[...]dreamcaster.h:25:30: fatal error: ui_dream_caster4.h: File or directory not found"
 Workaround: Run cmake once more
+
+**Common Compilation Problems:**
+We mostly build open_iA on Windows; there are some issues that occur on Linux but are not an issue on Windows. These are listed here:
+* Wrong case in includes. e.g. `#include <qButton>`. Linux is case-sensitive regarding files, and thus requires `#include <QButton>`
+* Missing includes e.g. for `size_t` datatype. `size_t` requires `#include <cstddef>` under Linux.
+* Missing `typename` keyword. Visual Studio (< 2017 15.6) does some simpler template evaluation scheme and therefore does not require the `typename` keyword for dependent types (e.g. a typedef defined inside a class defined as template, such as if you declare `typedef itk::Image<T, 3> ImageType;` and then say somewhwere `ImageType::Pointer xyz;`. Under Linux (and Visual Studio >= 2017 15.6), you need to write `typename ImageType::Pointer`.
