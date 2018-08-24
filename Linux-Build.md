@@ -65,7 +65,7 @@ If you want to build Qt yourself, see [[Qt build from source]] for our recommend
   * Make sure the following CMake options in the list are enabled:
     * BUILD_SHARED_LIBS (should be enabled by default)
     * VTK_LEGACY_REMOVE (do not set this flag on VTK > 8, as open_iA currently still requires QVTKWidget(2))
-    * VTK_LEGACY_SILENT (do not set this flag on VTK 8.1.x, as this causes build errors)
+    * VTK_LEGACY_SILENT (do not set this flag on VTK 8.1.0, as this causes build errors)
     * Module_vtkGUISupportQt
     * Module_vtkGUISupportQtOpenGL
     * Module_vtkRenderingQt
