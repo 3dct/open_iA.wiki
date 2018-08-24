@@ -43,7 +43,7 @@ For versions 2010 and 2013 of Visual Studio 2015, use the Visual Studio Addin fr
 * CMake options that need to be enabled:
   * BUILD_SHARED_LIBS
   * VTK_LEGACY_REMOVE (enabling that causes problems on 8.1.x, disable it there)
-  * VTK_LEGACY_SILENT (enabling that causes problems on 8.1.x, disable it there)
+  * VTK_LEGACY_SILENT (enabling that causes problems on 8.1.0, disable it there)
   * Module_vtkGUISupportQt
   * Module_vtkGUISupportQtOpenGL
   * Module_vtkRenderingQt
