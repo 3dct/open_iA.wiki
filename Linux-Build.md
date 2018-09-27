@@ -40,7 +40,7 @@ Install via `$ sudo apt-get install cmake-qt-gui`
 
 ## OpenGL
 
-Install OpenGL development library and headers: `$ sudo apt-get install libgl1-mesa-dev`
+Install OpenGL and X11 Xt development library and headers: `$ sudo apt-get install libgl1-mesa-dev libxt-dev`
 
 
 ## OpenCL SDK
