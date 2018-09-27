@@ -1,20 +1,25 @@
 This describes how to build open_iA and how to install/build the prerequisites on Ubuntu 18.04. For older versions of Ubuntu you might have to adapt the names of the packages to install, for other Linux distributions you might have to use completely different commands to install packages and the package names might also differ; please consult the manuals of the respective distributions!
 A leading `$` in code-formatted parts denotes commands to be executed on the shell (don't type the '$' character).
 
+
 # Prerequisites
+
 * Gnu C++ Compiler >= 5.3
 * git
 * CMake (>= 3.0)
 * Build Tool (e.g. make or ninja)
+* OpenGL
 * OpenCL SDK
 * Qt, VTK, ITK (installation/build described below)
 * optional: ASTRA Toolbox, eigen, HDF5 (also described below), an IDE such as Eclipse CDT
 
 For the libraries below, we usually try to support the latest versions. If those don't work for you, check [[our list of supported operating systems, library versions and tools|Compatibility]]!
 
+
 ## Gnu C++
 
 Install via `$ sudo apt-get install g++`
+
 
 ## Build Tool
 
@@ -22,15 +27,24 @@ Either make or ninja are required:
 * `$ sudo apt-get install make` OR
 * `$ sudo apt-get install ninja-build`
 
+
 ## git
 
 Install via `$ sudo apt-get install git`
+
 
 ## CMake
 
 Install via `$ sudo apt-get install cmake-qt-gui`
 
+
+## OpenGL
+
+Install OpenGL development library and headers: `$ sudo apt-get install libgl1-mesa-dev`
+
+
 ## OpenCL SDK
+
 This is required for some GPU-accelerated filters in ITK and open\_iA.
 You have several options:
 * Install distribution-provided packages (recommended). Install via `$ sudo apt-get install ocl-icd-opencl-dev opencl-headers opencl-clhpp-headers`
