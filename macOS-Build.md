@@ -1,0 +1,3 @@
+we have tested building open\_iA on macOS 10.13 (High Sierra) as well as 10.14 (Mojave) using clang and XCode.
+We recommend using the pre-built binaries for Qt.
+The CMake build options for the required libraries vtk and itk are mostly the same as for Windows and Linux; only that for vtk, you need to choose the "OpenGL" backend, since macOS is not very good in its support for OpenGL, and thus the newer "OpenGL2" mode is not working (it will build OK but open\_iA will crash as soon as you try to load a dataset).
