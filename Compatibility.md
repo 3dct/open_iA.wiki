@@ -4,9 +4,15 @@ Other versions might work, it is however possible that you encounter build probl
 In that case please switch to one of the library versions listed here.
 
 
-# open_iA 2018.05
+# open_iA 2018.11
 
 The [(to be) released installers](https://github.com/3dct/open_iA/releases) were built with:
+* Windows 10, Visual Studio 2015 (14.0.25431.01 Update 3), CMake 3.12.4, Qt 5.11.2, VTK 8.1.2 (OpenGL2 backend, with minor parallel coordinate chart fix: https://gitlab.kitware.com/vtk/vtk/issues/17441), ITK 4.13.1, Eigen 3.3.5, HDF 1.10.2
+* Linux version: Debian 7 (glibc 2.13), g++ 4.7.2 (Debian 4.7.2-5), CMake ...
+
+# open_iA 2018.05
+
+The [released installers](https://github.com/3dct/open_iA/releases) were built with:
 * Windows version: Windows 10, Visual Studio 2013 (12.0.40629.00 Update 5), CMake 3.11.0, Qt 5.10.1, VTK 8.1.0 (OpenGL backend), ITK 4.13.0, Eigen 3.3.4, HDF5 1.10.2
 * Linux version: Debian 7 (glibc 2.13), g++ 4.7.2 (Debian 4.7.2-5), CMake 3.8.1, Qt 5.9.3, VTK 7.1.1, ITK 4.13.0, Eigen 3.2.10, HDF5 1.10.1
 
