@@ -1,0 +1,2 @@
+Publication: Johannes Weissenböck, Bernhard Fröhler, Eduard Gröller, Johann Kastner, and Christoph Heinzl: "Dynamic
+volume lines: Visual comparison of 3D volumes through space-filling curves", IEEE Transactions on Visualization and Computer Graphics, Vol. 25, No. 1, Jan. 2019, doi: [10.1109/TVCG.2018.2864510](https://doi.org/10.1109/TVCG.2018.2864510).
