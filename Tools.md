@@ -6,8 +6,8 @@ By default, these tools (implemented in modules) are shipped with open_iA:
 * [[Dynamic Volume Lines]]
 * [[FuzzyFeatureTracking]]
 * [[GEMSe]]
+* [InSpectr](XRF)
 * [[MObjects]]
 * [[PorosityAnalyzer]]
-* [[XRF]]
 
 You can extend open_iA by [developing your own modules](Development).
