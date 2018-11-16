@@ -8,12 +8,12 @@ open_iA supports several file formats. It reads:
 * AmiraMesh files (\*.am) (only the uncompressed volume data format)
 * Serial VTK Image data (\*.vti)
 * Several common image formats (\*.bmp, \*.jpg/\*.jpeg, \*.png, \*.tiff/\*.tif) (plus stacks of such images as volumes)
-* (to be introduced:) Hierarchical Data Format v5 (HDF5) (\*.hdf5, \*.he5, \*.h5)
-* (to be introduced:) Matlab (\*.mat) files (.mat file format version 7.3, which uses HDF5, see https://mathworks.com/help/matlab/import_export/mat-file-versions.html)
+* Hierarchical Data Format v5 (HDF5) (\*.hdf5, \*.he5, \*.h5)
+* Matlab (\*.mat) files (.mat file format version 7.3, which uses HDF5, see https://mathworks.com/help/matlab/import_export/mat-file-versions.html)
 * [STL files](https://en.wikipedia.org/wiki/STL_(file_format)) (Polygon data) (\*.stl)
 
 It writes:
 * MetaImage
 * AmiraMesh files (only the uncompressed volume data format)
-* (to be introduced:) ITK HDF5 files
+* ITK HDF5 files
 * STL files
