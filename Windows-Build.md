@@ -48,7 +48,7 @@ For versions 2010 and 2013 of Visual Studio 2015, use the Visual Studio Addin fr
   * Module_vtkGUISupportQtOpenGL
   * Module_vtkRenderingQt
   * Module_vtkViewsQt
-* Set VTK_RENDERING_BACKEND to "OpenGL"
+* Set VTK_RENDERING_BACKEND to "OpenGL2" (for versions <= 2018.05, use OpenGL backend)
 * Press "Configure" again. You will probably receive Qt-related errors regarding version 4 of Qt not being found or a wrong version of Qt having been found.
 * Set VTK_Qt_VERSION to 5
 * Press "Configure" again.
