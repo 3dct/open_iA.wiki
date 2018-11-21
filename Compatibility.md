@@ -7,8 +7,27 @@ In that case please switch to one of the library versions listed here.
 # open_iA 2018.11
 
 The [(to be) released installers](https://github.com/3dct/open_iA/releases) were built with:
-* Windows 10, Visual Studio 2015 (14.0.25431.01 Update 3), CMake 3.12.4, Qt 5.11.2, VTK 8.1.2 (OpenGL2 backend, with minor parallel coordinate chart fix: https://gitlab.kitware.com/vtk/vtk/issues/17441), ITK 4.13.1, Eigen 3.3.5, HDF 1.10.2
-* Linux version: Debian 7 (glibc 2.13), g++ 4.7.2 (Debian 4.7.2-5), CMake ...
+* Windows 10, Visual Studio 2015 (14.0.25431.01 Update 3), CMake 3.12.4, Qt 5.11.2, VTK 8.1.2 (OpenGL2 backend, with minor parallel coordinate chart fix: https://gitlab.kitware.com/vtk/vtk/issues/17441), ITK 4.13.1, Eigen 3.3.5, HDF 1.10.2, CUDA SDK 8.0, Astra Toolbox master commit 0a72d3f5
+* Linux version: Debian 7 (glibc 2.13), g++ 4.7.2 (Debian 4.7.2-5), CMake 3.8.1, Qt 5.9.3, VTK
+
+## Typical Build Operating Systems
+* Windows 8/10
+* Linux Distributions:
+  * Ubuntu 16.04 LTS
+  * Debian 7
+* Mac OS 10.13 High Sierra
+
+## Typical Build Tools
+* Visual Studio 2015-2017 (recommended: 2015)
+* g++ 5.4.x - 7.1.x
+* CMake 3.8 - 3.13
+
+## Typical Libraries
+* ITK 4.9.0 - 4.13.1
+* VTK 7.0.0 - 8.1.2
+* Qt 5.9.7 - 5.11.2
+* Eigen 3.2.10 - 3.3.5 (3.3 branch doesn't seem to work under gcc)
+* HDF5 1.10.1-1.10.2
 
 # open_iA 2018.05
 
@@ -26,7 +45,7 @@ The [released installers](https://github.com/3dct/open_iA/releases) were built w
 ## Typical Build Tools
 * Visual Studio 2013-2017 (recommended: 2015)
 * g++ 5.4.x - 7.1.x
-* CMake 3.9 - 3.11
+* CMake 3.8 - 3.11
 
 ## Typical Libraries
 * ITK 4.9.0 - 4.13.0
