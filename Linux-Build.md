@@ -78,13 +78,13 @@ If you want to build Qt yourself, see [[Qt build from source]] for our recommend
   * Make sure that the "Advanced" checkbox in CMake's main window is ticked.
   * Make sure the following CMake options in the list are enabled:
     * BUILD_SHARED_LIBS (should be enabled by default)
-    * VTK_LEGACY_REMOVE (do not set this flag on VTK > 8, as open_iA currently still requires QVTKWidget(2))
-    * VTK_LEGACY_SILENT (do not set this flag on VTK 8.1.0, as this causes build errors)
+    * VTK_LEGACY_REMOVE - do not set this flag on VTK > 8 or when using OpenGL Backend (see below), when compiling open_iA <= 2018.05, those versions still requires QVTKWidget(2)
+    * VTK_LEGACY_SILENT - do not set this flag on VTK 8.1.x, as this potentially causes build errors
     * Module_vtkGUISupportQt
     * Module_vtkGUISupportQtOpenGL
     * Module_vtkRenderingQt
     * Module_vtkViewsQt
-  * If building open_iA <= 2018.05, set VTK_RENDERING_BACKEND "OpenGL". Otherwise (e.g. if you build the latest develop branch), choose the "OpenGL2" backend.
+  * If building open_iA <= 2018.05, set VTK_RENDERING_BACKEND "OpenGL". Otherwise (e.g. if you build the latest develop branch), leave it at the default "OpenGL2" value.
   * Set `CMAKE_BUILD_TYPE` to the build type you want to create (e.g., Debug if you plan to fix problems in open_iA, Release if you plan to use it productively and run long-running operations).
   * Click "Configure" again.
   * In case there is any problem, CMake will tell you so in a red font in the log console at the bottom of its main window; the error message should also give you a hint as to what you have to do to resolve the problem.
