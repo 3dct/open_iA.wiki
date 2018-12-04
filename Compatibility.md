@@ -7,8 +7,8 @@ In that case please switch to one of the library versions listed here.
 # open_iA 2018.11
 
 The [(to be) released installers](https://github.com/3dct/open_iA/releases) were built with:
-* Windows 10, Visual Studio 2015 (14.0.25431.01 Update 3), CMake 3.12.4, Qt 5.11.2, VTK 8.1.2 (OpenGL2 backend, with minor parallel coordinate chart fix: https://gitlab.kitware.com/vtk/vtk/issues/17441), ITK 4.13.1, Eigen 3.3.5, HDF 1.10.2, CUDA SDK 8.0, Astra Toolbox master commit 0a72d3f5
-* Linux version: Debian 7 (glibc 2.13), g++ 4.7.2 (Debian 4.7.2-5), CMake 3.8.1, Qt 5.9.3, VTK
+* Windows 10, Visual Studio 2015 (14.0.25431.01 Update 3), CMake 3.13.0, Qt 5.11.2, VTK 8.1.2 (OpenGL2 backend, with minor parallel coordinate chart fix: https://gitlab.kitware.com/vtk/vtk/issues/17441), ITK 4.13.1, Eigen 3.3.5, HDF 1.10.2, CUDA SDK 8.0, Astra Toolbox master commit 0a72d3f5
+* Linux version: Linux Mint (glibc 2.23), g++ 5.4.0 (Ubuntu 5.4.0-6ubuntu1~16.04.10), CMake 3.13.0, Qt 5.11.2, VTK 8.1.2, ITK 4.13.1, Eigen 3.2.10, HDF 1.10.2, CUDA SDK 8.0, Astra Toolbox master commit 0a72d3f5
 
 ## Typical Build Operating Systems
 * Windows 8/10
