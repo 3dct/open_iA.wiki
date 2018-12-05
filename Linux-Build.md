@@ -181,10 +181,12 @@ If you want to build Qt yourself, see [[Qt build from source]] for our recommend
 
 ### ui_dreamcaster4.h not found
 **Problem:** The open_iA build fails with "[...]dreamcaster.h:25:30: fatal error: ui_dream_caster4.h: File or directory not found"
+
 **Workaround:** Run cmake once more. Note - this should be fixed in recent versions of open_iA (>= 2018.11). If you still get it, please let us know (e.g. via an issue).
 
 ### cl.hpp not found
 **Problem:** The build fails with an error complaining about a missing CL/cl.hpp. This is due to open_iA currently still requiring an 1.x version of OpenCL, while newer versions of Linux come only with the 2.x headers (cl2.hpp) - substitution is unfortunately not easily possible, it would require some code rewrite.
+
 **Workaround:** Use an older OpenCL implementation, e.g. the one included in the CUDA SDK; in CMake, specify `/usr/local/cuda/include` as `OPENCL_INCLUDE_DIRS` and `/usr/local/cuda/lib64/libOpenCL.so` as `OPENCL_LIBRARIES` (when the CUDA SDK, e.g. version 8.0, is installed in `/usr/local/cuda`).
 
 ### Linux Compilation Problems:
