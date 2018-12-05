@@ -58,6 +58,11 @@ In the cpp file, includes should be sorted from application-specific to the most
 
 Since all supported compilers (Visual C++, g++) support it, the simpler `#pragma once` should be used.
 
+# Avoid using namespace std
+
+`using namespace std`, while sometimes making it a bit easier to write names from the std namespace (e.g. std::vector or std::string) should be avoided, as it pulls in all sorts of functions and might lead to weird compilation errors, e.g. on other compilers or when new standards are introduced), or even weird bugs.
+See e.g. [this stackoverflow question](https://stackoverflow.com/questions/1452721/why-is-using-namespace-std-considered-bad-practice) for more details. 
+
 # Precompiled headers
 Enable by marking openiA_USE_COTIRE in CMake. This will enable precompiled headers through the COmpile TIme REduction library for CMake. However, in our experiments, it only slightly decreases the build time, but significantly increases the binary directory size.
 
