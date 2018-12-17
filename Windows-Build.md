@@ -98,16 +98,25 @@ For versions 2010 and 2013 of Visual Studio 2015, use the Visual Studio Addin fr
 * Go to the [HDF5 group download page](https://confluence.hdfgroup.org/display/support/Downloads), click on the latest 1.10.x release there in the "Looking for a specific release?" section (e.g. 1.10.2), there download respective CMake source bundle (e.g. CMake-hdf5-1.10.2.zip).
 * Unpack this zip file into a directory of your choice.
 * Find the build script for your operating system and build environment. On Windows, for Visual Studio 2015 64 bit, this is build-VS2015-64.bat
-* Add STATIC_ONLY=NO to the build options in build script. The line will then probably read like this:
-    ctest -S HDF5config.cmake,BUILD_GENERATOR=VS201564,STATIC_ONLY=NO -C Release -V -O hdf5.log
-* Execute the build script
-  * First, the library will be built
-  * Then some tests will run
-  * In the end, it should print something like this:
-    100% tests passed, 0 tests failed out of 1969
+* Uncomment two lines in HDF5options.cmake; change
+
+    `#set (ADD_BUILD_OPTIONS "${ADD_BUILD_OPTIONS} -DBUILD_SHARED_LIBS:BOOL=OFF")`
+  to 
+
+    `set (ADD_BUILD_OPTIONS "${ADD_BUILD_OPTIONS} -DBUILD_SHARED_LIBS:BOOL=OFF")`
+
+  as well as
+
+    `#set(ADD_BUILD_OPTIONS "${ADD_BUILD_OPTIONS} -DBUILD_TESTING:BOOL=OFF")`
+  to
+
+    `set(ADD_BUILD_OPTIONS "${ADD_BUILD_OPTIONS} -DBUILD_TESTING:BOOL=OFF")`
+
+  Note that for versions prior to 2018.12, HDF5 was linked dynamically; there you should not uncomment the `SHARED_LIBS` line; you might want to add `STATIC_ONLY=NO` to the build options in build script. The line will then probably read like this: `ctest -S HDF5config.cmake,BUILD_GENERATOR=VS201564,STATIC_ONLY=NO -C Release -V -O hdf5.log`
+* Execute the build script, the library will be built
 * Find the generated installer. This is an executable file, e.g. HDF5-1.10.1-win64.exe
 * Run the installer
-* Note down the location where you install the library, you later have to add the 'cmake' subdirectory of the install location as 'HDF5_DIR' during CMake-Configuration of open_iA
+* Note down the location where you install the library, you later have to add the 'cmake/hdf5' subdirectory of the install location as 'HDF5_DIR' during CMake-Configuration of open_iA
 
 ## ASTRA Toolbox
 *Optional* - only required if you want to build and use the ASTRA Toolbox and its reconstruction methods from within open\_iA.
