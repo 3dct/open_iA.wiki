@@ -137,9 +137,24 @@ If you want to build Qt yourself, see [[Qt build from source]] for our recommend
 
 ## HDF5
 *Optional* - required if you want to be able to read arbitrary HDF5 files (open\_iA >= 2017.11).
-* Go to the [HDF5 group download page](https://confluence.hdfgroup.org/display/support/Downloads), click on the latest 1.10.x release there in the "Looking for a specific release?" section (e.g. 1.10.2), there download respective CMake source bundle (e.g. CMake-hdf5-1.10.2.tar.gz).
-* Follow the [CMake build instructions](https://confluence.hdfgroup.org/display/support/Building+HDF5+with+CMake); before executing the build_unix.sh, edit HDF5config.cmake and add this line: `SET (STATIC_ONLY OFF)`
-* After the build and test has finished, extract the created file "HDF5-1.10.x-Linux.tar.gz" to a location of your choice; if you want to shorten the path, only the content of the 1.10.x directory under HDF_Group/HDF5 is required.
+* Go to the [HDF5 group download page](https://portal.hdfgroup.org/display/support/Downloads), click on the latest 1.10.x release there in the "Looking for a specific release?" section (e.g. 1.10.4), there download respective CMake source bundle (e.g. CMake-hdf5-1.10.4.tar.gz).
+* Extract the archive.
+* Uncomment two lines in HDF5options.cmake; change
+    `#set (ADD_BUILD_OPTIONS "${ADD_BUILD_OPTIONS} -DBUILD_SHARED_LIBS:BOOL=OFF")`
+  to 
+    `set (ADD_BUILD_OPTIONS "${ADD_BUILD_OPTIONS} -DBUILD_SHARED_LIBS:BOOL=OFF")`
+
+  as well as
+    `#set(ADD_BUILD_OPTIONS "${ADD_BUILD_OPTIONS} -DBUILD_TESTING:BOOL=OFF")`
+  to
+    `set(ADD_BUILD_OPTIONS "${ADD_BUILD_OPTIONS} -DBUILD_TESTING:BOOL=OFF")`
+    Note that for versions prior to 2018.12, HDF5 was linked dynamically; if you are building such an old version, you should not uncomment the `SHARED_LIBS` line.
+* Execute `build-unix.sh` to build
+* For more information, see the [CMake build instructions](https://portal.hdfgroup.org/display/support/Building+HDF5+with+CMake) of the HDF5 group
+* After the build has finished, run the created file "HDF5-1.10.x-Linux.sh"
+* Choose a location of your choice as installation destination
+* If you want to shorten the path, only the content of the 1.10.x directory under HDF_Group/HDF5 is required, you can move it to a shorter path (e.g. /workspace/hdf5-1.10.4, such that you have the directories /workspace/hdf5-1.10.4/bin, /workspace/hdf5-1.10.4/lib, etc...)
+* In the open_iA build, specify HDF5_DIR as the share/cmake/hdf5 subdirectory of the install location, e.g. /workspace/hdf5-1.10.4/share/cmake/hdf5
 
 ## ASTRA Toolbox
 * Only required for the AstraReconstruction module (open_iA >= 2017.08)
