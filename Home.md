@@ -3,20 +3,21 @@ It is developed and maintained by the Computed Tomography Research Group at the 
 
 # Getting open\_iA
 
-Starting with open\_iA 2017.05, we provide pre-built binaries for Windows and Linux. Please see our [Release page](https://github.com/3dct/open_iA/releases)!
+We provide pre-built binaries for Windows and Linux on our [Release page](https://github.com/3dct/open_iA/releases).
 
 The [[User Guide]] can get you started on the basic usage concepts.
 
 # Development and Contributing
 
-open\_iA is intended as a framework for research prototypes and tools. In our [[Development]] section we have started to gather information on how you can start writing your own extensions for usage from within open\_iA.
+See also the [CONTRIBUTING.md](https://github.com/3dct/open_iA/blob/master/CONTRIBUTING.md) in the repository.
+open\_iA is intended as a framework for research prototypes and tools. In our [[Development]] section we have gathered information on how you can start writing your own extensions for usage from within open\_iA.
 
 We also highly welcome improvements to the core libraries, ideally in the form of pull requests (see the [excellent github documentation on working with pull requests](https://help.github.com/articles/using-pull-requests/) in case you have never worked with these).
 
 ## Building open\_iA
 
-In case you want to start developing for open\_iA, you need to build it from the sources provided in this repository. You can either clone this git repository, or [download a zip file containing the sources of the latest release](https://github.com/3dct/open_iA/archive/master.zip).
-We provide descriptions for the build procedure under [[Windows using Visual Studio 2015|Windows Build]], as well as under [[Ubuntu Linux using g++|Linux Build]].
+In case you want to start developing for open\_iA, you need to build it from the sources provided in this repository.
+We provide descriptions for building under [[Windows using Visual Studio 2015|Windows Build]], as well as under [[Ubuntu Linux using g++|Linux Build]].
 
 # References
 
