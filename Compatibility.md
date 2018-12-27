@@ -15,7 +15,7 @@ The [released installers](https://github.com/3dct/open_iA/releases/tag/2018.12) 
 * Linux Distributions:
   * Ubuntu 16.04 LTS
   * Debian 7
-* Mac OS 10.13 High Sierra / 
+* Mac OS 10.13 High Sierra / 10.14 Mojave
 
 ## Typical Build Tools
 * Visual Studio 2015-2017 (recommended: 2015)
