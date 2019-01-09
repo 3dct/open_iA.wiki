@@ -11,6 +11,7 @@ open\_iA includes these libraries:
 * parts of the libQxt widgets library (https://bitbucket.org/libqxt/libqxt/wiki/Home).
 * the QCustomPlot library (http://www.qcustomplot.com/), released under the GNU General Public License (GPLv3).
 * parts of ITKTools (https://github.com/ITKTools/ITKTools), released under the Apache-2.0 License
+* parts of FluoRender (http://www.sci.utah.edu/software/fluorender.html), specifically, the code to load .oif files; released under the MIT license
 
 open_iA itself is licensed under the GNU GPL license v3.
 
