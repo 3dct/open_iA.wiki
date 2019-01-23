@@ -19,15 +19,16 @@ The [released installers](https://github.com/3dct/open_iA/releases/tag/2018.12) 
 
 ## Typical Build Tools
 * Visual Studio 2015-2017 (recommended: 2015)
-* g++ 5.4.x - 7.1.x
-* CMake 3.8 - 3.13
+* g++ 5.4.x - 8.x
+* CMake 3.8 - 3.13.x
 
 ## Typical Libraries
+* CUDA 8.0 - 10.0 (recommended: 8.0)
 * ITK 4.9.0 - 4.13.1
 * VTK 7.0.0 - 8.1.2
-* Qt 5.9.7 - 5.11.2
-* Eigen 3.2.10 - 3.3.5 (3.3 branch doesn't seem to work under gcc)
-* HDF5 1.10.1-1.10.2
+* Qt 5.9.7 - 5.12.0
+* Eigen 3.2.10 - 3.3.7 (3.3 branch doesn't seem to work under (older?) gcc versions)
+* HDF5 1.10.1-1.10.4
 
 # open_iA 2018.05
 
