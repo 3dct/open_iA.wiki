@@ -14,6 +14,7 @@ The [released installers](https://github.com/3dct/open_iA/releases/tag/2018.12) 
 * Windows 8/10
 * Linux Distributions:
   * Ubuntu 16.04 LTS
+  * Linux Mint 18.1
   * Debian 7
 * Mac OS 10.13 High Sierra / 10.14 Mojave
 
