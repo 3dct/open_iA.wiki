@@ -88,9 +88,9 @@ Use helper methods in `iAITKIO.h` and `iATypedCallHelper.h` to make filters appl
 Things to look out for in the code; recommendations what to do when encountering them, as well as justifications for why.
 
 - Code duplication
-  - Recommendation: merge implementations!
+  - *Recommendation:* merge implementations!
 - Multiple constants for the same thing
-  - Recommendation: merge to use the same definition!
+  - *Recommendation:* merge to use the same definition!
 - Unused ...
   - local variables, members, method parameters (also if they are assigned to, but never read)
   - methods (i.e. not called from anywhere)
