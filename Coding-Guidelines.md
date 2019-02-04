@@ -58,6 +58,11 @@ In the cpp file, includes should be sorted from application-specific to the most
   * Qt
   * STL & system/platform-specific includes
 
+# C++ 11/...
+
+open_iA requires a compiler capable of at least C++ 11, so feel free to use its features. For the moment, you should not use newer (C++ 14 / C++ 17 / C++ 20 /...) features, to maintain backwards compatibility.
+Especially recommended is the usage of the `override` keyword to mark methods that override a virtual method from a base class, as this can help prevent subtle bugs which otherwise might be quite hard to find.
+
 # Include Guards / Pragma Once
 
 Since all supported compilers (Visual C++, g++) support it, the simpler `#pragma once` should be used.
@@ -68,7 +73,8 @@ Since all supported compilers (Visual C++, g++) support it, the simpler `#pragma
 See e.g. [this stackoverflow question](https://stackoverflow.com/questions/1452721/why-is-using-namespace-std-considered-bad-practice) for more details. 
 
 # Precompiled headers
-Enable by marking openiA_USE_COTIRE in CMake. This will enable precompiled headers through the COmpile TIme REduction library for CMake. However, in our experiments, it only slightly decreases the build time, but significantly increases the binary directory size.
+
+Enable by marking openiA_USE_COTIRE in CMake. This will enable precompiled headers through the COmpile TIme REduction library for CMake. However, in our experiments, it only slightly decreased the build time, but significantly increased the binary directory size.
 
 # Use QString
 Whenever possible, use the `QString` type within open_iA for strings. Only when calling external library code that requires `std::string` or `char *`, convert to these types. This avoids encoding errors, as QString works with an UTF-8 encoded string; `std::string` and `char *` both are encoding-agnostic, and if not carefully handled, this can lead to problems with special characters. For conversion of a `QString` to a `std::string` or `char *` used in a system library for accessing files, use the method `getLocalEncodingFileName` from `core/src/io/iAFileUtils.h`.
@@ -79,30 +85,26 @@ Use helper methods in `iAITKIO.h` and `iATypedCallHelper.h` to make filters appl
 
 # Code Smells to avoid
 
-- multiple constants for the same thing
-  -> merge to use the same definition!
-- code duplication!
-  -> merge implementations!
-- unused (or only assigned to and never read)
-  - local variables
-  - members
-  - method parameters
-  -> remove!
-- unused methods (not called from anywhere)
-  -> remove!
-- passing references to methods, which are never used in the place calling the method
-  - intended as optimization when the method is called multiple times
-  - "optimization" of not declaring variable multiple times in method _not_ worth the added unreadability!)
-  -> declare variable inside the method
-- very early declared variables (without initialization or with meaningless, empty initialization)
-  -> declare variables as late as possible (ideally where you can usefully initialize them)
-  -> also prefer declaring variable inside of loop! performance gain of declaring outside is negligible
+Things to look out for in the code; recommendations what to do when encountering them, as well as justifications for why.
+
+- Code duplication
+  - Recommendation: merge implementations!
+- Multiple constants for the same thing
+  - Recommendation: merge to use the same definition!
+- Unused ...
+  - local variables, members, method parameters (also if they are assigned to, but never read)
+  - methods (i.e. not called from anywhere)
+  - Don't keep them just because "they might be useful in the future". They make the code unnecessarily more effort to read
+  - *Recommendation:* remove!
+- Variables declared very early / far away from where they are used
+  - Without initialization or with meaningless, empty initialization
+  - Passing references to methods, which are never used in the place calling the method
+    - Intended as optimization when the method is called multiple times
+    - "optimization" of not declaring variable multiple times in method _not_ worth the added unreadability!
+  - *Recommendation:*
+    - open_iA is written in c++, not c - c++ allows declaration of variables nearly anywhere
+    - Declare variables as late as possible (ideally where you can usefully initialize them)
+    - Also prefer declaring variable inside of loop! performance gain of declaring outside is negligible
     (https://stackoverflow.com/questions/7959573/declaring-variables-inside-loops-good-practice-or-bad-practice)
-- methods that are called only once (and are short)
-  - If they are
-  - Action: Maybe they can be embedded where they are called.
-- methods that have one or more boolean parameter that switches between large parts of execution flows in the methods	
-  -> maybe they can be split up into multiple methods
-- somewhere in code, for a pointer/smart pointer member: if (null) initialize		
-  -> just initialize in constructor
-  -> or use a member variable instead of pointer
+- Methods that have one or more boolean parameter that switches between large parts of execution flows in the methods	
+  - *Recommendation:* See if they can be refactored, e.g. split up into multiple methods
