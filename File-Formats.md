@@ -3,7 +3,6 @@ open_iA supports several file formats. It reads:
 * [MetaImage](https://itk.org/Wiki/ITK/MetaIO/Documentation#ITK_MetaIO) (\*.mhd, \*.mha)
 * VG Studio Scenes (\*.vgi)
 * [DICOM series](http://gdcm.sourceforge.net/wiki/index.php/Main_Page) (\*.dcm)
-* [Nearly raw raster data](http://teem.sourceforge.net/nrrd/index.html) (NRRD) (\*.nrrd)
 * Olympus FluoView files (\*.oif)
 * AmiraMesh files (\*.am) (only the uncompressed volume data format)
 * Serial VTK Image data (\*.vti)
