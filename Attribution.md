@@ -12,7 +12,7 @@ open\_iA includes:
 * the QCustomPlot library (http://www.qcustomplot.com/), released under the GNU General Public License (GPLv3).
 * parts of ITKTools (https://github.com/ITKTools/ITKTools), released under the Apache-2.0 License
 * parts of FluoRender (http://www.sci.utah.edu/software/fluorender.html), specifically, the code to load .oif files; released under the MIT license
-* the Compact Hilbert Indicse library by Chris Hamilton (https://github.com/pdebuyl/libhilbert), released under the Lesser GNU GPL License v2.1
+* the Compact Hilbert Indices library by Chris Hamilton (https://github.com/pdebuyl/libhilbert), released under the Lesser GNU GPL License v2.1
 * parts of XMDVTool (https://github.com/kaiyuzhao/XmdvTool), which is in the public domain.
 * source code from the Qt Examples (under its BSD license usage)
 * a few modified source files from the ITK library (released under the Apache-2.0 License)
