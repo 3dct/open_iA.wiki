@@ -1,7 +1,7 @@
 # Libraries
 open\_iA uses the following libraries (and references them as shared dlls):
-* VTK (http://www.vtk.org/), released under BSD license.
-* ITK (https://itk.org), released under Apache 2.0 license.
+* VTK (http://www.vtk.org/), released under a BSD 3-clause "New" or "Revised" License.
+* ITK (https://itk.org), released under the Apache-2.0 License.
 * Qt (https://www.qt.io/), released under the GNU Lesser General Public License (LGPL).
 * fftw (http://www.fftw.org), released under the GNU General Public License (GPL).
 * ASTRA Toolbox (http://astra-toolbox.com/), released under the GNU General Public License (GPLv3).
@@ -12,6 +12,8 @@ open\_iA includes these libraries:
 * the QCustomPlot library (http://www.qcustomplot.com/), released under the GNU General Public License (GPLv3).
 * parts of ITKTools (https://github.com/ITKTools/ITKTools), released under the Apache-2.0 License
 * parts of FluoRender (http://www.sci.utah.edu/software/fluorender.html), specifically, the code to load .oif files; released under the MIT license
+* a few modified source files from the ITK library (released under the Apache-2.0 License)
+* a few modified source files from the VTK library (released under a BSD 3-clause "New" or "Revised" License)
 
 open_iA itself is licensed under the GNU GPL license v3.
 
