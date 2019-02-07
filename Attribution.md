@@ -6,12 +6,15 @@ open\_iA uses the following libraries (and references them as shared dlls):
 * fftw (http://www.fftw.org), released under the GNU General Public License (GPL).
 * ASTRA Toolbox (http://astra-toolbox.com/), released under the GNU General Public License (GPLv3).
 
-open\_iA includes these libraries:
-* libsvm (https://www.csie.ntu.edu.tw/~cjlin/libsvm/), released under the modified BSD license.
+open\_iA includes:
+* the libsvm library (https://www.csie.ntu.edu.tw/~cjlin/libsvm/), released under the modified BSD license.
 * parts of the libQxt widgets library (https://bitbucket.org/libqxt/libqxt/wiki/Home).
 * the QCustomPlot library (http://www.qcustomplot.com/), released under the GNU General Public License (GPLv3).
 * parts of ITKTools (https://github.com/ITKTools/ITKTools), released under the Apache-2.0 License
 * parts of FluoRender (http://www.sci.utah.edu/software/fluorender.html), specifically, the code to load .oif files; released under the MIT license
+* the Compact Hilbert Indicse library by Chris Hamilton (https://github.com/pdebuyl/libhilbert), released under the Lesser GNU GPL License v2.1
+* parts of XMDVTool (https://github.com/kaiyuzhao/XmdvTool), which is in the public domain.
+* source code from the Qt Examples (under its BSD license usage)
 * a few modified source files from the ITK library (released under the Apache-2.0 License)
 * a few modified source files from the VTK library (released under a BSD 3-clause "New" or "Revised" License)
 
