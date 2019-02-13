@@ -16,7 +16,7 @@ We also highly welcome improvements to the core libraries, ideally in the form o
 
 ## Building open\_iA
 
-The easiest way to set up a working build environment for open_iA is [our superbuild](https://github.com/3dct/open_iA-superbuild).
+The easiest way to set up a working build environment for open_iA is through [our superbuild](https://github.com/3dct/open_iA-superbuild).
 
 Alternatively, we provide [instructions for manually setting up a build environment](https://github.com/3dct/open_iA/wiki/Building-open_iA). 
 
