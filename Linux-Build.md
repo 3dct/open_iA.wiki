@@ -1,4 +1,4 @@
-The easiest way to set up a working build environment for open_iA is [our superbuild](https://github.com/3dct/open_iA-superbuild).
+The easiest way to set up a working build environment for open_iA is through [our superbuild](https://github.com/3dct/open_iA-superbuild).
 
 This document provides detailed instructions on how to manually set up a build environment for open_iA on Ubuntu 18.04 / 18.10. For older versions of Ubuntu you might have to adapt the names of the packages to install, for other Linux distributions you might have to use completely different commands to install packages and the package names might also differ; please consult the manuals of the respective distribution!
 A leading `$` in code-formatted parts denotes commands to be executed on the shell (don't type the '$' character).
