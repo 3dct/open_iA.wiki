@@ -1,4 +1,5 @@
-We use CMake as build system. The currently supported (i.e. tested and known to be working) build environments are:
+The easiest way to set up a working build environment for open_iA is [our superbuild](https://github.com/3dct/open_iA-superbuild).
+For more detailed information on setting up a build environment, please consult our guides on setting up open_iA with
 * [[Windows using Visual Studio 2015|Windows Build]]
 * [[Ubuntu Linux using g++|Linux Build]]
 * [[macOS using clang|macOS Build]]
