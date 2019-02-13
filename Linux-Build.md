@@ -1,7 +1,7 @@
-This describes how to build open_iA and how to install/build the prerequisites on Ubuntu 18.04. For older versions of Ubuntu you might have to adapt the names of the packages to install, for other Linux distributions you might have to use completely different commands to install packages and the package names might also differ; please consult the manuals of the respective distributions!
-A leading `$` in code-formatted parts denotes commands to be executed on the shell (don't type the '$' character).
+The easiest way to set up a working build environment for open_iA is [our superbuild](https://github.com/3dct/open_iA-superbuild).
 
-**Note:** We now provide a [simpler way of getting a running build environment, a so-called superbuild](https://github.com/3dct/open_iA-superbuild) which sets up the required VTK/ITK libraries for you. Use the description below only if you require full control over the location and configuration options used in building the VTK and ITK libraries!
+This document provides detailed instructions on how to manually set up a build environment for open_iA on Ubuntu 18.04 / 18.10. For older versions of Ubuntu you might have to adapt the names of the packages to install, for other Linux distributions you might have to use completely different commands to install packages and the package names might also differ; please consult the manuals of the respective distribution!
+A leading `$` in code-formatted parts denotes commands to be executed on the shell (don't type the '$' character).
 
 # Prerequisites
 
