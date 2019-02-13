@@ -16,8 +16,9 @@ We also highly welcome improvements to the core libraries, ideally in the form o
 
 ## Building open\_iA
 
-In case you want to start developing for open\_iA, you need to build it from the sources provided in this repository.
-We provide descriptions for building under [[Windows using Visual Studio 2015|Windows Build]], as well as under [[Ubuntu Linux using g++|Linux Build]].
+The easiest way to set up a working build environment for open_iA is [our superbuild](https://github.com/3dct/open_iA-superbuild).
+
+Alternatively, we provide [instructions for manually setting up a build environment](https://github.com/3dct/open_iA/wiki/Building-open_iA). 
 
 # References
 
