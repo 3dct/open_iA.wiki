@@ -1,4 +1,4 @@
-The easiest way to set up a working build environment for open_iA is [our superbuild](https://github.com/3dct/open_iA-superbuild).
+The easiest way to set up a working build environment for open_iA is through [our superbuild](https://github.com/3dct/open_iA-superbuild).
 
 This document provides detailed instructions on how to manually set up a build environment for open\_iA on Windows with Visual Studio.
 
