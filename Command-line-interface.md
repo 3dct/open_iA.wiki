@@ -51,7 +51,7 @@ Parameters:
     Standard deviation Continuous min=2.22045e-16 default=0.1
 ```
 
-So, it has two parameters. The first is called "Mean", should be a continuous value, which has no limitations regarding its range. The parameter "Standard deviation" is also continuous, but it needs to be positive (bigger or equal as the minimum positive value a double can represent). Mean's default value is 0, and for the standard deviation, it is 0.1.
+This shows that the "Additive Gaussian" filter has two parameters: The first is called "Mean", it is a continuous value (i.e. floating point, in contrast to discrete = integer), which has no limitations regarding its range. The parameter "Standard deviation" is also continuous, but it needs to be positive (see the value given for min, which is the minimum positive value a double can represent). Mean's default value is 0, and for the standard deviation, it is 0.1.
 To run the filter, we need to specify values for both parameters, as well as input and output filename, like this:
 ```
 > open_iA_cmd -r "Additive Gaussian" -i test-in.mhd -o test-out.mhd -p 100 10
