@@ -10,6 +10,27 @@ The [released installers](https://github.com/3dct/open_iA/releases/tag/2019.03) 
 * Windows 10, Visual Studio 2015 (14.0.25431.01 Update 3), CMake 3.13.4, Qt 5.12.1, VTK 8.2.0 (OpenGL2 backend, with a minor parallel coordinate chart fix: https://gitlab.kitware.com/vtk/vtk/issues/17441), ITK 4.13.1, Eigen 3.3.7, HDF 1.10.5, CUDA SDK 8.0, Astra Toolbox master commit 8190865 (built with boost 1.67.0)
 * Linux version: Linux Mint 18.1 (glibc 2.23), g++ 5.4.0 (Ubuntu 5.4.0-6ubuntu1~16.04.10), CMake 3.13.4, Qt 5.12.1, VTK 8.2.0 (OpenGL2 backend, with a minor parallel coordinate chart fix: https://gitlab.kitware.com/vtk/vtk/issues/17441), ITK 4.13.1, Eigen 3.2.10, HDF 1.10.5, CUDA SDK 8.0, Astra Toolbox master commit 8190865 (built with boost 1.58.0)
 
+### Typical Build Operating Systems
+* Windows 8/10
+* Linux Distributions:
+  * Ubuntu 16.04/18.04 LTS
+  * Linux Mint 18.1
+* Mac OS 10.13 High Sierra / 10.14 Mojave
+
+### Typical Build Tools
+* Visual Studio 2015-2017 (recommended: 2015)
+* g++ 5.4.x - 8.x
+* CMake 3.8 - 3.13.x
+
+### Typical Libraries
+* CUDA 8.0 - 10.0 (recommended: 8.0)
+* ITK 4.9.0 - 4.13.1
+* VTK 7.0.0 - 8.2.0
+* Qt 5.9.7 - 5.12.1
+* Eigen 3.2.10 - 3.3.7 (3.3 branch doesn't seem to work under (older?) gcc versions)
+* HDF5 1.10.1-1.10.5
+
+
 # open_iA 2018.12
 
 The [released installers](https://github.com/3dct/open_iA/releases/tag/2018.12) were built with:
