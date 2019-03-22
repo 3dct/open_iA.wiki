@@ -20,7 +20,7 @@ The easiest way to set up a working build environment for open_iA is through [ou
 
 Alternatively, we provide [instructions for manually setting up a build environment](https://github.com/3dct/open_iA/wiki/Building-open_iA). 
 
-# References
+# References / Citing open\_iA
 
 If you use open_iA in your research work, please cite this paper:
 [![DOI](http://joss.theoj.org/papers/10.21105/joss.01185/status.svg)](https://doi.org/10.21105/joss.01185)
