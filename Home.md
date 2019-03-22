@@ -22,7 +22,10 @@ Alternatively, we provide [instructions for manually setting up a build environm
 
 # References
 
-If you use any of the tools included in open\_iA for your research, we would appreciate if you cite the according paper as mentioned in the [[Tools]] section.
+If you use open_iA in your research work, please cite this paper:
+[![DOI](http://joss.theoj.org/papers/10.21105/joss.01185/status.svg)](https://doi.org/10.21105/joss.01185)
+
+If you use a specific tool included in open\_iA, we would appreciate if you cite the according paper as mentioned in the [[Tools]] section.
 
 # License
 
