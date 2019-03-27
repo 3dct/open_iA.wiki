@@ -23,6 +23,7 @@ Alternatively, we provide [instructions for manually setting up a build environm
 # References / Citing open\_iA
 
 If you use open_iA in your research work, please cite this paper:
+B. Fröhler, J. Weissenböck, M. Schiwarth, J. Kastner, C. Heinzl, open_iA: A tool for processing and visual analysis of industrial computed tomography datasets, Journal of Open Source Software, 4 (35), 1185, 2019, doi: [10.21105/joss.01185](https://doi.org/10.21105/joss.01185).
 [![DOI](http://joss.theoj.org/papers/10.21105/joss.01185/status.svg)](https://doi.org/10.21105/joss.01185)
 
 If you use a specific tool included in open\_iA, we would appreciate if you cite the according paper as mentioned in the [[Tools]] section.
