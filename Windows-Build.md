@@ -44,8 +44,8 @@ For versions 2010 and 2013 of Visual Studio 2015, use the Visual Studio Addin fr
 * When asked, specify "Visual Studio 14 2015 Win64" as generator, leave "Use default native compilers" checked
 * CMake options that need to be enabled:
   * BUILD_SHARED_LIBS
-  * VTK_LEGACY_REMOVE (do not set this flag on VTK > 8, as open_iA currently still requires QVTKWidget(2))
-  * VTK_LEGACY_SILENT (enabling that causes problems on 8.1.0, disable it there)
+  * VTK_LEGACY_REMOVE (enable this flag on VTK > 8 if you are building open_iA >= 2018.12 and OpenGL2 as VTK_RENDERING_BACKEND - older versions require QVTKWidget(2))
+  * VTK_LEGACY_SILENT (only enable this flag on VTK < 8 or VTK >= 8.2, it causes problems on 8.1.x)
   * Module_vtkGUISupportQt
   * Module_vtkGUISupportQtOpenGL
   * Module_vtkRenderingQt
