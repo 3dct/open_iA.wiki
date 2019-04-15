@@ -18,3 +18,7 @@ The chart has a context menu (access by right-clicking on it), through which you
 This functionality is also available via the histogram toolbar. Hover over the single items to get a short description of each functionality:
 
 [[images/histogram-toolbar.png]]
+
+Zooming in the histogram works via the mouse wheel:
+- Turning the mouse wheel without any keys pressed zooms along the X axis. 
+- When you hold the Alt key while turning the wheel, the chart zooms along the Y axis.
