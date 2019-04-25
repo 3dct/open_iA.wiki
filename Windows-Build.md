@@ -9,7 +9,7 @@ This document provides detailed instructions on how to manually set up a build e
 * [git](https://git-scm.com/download/win)
 * OpenCL SDK - choose any OpenCL/GPU development kit, e.g. from AMD (http://developer.amd.com/tools-and-sdks/opencl-zone/amd-accelerated-parallel-processing-app-sdk/), Intel (https://software.intel.com/en-us/intel-opencl) or Nvidia CUDA SDK (https://developer.nvidia.com/cuda-downloads). You will only need the OpenCL headers and library, so the CLHPP from Khronos (https://github.com/KhronosGroup/OpenCL-CLHPP) should also be enough, but you would have to build that yourself.
 * Qt, ITK, VTK (installation/build described below)
-* optional: ASTRA Toolbox + CUDA, eigen, HDF5 (also described below)
+* optional: ASTRA Toolbox + CUDA, eigen, HDF5, OpenVR (also described below)
 
 For the libraries below, we usually try to support the latest versions. If those don't work for you, check [[our list of supported operating systems, library versions and tools|Compatibility]]!
 
@@ -122,6 +122,7 @@ For versions 2010 and 2013 of Visual Studio 2015, use the Visual Studio Addin fr
 
 ## ASTRA Toolbox
 *Optional* - only required if you want to build and use the ASTRA Toolbox and its reconstruction methods from within open\_iA.
+
 Building this library requires several other libraries:
 * NVidia CUDA SDK (install the version for your Windows version from https://developer.nvidia.com/cuda-downloads)
 * boost (e.g. 1.64.0: https://dl.bintray.com/boostorg/release/1.64.0/source/boost_1_64_0.zip) 
@@ -140,6 +141,25 @@ Building this library requires several other libraries:
 * Follow the [build instructions on the ASTRA Toolbox homepage](http://astra-toolbox.com/docs/install.html#windows-from-source-using-visual-studio-2015), except that in Visual Studio, only build the astra_vc14 project.
 
 **Note:** To properly run with larger datasets, currently the GPU timeout has to be increased. See e.g. https://stackoverflow.com/a/17187135/671366 for details. In short, add a DWORD key named `TdrDelay` in the registry under `HKEY_LOCAL_MACHINE\System\CurrentControlSet\Control\GraphicsDrivers`, and enter some numeric value, which is the new timeout in seconds (default is 2, try e.g. 30 or 60). You'll have to restart your Windows for this change to be effective.
+
+## OpenVR
+*Optional* - only required if you want to build the VR module.
+
+- Download and install Steam from https://store.steampowered.com/
+- Start Steam, login or create account
+- In the "Library", there should be an entry "SteamVR" in the list on the left -> Install
+- Download OpenVR SDK from https://github.com/ValveSoftware/openvr/releases (tested with 1.3.22)
+- Extract, e.g. to C:/Tools/openvr-1.3.22
+- In VTK (>= 7? tried with 8.2.0):
+  - In CMake, enable Module_vtkRenderingOpenVR (only available if rendering backend in VTK is set to OpenGL2), configure
+  - After (failing) configuring, set OPENVR_ROOT_DIR to where OpenVR is located, e.g. C:/Tools/openvr-1.3.22
+  - Configure, generate, Build
+- In open_iA:
+  - CMake -> Configure
+  - Set OPENVR_ROOT_DIR to where OpenVR, e.g. C:/Tools/openvr-1.3.22
+  - Enable Module_VR
+  - Configure, Generate, Build
+  
 
 ## open\_iA
 * Clone from source (https://github.com/3dct/open_iA.git) into an arbitrary source directory open\_iA-src-dir, e.g. C:\Tools\open\_iA\src. Make sure that the full path you choose for vtk-src-dir (and vtk-bin-dir, below) is not too long, otherwise you might see errors regarding the command line for moc being to long (see also troubleshooting below).
