@@ -7,7 +7,7 @@ On the top right, a button bar is available:
 
 [[images/slicer-topbar.png]]
 
-The first button in it stores a movie of scrolling through the whole range of slices in this widget. The second button stores a screenshot of this widget, the third saves an image stack of all slicers. The rightmost button enlarges the slicer widget to take up all the space in the current window.
+The first button stores a movie of scrolling through the whole range of slices in this widget. The second button stores a screenshot of this widget, the third saves an image stack of all slicers. The rightmost button enlarges the slicer widget to take up all the space in the current window.
 
 ## Settings
 [[images/slicer-settings.png]]
@@ -29,3 +29,4 @@ The yellow "S" button in the toolbar provides access to slicer settings (which a
 When the slicer is highlighted (click on it once to highlight it), these key commands are available:
 * 'r' resets the view
 * 'm' enables a measurement mode. The position under the mouse cursor when pressing 'm' is considered as the starting point. Any further mouse movement causes a line and a circle to be drawn to the current mouse curser, and the tooltip displays the distance from the starting point to the current location. Pressing the Escape key terminates the measurement mode.
+* 'o' enables the fisheye lens. While this is enabled, the region around the mouse cursor will be enlarged, while the rest of the image will be shrinked. You can use the keys '+' and '-' to increase/decrease the fisheye lens size, and the key combination Ctrl+'+'/Ctrl+'-' to increase/decrease the magnification effect.
