@@ -36,6 +36,7 @@ You can enable or disable any of the views through the right-click-menu of any v
 
 You can drag and drop each widget to a new location to arrange them in any layout that you want.
 You can store layouts for future use via the Layout toolbar (typically shown on bottom of the main window):
+
 [[images/layout_toolbar.png]]
 
 ## Extend open\_iA
