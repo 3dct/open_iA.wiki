@@ -3,6 +3,7 @@
   * [Core](Core)
   * [Filters](Filters)
   * [Tools](Tools)
+  * [Command Line](Command-line-interface)
 * [Development](Development)
   * [Build Environment](Building-open_iA)
   * [Coding Guidelines](Coding-Guidelines)
