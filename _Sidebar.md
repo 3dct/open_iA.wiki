@@ -9,3 +9,4 @@
   * [Coding Guidelines](Coding-Guidelines)
   * [New Module Tutorial](Developing-a-simple-module)
   * [Filter Tutorial](Developing-a-filter-module)
+* [Citing](https://github.com/3dct/open_iA/wiki#references--citing-open_ia)
