@@ -3,11 +3,11 @@ This page lists the versions of libraries and tools we used to build and test fo
 Other versions might work, it is however possible that you encounter build problems.
 In that case please switch to one of the library versions listed here.
 
-# open_iA 2019.07
+# open_iA 2019.07RC1
 
-The (to be)[released installers](https://github.com/3dct/open_iA/releases/tag/2019.03) were built with:
+The [2019.07RC1 binaries](https://github.com/3dct/open_iA/releases/tag/2019.07RC1) were built with:
 
-* Windows 10, Visual Studio 2015 (14.0.25431.01 Update 3), CMake 3.14.5, Qt 5.13.0, VTK 8.2.0 (OpenGL2 backend, with a minor parallel coordinate chart fix: https://gitlab.kitware.com/vtk/vtk/issues/17441), ITK 5.0.0, Eigen 3.3.7, HDF 1.10.5, CUDA SDK 8.0, Astra Toolbox master commit 8190865 (built with boost 1.67.0)
+* Windows 10, Visual Studio 2017 (15.9.13), CMake 3.14.2, Qt 5.13.0, VTK 8.2.0 (OpenGL2 backend, with a minor parallel coordinate chart fix: https://gitlab.kitware.com/vtk/vtk/issues/17441), ITK 5.0.0, Eigen 3.3.7, HDF 1.10.5, CUDA SDK 10.0, Astra Toolbox master commit 6730face (built with boost 1.68.0)
 * Linux version: Linux Mint 18.1 (glibc 2.23), g++ 5.4.0 (Ubuntu 5.4.0-6ubuntu1~16.04.10), CMake 3.13.4, Qt 5.12.1, VTK 8.2.0 (OpenGL2 backend, with a minor parallel coordinate chart fix: https://gitlab.kitware.com/vtk/vtk/issues/17441), ITK 4.13.1, Eigen 3.2.10, HDF 1.10.5, CUDA SDK 8.0, Astra Toolbox master commit 8190865 (built with boost 1.58.0)
 
 ### Typical Build Operating Systems
@@ -18,13 +18,13 @@ The (to be)[released installers](https://github.com/3dct/open_iA/releases/tag/20
 * Mac OS 10.13 High Sierra / 10.14 Mojave
 
 ### Typical Build Tools
-* Visual Studio 2015-2017 (recommended: 2015)
+* Visual Studio 2015-2019
 * g++ 5.4.x - 8.x
-* CMake 3.8 - 3.13.x
+* CMake 3.8 - 3.14.x
 
 ### Libraries accepted by our build system
 * CUDA 8.0 - 10.0 (recommended: 8.0)
-* ITK 4.10.0 - latest (4.13.2 currently)
+* ITK 4.10.0 - latest (5.0.0 currently)
 * VTK 8.0.0 - latest (8.2.0 currently)
 * Qt 5.9.0 - latest (5.13.0 currently)
 * Eigen 3.2.10 - latest (3.3.7 currently - but 3.3 branch doesn't seem to work under (older?) gcc versions)
