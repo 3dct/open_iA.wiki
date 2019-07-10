@@ -1,6 +1,8 @@
 FIAKER is a tool that supports the workflow of exploring, visually debugging, and comparing results of (iterative) algorithms for tomographic reconstruction and characterization of 3D objects (especially for fibers, the main use case it was developed for). FIAKER supports the analysis of results from different algorithms as well as from different parameterizations of algorithms, including the individual steps of iterative algorithms. Insight into the aggregated performance of each algorithm is provided by a list-based ranking interface. A 3D view offers interactive visualization techniques, for example to provide deeper insight into the spatially aggregated performance of the examined algorithms and parameterizations.
 
-**Video:** https://youtu.be/mBcEYRerITw
+**Videos:**
+- [FIAKER explanation video](https://youtu.be/mBcEYRerITw)
+- [EuroVis fast forward](https://youtu.be/SV2hFFDM0mQ)
 
 **Publication:** Bernhard Fröhler, Tim Elberfeld, Torsten Möller, Hans-Christian Hege, Johannes Weissenböck, Jan De Beenhouwer, Jan Sijbers, Johann Kastner and Christoph Heinzl, A Visual Tool for Comparative Analysis
 of Algorithms for Fiber Characterization, 2019, Computer Graphics Forum 38 (3), doi: [10.1111/cgf.13688](https://diglib.eg.org/handle/10.1111/cgf13688) (to appear).
