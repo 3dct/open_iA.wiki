@@ -5,7 +5,7 @@ By default, these tools (implemented in modules) are shipped with open_iA:
 * [[FeatureAnalyzer]] - analyze parameter space of feature characterization pipelines 
 * [FeatureScout (formerly known as FiberScout)](FeatureScout) - analyzing feature characteristics
 * [[Dynamic Volume Lines]] -  interactive visual analysis of sets of 3D volumes.
-* [[FIAKER]] - analyze iterative algorithms and compare results of fiber characterization pipelines
+* [[FIAKER]] - analyze and compare results of (iterative) fiber reconstruction algorithms
 * [[FuzzyFeatureTracking]] - track the development of damage in a time series of CT datasets
 * [[GEMSe]] - analyze the parameter space of multi-modal image segmentation algorithms
 * [[InSpectr]] - visualize combination of CT with spectral datasets
