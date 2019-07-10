@@ -4,6 +4,8 @@ GEMSe is a tool for the visualization-Guided Exploration of Multi-channel Segmen
 
 It provides tools to sample the parameter space of a (potentially multi-channel and/or multi-modal) segmentation algorithm; the sampled data can then be analyzed in an exploration interface. This module is the implementation part of a paper published at EuroVis '16, and its extension for arbitrary segmentation algorithms published at the 7th industrial Computed Tomography conference.
 
+**Video:** https://youtu.be/ggKg3EToGBY
+
 **Publications:**
 * Bernhard Fröhler, Torsten Möller, and Christoph Heinzl, “Visualization-Guided Exploration of multi-channel segmentation algorithms”, Computer Graphics Forum, Vol. 35, No. 3, pp. 191–200, June 2016, doi: [10.1111/cgf.12895](http://doi.wiley.com/10.1111/cgf.12895).
 * Bernhard Fröhler, Christoph Heinzl, Johann Kastner, Torsten Möller, "Parameter-Space Exploration for Computed Tomography Image Analysis Algorithms", 7th Conference on Industrial Computed Tomography (iCT2017), Leuven, Belgium, 2017, url: [ndt.net/?id=20856](http://www.ndt.net/?id=20856).
