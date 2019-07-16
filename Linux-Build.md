@@ -85,7 +85,7 @@ If you want to build Qt yourself, see [[Qt build from source]] for our recommend
     * Module_vtkGUISupportQtOpenGL
     * Module_vtkRenderingQt
     * Module_vtkViewsQt
-  * If building open_iA <= 2018.05, set VTK_RENDERING_BACKEND "OpenGL". Otherwise (e.g. if you build the latest develop branch), leave it at the default "OpenGL2" value.
+  * If building open_iA <= 2018.05, or are working on a system with a driver only supporting old OpenGL versions (requirement for OpenGL2 is GL version 2.1 with the gpu_shader4 extension), e.g. on a VirtualBox or on a system with Intel graphics card, set VTK_RENDERING_BACKEND "OpenGL". Otherwise (e.g. if you build the latest develop branch and use drivers supporting above requirements), leave it at the default "OpenGL2" value.
   * Set `CMAKE_BUILD_TYPE` to the build type you want to create (e.g., Debug if you plan to fix problems in open_iA, Release if you plan to use it productively and run long-running operations).
   * Click "Configure" again.
   * In case there is any problem, CMake will tell you so in a red font in the log console at the bottom of its main window; the error message should also give you a hint as to what you have to do to resolve the problem.
