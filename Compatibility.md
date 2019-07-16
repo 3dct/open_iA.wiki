@@ -5,15 +5,11 @@ In that case please switch to one of the library versions listed here.
 
 # open_iA 2019.07RC2
 
-The to be released 2019.07RC2 binaries are being built with:
-
-* Windows 10, Visual Studio 2017 (15.9.14), CMake 3.14.5, Qt 5.13.0, VTK 8.2.0 (OpenGL2 backend, with a minor parallel coordinate chart fix: https://gitlab.kitware.com/vtk/vtk/issues/17441), ITK 5.0.0, Eigen 3.3.7, HDF 1.10.5, CUDA SDK 10.1, Astra Toolbox master commit 4d673b3 (built with boost 1.70.0), OpenVR SDK 1.4.18
+The [2019.07RC2 binaries](https://github.com/3dct/open_iA/releases/tag/2019.07RC2) were built with: Windows 10, Visual Studio 2017 (15.9.14), CMake 3.14.5, Qt 5.13.0, VTK 8.2.0 (OpenGL2 backend, with a minor parallel coordinate chart fix: https://gitlab.kitware.com/vtk/vtk/issues/17441), ITK 5.0.0, Eigen 3.3.7, HDF 1.10.5, CUDA SDK 10.1, Astra Toolbox master commit 4d673b3 (built with boost 1.70.0), OpenVR SDK 1.4.18
 
 # open_iA 2019.07RC1
 
-The [2019.07RC1 binaries](https://github.com/3dct/open_iA/releases/tag/2019.07RC1) were built with:
-
-* Windows 10, Visual Studio 2017 (15.9.13), CMake 3.14.2, Qt 5.13.0, VTK 8.2.0 (OpenGL2 backend, with a minor parallel coordinate chart fix: https://gitlab.kitware.com/vtk/vtk/issues/17441), ITK 5.0.0, Eigen 3.3.7, HDF 1.10.5, CUDA SDK 10.0, Astra Toolbox master commit 6730face (built with boost 1.68.0)
+The [2019.07RC1 binaries](https://github.com/3dct/open_iA/releases/tag/2019.07RC1) were built with: Windows 10, Visual Studio 2017 (15.9.13), CMake 3.14.2, Qt 5.13.0, VTK 8.2.0 (OpenGL2 backend, with a minor parallel coordinate chart fix: https://gitlab.kitware.com/vtk/vtk/issues/17441), ITK 5.0.0, Eigen 3.3.7, HDF 1.10.5, CUDA SDK 10.0, Astra Toolbox master commit 6730face (built with boost 1.68.0)
 
 ### Typical Build Operating Systems
 * Windows 8/10
@@ -31,9 +27,9 @@ The [2019.07RC1 binaries](https://github.com/3dct/open_iA/releases/tag/2019.07RC
 * CUDA 8.0 - 10.0 (recommended: 8.0)
 * ITK 4.10.0 - latest (5.0.0 currently)
 * VTK 8.0.0 - latest (8.2.0 currently)
-* Qt 5.9.0 - latest (5.13.0 currently)
+* Qt 5.10.0 - latest (5.13.0 currently)
 * Eigen 3.2.10 - latest (3.3.7 currently - but 3.3 branch doesn't seem to work under (older?) gcc versions)
-* HDF5 1.10.x
+* HDF5 1.10.x (1.10.5 currently)
 
 # open_iA 2019.03
 
