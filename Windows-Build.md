@@ -7,8 +7,7 @@ This document provides detailed instructions on how to manually set up a build e
 * Windows SDK (e.g. [8.1](https://developer.microsoft.com/en-us/windows/downloads/windows-8-1-sdk) (typically installed already by the Visual Studio installer!)
 * [CMake](http://www.cmake.org/cmake/resources/software.html) (>= 3.1.x required for VS2015 generator)
 * [git](https://git-scm.com/download/win)
-* OpenCL SDK - choose any OpenCL/GPU development kit, e.g. from AMD (http://developer.amd.com/tools-and-sdks/opencl-zone/amd-accelerated-parallel-processing-app-sdk/), Intel (https://software.intel.com/en-us/intel-opencl) or Nvidia CUDA SDK (https://developer.nvidia.com/cuda-downloads). You will only need the OpenCL headers and library, so the CLHPP from Khronos (https://github.com/KhronosGroup/OpenCL-CLHPP) should also be enough, but you would have to build that yourself.
-* Qt, ITK, VTK (installation/build described below)
+* OpenCL, Qt, ITK, VTK (installation/build described below)
 * optional: ASTRA Toolbox + CUDA, eigen, HDF5, OpenVR (also described below)
 
 For the libraries below, we usually try to support the latest versions. If those don't work for you, check [[our list of supported operating systems, library versions and tools|Compatibility]]!
@@ -57,6 +56,43 @@ For versions 2010 and 2013 of Visual Studio 2015, use the Visual Studio Addin fr
 * You might receive an error message that Qt5_DIR couldn't be determined. In that case, set the `Qt5_DIR` variable to the `version/buildtype/lib/cmake/Qt5` sub-directory of the Qt installation folder (with Qt 5.9.x and the Visual Studio 2015 64 bit build installed, this would be Qt-installation-dir/5.9/msvc2015_64/lib/cmake )
 * When Configure runs through without errors, press "Generate".
 * Open vtk.sln in vtk-bin-dir in VS 2015, and build desired configuration(s) (for example Debug)
+
+## OpenCL
+For OpenCL, you have to options:
+
+### OpenCL option 1: Vendor SDK
+If you only want to build for the machine you are currently running (or similar machines with the same graphics card vendor), you can choose the OpenCL/GPU development kit from the respective hardware vendor:
+
+* AMD (http://developer.amd.com/tools-and-sdks/opencl-zone/amd-accelerated-parallel-processing-app-sdk/)
+* Intel (https://software.intel.com/en-us/intel-opencl)
+* Nvidia CUDA SDK (https://developer.nvidia.com/cuda-downloads).
+
+You just install the SDK, and you will only need to point CMake tothe OpenCL header file (typically include subfolder of the SDK installation folder) as well as the "OpenCL.lib" library file in those SDKs.
+
+### OpenCL option 2: ICD Loader
+The second option is slightly more complicated, but in the end you get an open_iA binary which can use existing OpenCL capabilities on any hardware. You will have to build the OpenCL ICD loader from the Khronos Group, which in short will be explained here:
+- Clone or download the ICD Loader (https://github.com/KhronosGroup/OpenCL-ICD-Loader)
+- Clone or download the C OpenCL headers (https://github.com/KhronosGroup/OpenCL-Headers)
+  - copy the "CL" directory from this download into "inc" subdirectory of the folder where you cloned/extracted the ICD Loader
+- Clone or download the C++ OpenCL headers (https://github.com/KhronosGroup/OpenCL-CLHPP)
+  - These headers need to be built.
+  - As prerequisite, install python and make sure it is on the PATH (i.e. when starting a command prompt and entering "python --version" followd by <ENTER>, you should get version output about python)
+  - Start CMake, with the downloaded CLHPP folder as source, and some empty folder as binary folder
+  - For our purposes, you can uncheck "BUILD_DOCS", "BUIDL_EXAMPLES" and "BUILD_TESTS"
+  - Finish configuration and generation in CMake
+  - Open generated project in build tool (e.g. Visual Studio)
+  - Build the solution
+  - Make sure that the include/CL subfolder of the selected binary folder contains cl.hpp as well as cl2.hpp (if it doesn't contain one of them, check the output of the build process for errors)
+  - Copy the content of the include/CL subfolder of the selected binary folder into the CL folder created when copying the C OpenCL headers (i.e. in the inc/CL subfolder of the ICD-Loader source folder)
+- To build the ICD Loader library:
+  - Start CMake, with the downloaded ICD Loader folder as source, and some empty folder as binary folder
+  - When asked for the generator, make sure to select "x64" in the "Platform" combo box.
+  - For our purposes, you can uncheck "BUILD_TESTS", but make sure "BUILD_SHARED_LIBS" is checked.
+  - Finish configuration and generation in CMake
+  - Open generated project in build tool (e.g. Visual Studio)
+  - Build the solution.
+
+You can now use the "inc" folder in the ICD-Loader source directory as OpenCL_INCLUDE_DIRS as well as e.g. the Release/OpenCL.lib as OPENCL_LIBRARIES when building ITK and open_iA. The resulting build should be independent of which vendor's OpenCL compute capabilities are available.
 
 ## ITK
 * Download the latest release source zip from [ITK Downloads](http://www.itk.org/ITK/resources/software.html)
