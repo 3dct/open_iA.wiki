@@ -4,4 +4,4 @@ FIAKER is a tool that supports the workflow of exploring, visually debugging, an
 - [FIAKER explanation video](https://youtu.be/mBcEYRerITw)
 - [EuroVis fast forward](https://youtu.be/SV2hFFDM0mQ)
 
-**Publication:** Bernhard Fröhler, Tim Elberfeld, Torsten Möller, Hans-Christian Hege, Johannes Weissenböck, Jan De Beenhouwer, Jan Sijbers, Johann Kastner and Christoph Heinzl, A Visual Tool for the Analysis of Algorithms for Tomographic Fiber Reconstruction in Materials Science, 2019, Computer Graphics Forum 38 (3), doi: [10.1111/cgf.13688](https://doi.org/10.1111/cgf13688).
+**Publication:** Bernhard Fröhler, Tim Elberfeld, Torsten Möller, Hans-Christian Hege, Johannes Weissenböck, Jan De Beenhouwer, Jan Sijbers, Johann Kastner and Christoph Heinzl, A Visual Tool for the Analysis of Algorithms for Tomographic Fiber Reconstruction in Materials Science, 2019, Computer Graphics Forum 38 (3), doi: [10.1111/cgf.13688](https://doi.org/10.1111/cgf.13688).
