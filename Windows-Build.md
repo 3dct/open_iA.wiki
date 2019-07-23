@@ -47,6 +47,7 @@ For versions 2010 and 2013 of Visual Studio 2015, use the Visual Studio Addin fr
   * VTK_LEGACY_SILENT (only enable this flag on VTK < 8 or VTK >= 8.2, it causes problems on 8.1.x)
   * Module_vtkGUISupportQt
   * Module_vtkGUISupportQtOpenGL
+  * Module_vtkRenderingOpenVR (if you plan to build the VR module; see also OpenVR section)
   * Module_vtkRenderingQt
   * Module_vtkViewsQt
 * Set VTK_RENDERING_BACKEND to "OpenGL2" (for versions <= 2018.05, use OpenGL backend)
