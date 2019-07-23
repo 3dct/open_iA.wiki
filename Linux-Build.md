@@ -174,7 +174,7 @@ If you want to build Qt yourself, see [[Qt build from source]] for our recommend
 * Extract: `$ tar xf astra-1.8.tar.bz2`
 * `$ mv astra-1.8 src-1.8`
 * `$ rm astra-1.8.tar.bz2`
-* Follow the [build instructions for python on the ASTRA Toolbox homepage](http://www.astra-toolbox.com/docs/install.html#for-python). In the `configure` step, use the following command instead of the one shown there: `./configure --with-cuda=/usr/local/cuda --with-install-type=module`
+* Follow the [build instructions for python on the ASTRA Toolbox homepage](http://www.astra-toolbox.com/docs/install.html#for-python). In the `configure` step, use the following command instead of the one shown there: `./configure --with-cuda=/usr/local/cuda[-8.0] --prefix=/workspace/astra[-versionsuffix]`
 
 # Build open_iA
 * Create a folder for open_iA, e.g. `/workspace/open_iA`
