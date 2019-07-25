@@ -3,6 +3,13 @@ This page lists the versions of libraries and tools we used to build and test fo
 Other versions might work, it is however possible that you encounter build problems.
 In that case please switch to one of the library versions listed here.
 
+# open_iA 2019.07
+
+ITK 5.0.0, Astra Toolbox git revision 9a58b74 (built with boost 1.70.0)
+
+Normal version: Visual Studio 2017, vtk 8.2.0 (OpenGL2 backend, with a minor parallel coordinate chart fix: https://gitlab.kitware.com/vtk/vtk/issues/17441), CUDA SDK 10.1, 
+Compatibility version: Visual Studio 2015 version 14.0.25431.01 Update 3, vtk 8.1.2 (OpenGL backend, with a minor parallel coordinate chart fix: https://gitlab.kitware.com/vtk/vtk/issues/17441), CUDA SDK 8.0, 
+
 # open_iA 2019.07RC2
 
 The [2019.07RC2 binaries](https://github.com/3dct/open_iA/releases/tag/2019.07RC2) were built with: Windows 10, Visual Studio 2017 (15.9.14), CMake 3.14.5, Qt 5.13.0, VTK 8.2.0 (OpenGL2 backend, with a minor parallel coordinate chart fix: https://gitlab.kitware.com/vtk/vtk/issues/17441), ITK 5.0.0, Eigen 3.3.7, HDF 1.10.5, CUDA SDK 10.1, Astra Toolbox master commit 4d673b3 (built with boost 1.70.0), OpenVR SDK 1.4.18
