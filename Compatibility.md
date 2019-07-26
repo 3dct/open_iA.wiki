@@ -5,21 +5,16 @@ In that case please switch to one of the library versions listed here.
 
 # open_iA 2019.07
 
-ITK 5.0.0, Astra Toolbox git revision 9a58b74 (built with boost 1.70.0)
+ITK 5.0.0, Astra Toolbox git revision 9a58b74 (built with boost 1.70.0 / boost 1.58 on Linux Mint), Qt 5.13.0, CMake 3.15.0, HDF5 1.10.5, eigen 3.3.7
 
-Normal version: Visual Studio 2017, vtk 8.2.0 (OpenGL2 backend, with a minor parallel coordinate chart fix: https://gitlab.kitware.com/vtk/vtk/issues/17441), CUDA SDK 10.1, 
-Compatibility version: Visual Studio 2015 version 14.0.25431.01 Update 3, vtk 8.1.2 (OpenGL backend, with a minor parallel coordinate chart fix: https://gitlab.kitware.com/vtk/vtk/issues/17441), CUDA SDK 8.0, 
+Normal version: Visual Studio 2017 15.9.14 on Windows 10, vtk 8.2.0 (OpenGL2 backend, with a minor parallel coordinate chart fix: https://gitlab.kitware.com/vtk/vtk/issues/17441), CUDA SDK: 10.1 on Windows, 8.0 on Linux 
+Compatibility version: Visual Studio 2015 version 14.0.25431.01 Update 3 on Windows 7, vtk 8.1.2 (OpenGL backend, with a minor parallel coordinate chart fix: https://gitlab.kitware.com/vtk/vtk/issues/17441), CUDA SDK 8.0
 
-# open_iA 2019.07RC2
-
-The [2019.07RC2 binaries](https://github.com/3dct/open_iA/releases/tag/2019.07RC2) were built with: Windows 10, Visual Studio 2017 (15.9.14), CMake 3.14.5, Qt 5.13.0, VTK 8.2.0 (OpenGL2 backend, with a minor parallel coordinate chart fix: https://gitlab.kitware.com/vtk/vtk/issues/17441), ITK 5.0.0, Eigen 3.3.7, HDF 1.10.5, CUDA SDK 10.1, Astra Toolbox master commit 4d673b3 (built with boost 1.70.0), OpenVR SDK 1.4.18
-
-# open_iA 2019.07RC1
-
-The [2019.07RC1 binaries](https://github.com/3dct/open_iA/releases/tag/2019.07RC1) were built with: Windows 10, Visual Studio 2017 (15.9.13), CMake 3.14.2, Qt 5.13.0, VTK 8.2.0 (OpenGL2 backend, with a minor parallel coordinate chart fix: https://gitlab.kitware.com/vtk/vtk/issues/17441), ITK 5.0.0, Eigen 3.3.7, HDF 1.10.5, CUDA SDK 10.0, Astra Toolbox master commit 6730face (built with boost 1.68.0)
+Compiler on Linux: g++ 5.4.0 (Ubuntu 5.4.0-6ubuntu1~16.04.11)
+VTK was always built with a minor parallel coordinate chart fix: https://gitlab.kitware.com/vtk/vtk/issues/17441
 
 ### Typical Build Operating Systems
-* Windows 8/10
+* Windows 7-10
 * Linux Distributions:
   * Ubuntu 16.04/18.04 LTS
   * Linux Mint 18.1
@@ -28,14 +23,14 @@ The [2019.07RC1 binaries](https://github.com/3dct/open_iA/releases/tag/2019.07RC
 ### Typical Build Tools
 * Visual Studio 2015-2019
 * g++ 5.4.x - 8.x
-* CMake 3.8 - 3.14.x
+* CMake 3.8 - 3.15.x
 
 ### Libraries accepted by our build system
-* CUDA 8.0 - 10.0 (recommended: 8.0)
+* CUDA 8.0 - 10.1 (recommended: 10.1)
 * ITK 4.10.0 - latest (5.0.0 currently)
 * VTK 8.0.0 - latest (8.2.0 currently)
 * Qt 5.10.0 - latest (5.13.0 currently)
-* Eigen 3.2.10 - latest (3.3.7 currently - but 3.3 branch doesn't seem to work under (older?) gcc versions)
+* Eigen 3.2.10 - latest (3.3.7 currently)
 * HDF5 1.10.x (1.10.5 currently)
 
 # open_iA 2019.03
