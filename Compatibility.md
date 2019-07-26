@@ -5,12 +5,15 @@ In that case please switch to one of the library versions listed here.
 
 # open_iA 2019.07
 
-ITK 5.0.0, Astra Toolbox git revision 9a58b74 (built with boost 1.70.0 / boost 1.58 on Linux Mint), Qt 5.13.0, CMake 3.15.0, HDF5 1.10.5, eigen 3.3.7
+The [released installers](https://github.com/3dct/open_iA/releases/tag/2019.07) were built with:
 
-Normal version: Visual Studio 2017 15.9.14 on Windows 10, vtk 8.2.0 (OpenGL2 backend, with a minor parallel coordinate chart fix: https://gitlab.kitware.com/vtk/vtk/issues/17441), CUDA SDK: 10.1 on Windows, 8.0 on Linux 
-Compatibility version: Visual Studio 2015 version 14.0.25431.01 Update 3 on Windows 7, vtk 8.1.2 (OpenGL backend, with a minor parallel coordinate chart fix: https://gitlab.kitware.com/vtk/vtk/issues/17441), CUDA SDK 8.0
+Used in all released versions: ITK 5.0.0, Astra Toolbox git revision 9a58b74 (built with boost 1.70.0 / boost 1.58 on Linux Mint), Qt 5.13.0, CMake 3.15.0, HDF5 1.10.5, eigen 3.3.7
+Used in all "normal" version (without "c" suffix): vtk 8.2.0 (OpenGL2 backend)
+Used in all Linux versions: g++ 5.4.0 (Ubuntu 5.4.0-6ubuntu1~16.04.11), CUDA SDK 8.0
+Used in Compatibility version (with "c" suffix): vtk 8.1.2 (OpenGL backend)
+Used for Windows "normal" version: Visual Studio 2017 15.9.14 on Windows 10, CUDA SDK 10.1
+Used for Windows Compatibility version: Visual Studio 2015 version 14.0.25431.01 Update 3 on Windows 7, CUDA SDK 8.0
 
-Compiler on Linux: g++ 5.4.0 (Ubuntu 5.4.0-6ubuntu1~16.04.11)
 VTK was always built with a minor parallel coordinate chart fix: https://gitlab.kitware.com/vtk/vtk/issues/17441
 
 ### Typical Build Operating Systems
