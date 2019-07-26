@@ -13,4 +13,5 @@ By default, these tools (implemented in modules) are shipped with open_iA:
 * [[Multi-Modal Transfer Functions]] - defining transfer functions and weightings for blending two to three modalities
 * [[PorosityAnalyzer]] - analyze parameter and result space of porosity computation pipelines.
 
+Test datasets for most of these tools are included in our [test datasets](https://github.com/3dct/open_iA/releases/download/2019.07/open_iA-TestDatasets-2019.07.zip).
 You can extend open_iA by [developing your own modules](Development).
