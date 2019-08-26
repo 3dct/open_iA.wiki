@@ -64,11 +64,12 @@ For OpenCL, you have to options:
 ### OpenCL option 1: Vendor SDK
 If you only want to build for the machine you are currently running (or similar machines with the same graphics card vendor), you can choose the OpenCL/GPU development kit from the respective hardware vendor:
 
-* AMD (http://developer.amd.com/tools-and-sdks/opencl-zone/amd-accelerated-parallel-processing-app-sdk/)
+* [AMD OpenCL SDK](https://github.com/GPUOpen-LibrariesAndSDKs/OCL-SDK/releases) - though it seems that AMD has somehow stopped its OpenCL support or is at least not providing any updates anymore, and isn't caring to point developers where they should go instead. Recommended: Use Option 2 below.
 * Intel (https://software.intel.com/en-us/intel-opencl)
 * Nvidia CUDA SDK (https://developer.nvidia.com/cuda-downloads).
 
-You just install the SDK, and you will only need to point CMake tothe OpenCL header file (typically include subfolder of the SDK installation folder) as well as the "OpenCL.lib" library file in those SDKs.
+Install the respective SDK.
+When configuring open_iA later (see open_iA section below), you will need to point CMake to the OpenCL header files (typically an `include` subfolder of the SDK installation folder) as well as the "OpenCL.lib" library file inside the  SDK installation folder.
 
 ### OpenCL option 2: ICD Loader
 The second option is slightly more complicated, but in the end you get an open_iA binary which can use existing OpenCL capabilities on any hardware. You will have to build the OpenCL ICD loader from the Khronos Group, which in short will be explained here:
