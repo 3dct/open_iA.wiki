@@ -6,3 +6,5 @@ It might also help to familiarize yourself with our [[Coding Guidelines]] and ou
 For starting module development, we have the following tutorials available at the moment:
 1. [[Developing a simple module]]
 2. [[Developing a filter module]]
+
+We are in the process of setting up automated GUI / command line tests. Command line filter tests should create their output in bin-folder/Testing/Temporary in .mhd/.raw format, then it will be automatically cleaned up.
