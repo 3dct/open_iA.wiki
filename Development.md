@@ -11,6 +11,10 @@ For starting module development, we have the following tutorials available at th
 1. [[Developing a simple module]]
 2. [[Developing a filter module]]
 
+## API documentation
+
+We use doxygen for documenting the classes in the core library; see the [API documentation for release 2019.07](https://git.3dct.at/api/2019.07).
+
 ## Automated testing
 
 We are in the process of setting up automated GUI / command line tests.
