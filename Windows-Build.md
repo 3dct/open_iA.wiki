@@ -106,7 +106,7 @@ You can now use the "inc" folder in the ICD-Loader source directory as OpenCL_IN
 * When asked, specify "Visual Studio 14 2015 Win64" as generator, leave "Use default native compilers" checked
 * Cmake options that need to be enabled (compared to the default configuration in ITK 4.13.0):
   * BUILD_SHARED_LIBS 
-  * ITK_USE_GPU
+  * ITK_USE_GPU (if you want to use GPU-accelerated versions of some filters)
   * Module_ITKReview
   * Module_ITKVtkGlue
   * Module_HigherOrderAccurateGradient (on some ITK versions this might require also enabling Module_SplitComponents)
