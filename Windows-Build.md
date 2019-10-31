@@ -109,6 +109,7 @@ You can now use the "inc" folder in the ICD-Loader source directory as OpenCL_IN
   * ITK_USE_GPU
   * Module_ITKReview
   * Module_ITKVtkGlue
+  * Module_HigherOrderAccurateGradient
   * In case you have enabled Module_SCIFIO, note that including this module might have side effects, such as getting an error message when loading files in open\_iA if SCIFIO_PATH environment variable is not set to point to the jar files required by it; see also the CMake warning open\_iA generates when building with ITK with SCIFIO enabled. Note that you do not need this flag to be enabled for open\_iA; so unless you are using the ITK build also for something else and need SCIFIO there, we recommend disabling the flag.
 * Press "Configure". Depending on your system, it will result in an error regarding missing VTK or OpenCL libraries.
   * For VTK:
