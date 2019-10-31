@@ -113,7 +113,7 @@ If you want to build Qt yourself, see [[Qt build from source]] for our recommend
   * After the first configure run, set the following settings:
   * Enable:
     * BUILD_SHARED_LIBS
-    * ITK_USE_GPU
+    * ITK_USE_GPU (if you want to use GPU-accelerated versions of some filters)
     * ITK_USE_64BITS_IDS
     * Module_ITKReview
     * Module_ITKVtkGlue
