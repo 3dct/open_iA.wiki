@@ -117,7 +117,7 @@ If you want to build Qt yourself, see [[Qt build from source]] for our recommend
     * ITK_USE_64BITS_IDS
     * Module_ITKReview
     * Module_ITKVtkGlue
-    * Module_HigherOrderAccurateGradient
+    * Module_HigherOrderAccurateGradient (on some ITK versions this might require also enabling Module_SplitComponents)
   * Set `CMAKE_BUILD_TYPE` to the same value you used for VTK.
   * In case you have enabled Module_SCIFIO, note that including this module might have side effects, such as getting an error message when loading files in open\_iA if SCIFIO_PATH environment variable is not set to point to the jar files required by it, see the CMake warning open\_iA generates when building with ITK with SCIFIO enabled.
   * Click "Configure" again.
