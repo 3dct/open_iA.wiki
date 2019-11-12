@@ -1,42 +1,42 @@
-Here's a guide for how to implement an image processing filter inside an open\_iA module, on the example of a median filter implemented with the help of the ITK toolkit. You can find the full source code [[in the Gradients module in the open_iA repository|https://github.com/3dct/open_iA/tree/develop/modules/Gradients]] (you will find the implementation of the iADerivative class in the iAGradients.cpp/.h files; we have modified the name and category of the filter here to distinguish this example filter from the existing one).
+Here's a guide for how to implement an image processing filter inside an open\_iA module, on the example of a median filter implemented with the help of the ITK toolkit. You can find the full source code [[in the CommonImageFilters module in the open_iA repository|https://github.com/3dct/open_iA/tree/develop/modules/CommonImageFilters]] (look at the `iADerivative` class in the iAGradients.cpp/.h files; we have modified the name and category of the filter here to distinguish this example filter from the existing one).
 
 Start by creating a new module, or choosing an existing module to extend. You can find more information on creating a new module in our other Tutorial on [[Developing a simple module]].
 
 Inside the module folder, create a class deriving from `iAFilter`:
 
-iADerivative.h:
+iADerivativeFilter.h:
 ```
 #pragma once
 
 #include "iAFilter.h"
 
-class iADerivative: public iAFilter
+class iADerivativeFilter: public iAFilter
 {
 public:
-	static QSharedPointer<iADerivative> Create();
-	void PerformWork(QMap<QString, QVariant> const & parameters) override;
+	static QSharedPointer<iADerivativeFilter> create();
+	void performWork(QMap<QString, QVariant> const & parameters) override;
 private:
-	iADerivative();
+	iADerivativeFilter();
 };
 ```
 
-The `Create` method and the fact that the constructor is private will ensure that the class can only be constructed with the help of a shared pointer, which helps open\_iA with memory management.
-The `PerformWork` method will contain the actual execution of the filter.
+The `create` method and the fact that the constructor is private will ensure that the class can only be constructed with the help of a shared pointer, which helps open\_iA with memory management.
+The `performWork` method will contain the actual execution of the filter.
 The constructor sets up the filter description. 
-Since this class declaration looks basically the same for all simple filters, there is a macro for shortening this declaration. Instead of the above, you could also simply write the iADerivative.h as:
+Since this class declaration looks basically the same for all simple filters, there is a macro for shortening this declaration. Instead of the above, you could also simply write the iADerivativeFilter.h as:
 ```
 #pragma once
 
 #include "iAFilter.h"
 
-IAFILTER_DEFAULT_CLASS(iADerivative);
+IAFILTER_DEFAULT_CLASS(iADerivativeFilter);
 ```
 
 Next, let's take a look at the implementation of the methods of the class:
 
-iADerivative.cpp:
+iADerivativeFilter.cpp:
 ```
-#include "iADerivative.h"
+#include "iADerivativeFilter.h"
 
 #include "defines.h" // for DIM
 #include "iAConnector.h"
@@ -55,21 +55,21 @@ void derivative(iAFilter* filter, QMap<QString, QVariant> const & params)
 	auto derFilter = DIFType::New();
 	derFilter->SetOrder(params["Order"].toUInt());
 	derFilter->SetDirection(params["Direction"].toUInt());
-	derFilter->SetInput( dynamic_cast< InputImageType * >(filter->Input()[0]->GetITKImage()) );
-	filter->Progress()->Observe( derFilter );
+	derFilter->SetInput( dynamic_cast< InputImageType * >(filter->input()[0]->itkImage()) );
+	filter->progress()->Observe( derFilter );
 	derFilter->Update();
-	filter->AddOutput(derFilter->GetOutput());
+	filter->addOutput(derFilter->GetOutput());
 }
 
-void iADerivative::PerformWork(QMap<QString, QVariant> const & parameters)
+void iADerivativeFilter::performWork(QMap<QString, QVariant> const & parameters)
 {
 	ITK_TYPED_CALL(derivative, InputPixelType(), this, parameters);
 }
 
-IAFILTER_CREATE(iADerivative)
+IAFILTER_CREATE(iADerivativeFilter)
 
-iADerivative::iADerivative() :
-	iAFilter("Derivative", "Derivative",
+iADerivativeFilter::iADerivativeFilter() :
+	iAFilter("Derivative Filter", "Tutorial",
 		"Computes the directional derivative for each image element.<br/>"
 		"The <em>order</em> of the derivative can be specified, as well as the desired <em>direction</em> (0=x, 1=y, 2=z).<br/>"
 		"For more information, see the "
@@ -81,9 +81,9 @@ iADerivative::iADerivative() :
 }
 ```
 
-As you can see, you don't have to write the definition of the `Create` method yourself - the `IAFILTER_CREATE` macro call will take care of that for you.
+As you can see, you don't have to write the definition of the `create` method yourself - the `IAFILTER_CREATE` macro call will take care of that for you.
 
-The `PerformWork` method takes care of performing the actual filter operation. The parameters are passed in a `QMap`, and, as shown, can be accessed by the name they are given in the constructor. Here we make use of the `ITK_TYPED_CALL` macro and a function templated on the pixel type to be able to perform the filter on input images of arbitrary pixel type. The `Input()` method of the `iAFilter`-derived class gives us access to the input image in the form of an constant vector of [[iAConnector class|https://github.com/3dct/open_iA/blob/develop/core/src/iAConnector.h]]. It provides access to the image either as a smart pointer to a `vtkImageData` object or as a generic ITK image data pointer. We still need to cast it to the appropriately templated ITK image. For reporting progress, `iAFilter` provides a progress observer via the `Progress()` method, which returns an instance of `iAProgress`, which can track the progress of ITK and VTK operations via its `Observe()` method. Output is generated by calling the `AddOutput` method of `iAFilter` (which can be called multiple times, in case the filter has multiple images as output). In addition, a filter could add output scalar values (e.g. quality measures) via the `AddOutputValue` method.
+The `performWork` method takes care of performing the actual filter operation. The parameters are passed in a `QMap`, and, as shown, can be accessed by the name they are given in the constructor. Here we make use of the `ITK_TYPED_CALL` macro and a function templated on the pixel type to be able to perform the filter on input images of arbitrary pixel type. The `Input()` method of the `iAFilter`-derived class gives us access to the input image in the form of an constant vector of [[iAConnector class|https://github.com/3dct/open_iA/blob/develop/core/src/iAConnector.h]]. It provides access to the image either as a smart pointer to a `vtkImageData` object or as a generic ITK image data pointer. We still need to cast it to the appropriately templated ITK image. For reporting progress, `iAFilter` provides a progress observer via the `Progress()` method, which returns an instance of `iAProgress`, which can track the progress of ITK and VTK operations via its `Observe()` method. Output is generated by calling the `AddOutput` method of `iAFilter` (which can be called multiple times, in case the filter has multiple images as output). In addition, a filter could add output scalar values (e.g. quality measures) via the `AddOutputValue` method.
 
 The constructor describes the filter: The first argument to the parent constructor is the name of the filter, followed by its category. The filter will automatically get a menu entry based on these two values, as we will explain in more detail in the required changes to the module interface initialization below. The description in the third parameter will be displayed in the parameter dialog and can, as shown, contain HTML.
 In the body of the constructor we define the parameters that this filter accepts. Here we only accept two discrete parameters, the order of the derivative, and the axis direction in which to calculate the derivative. The type of parameters is an [[iAValueType|https://github.com/3dct/open_iA/blob/develop/core/src/iAValueType.h#L23-L38]] the third parameter to `AddParameter` is the default value, the fourth the minimum value. See the [[iAFilter::AddParameter method|https://github.com/3dct/open_iA/blob/develop/core/src/iAFilter.h#L120-L131]] for more details on the available options for defining parameters.
@@ -108,17 +108,17 @@ iADerivativeModuleInterface.cpp:
 ```
 #include "iADerivativeModuleInterface.h"
 
-#include "iADerivative.h"
+#include "iADerivativeFilter.h"
 
 #include "iAFilterRegistry.h"
 
 void iADerivativeModuleInterface::Initialize()
 {
-	REGISTER_FILTER(iADerivative);
+	REGISTER_FILTER(iADerivativeFilter);
 }
 ```
 
-The Module Interface only needs to implement the `Initialize` method, which will be executed by the open_iA core on startup of the program, if the module dll resides in the plugin folder at that time (and is compatible with the version of open\_iA used, which typically means that it was compiled together; you will get a warning in the console window in case open\_iA has troubles loading a plugin library). Calling the macro `REGISTER_FILTER` with the name of your filter class derived from `iAFilter`, as shown above for the `iADerivative` class, enters the filter into the central filter registry. For all filters registered there, open\_iA will create menu entries as well as handlers for when these menu entries are clicked. The automatic handler will take care of reading the previously used parameter settings from the settings store, displaying the dialog for specifying the parmeters, storing these parameters back to the settings store if the user closed the dialog with "OK", and subsequently running the filter in a separate thread.
+The Module Interface only needs to implement the `Initialize` method, which will be executed by the open_iA core on startup of the program, if the module dll resides in the plugin folder at that time (and is compatible with the version of open\_iA used, which typically means that it was compiled together; you will get a warning in the console window in case open\_iA has troubles loading a plugin library). Calling the macro `REGISTER_FILTER` with the name of your filter class derived from `iAFilter`, as shown above for the `iADerivativeFilter` class, enters the filter into the central filter registry. For all filters registered there, open\_iA will create menu entries as well as handlers for when these menu entries are clicked. The automatic handler will take care of reading the previously used parameter settings from the settings store, displaying the dialog for specifying the parmeters, storing these parameters back to the settings store if the user closed the dialog with "OK", and subsequently running the filter in a separate thread.
 
 There are some hooks in place to customize this procedure. If you for example have some additional checks to run on your parameters before the filter thread is created, you can override the [[iAFilter::CheckParameters|https://github.com/3dct/open_iA/blob/develop/core/src/iAFilter.h#L81-L91]] method. Or you could use the [[REGISTER_FILTER_WITH_RUNNER|https://github.com/3dct/open_iA/blob/develop/core/src/iAFilterRegistry.h#L126-L128]] macro to register your filter with a custom GUI runner (inheriting from [[iAFilterRunnerGUI|https://github.com/3dct/open_iA/blob/develop/core/src/iAFilterRunnerGUI.h]]), in which you can override all the stages of running the filter via the GUI.
 
