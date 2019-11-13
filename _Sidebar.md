@@ -1,6 +1,6 @@
 * [Citing](https://github.com/3dct/open_iA/wiki#references--citing-open_ia)
 * [Download](https://github.com/3dct/open_iA/releases)
-  * [Test Datasets](https://github.com/3dct/open_iA/releases/download/2019.07/TestDatasets-2019.07.zip)
+  * [Test Datasets](https://github.com/3dct/open_iA/releases/download/2019.07/open_iA-TestDatasets-2019.07.zip)
 * [[User Guide]]
   * [Core](Core)
   * [Filters](Filters)
