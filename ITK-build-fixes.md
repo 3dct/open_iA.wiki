@@ -1,6 +1,6 @@
 **Note:** All the issues mentioned below are addressed in the latest version of ITK, so it's recommended to just go with those. The hints are here just in case you have to stick to some older versions:
 
-# < 4.10 [LINUX]
+# < 4.10, g++ 4.6 or older [LINUX]
 You need to fix VCL the compilation for C++11 (see http://641blog.blogspot.co.at/2012/05/problems-with-itk-vxl-and-g-461.html).
 Edit the file `Modules/ThirdParty/VNL/src/vxl/vcl/vcl_config_compiler.h.in` 
 * Locate the line `//#define VCL_CAN_STATIC_CONST_INIT_INT 0 /* not allowed */` and uncomment
