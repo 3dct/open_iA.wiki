@@ -22,12 +22,13 @@ The [released installers](https://github.com/3dct/open_iA/releases/tag/2019.07) 
 * Mac OS 10.13 High Sierra / 10.14 Mojave
 
 ### Typical Build Tools
-* Visual Studio 2015-2019
-* g++ 5.4.x - 8.x
-* CMake 3.8 - 3.15.x
+* Visual Studio 2015-2017 (preliminary tests with 2019)
+* g++ 4.8.x - 9.x
+* clang 6.x - 9.x (supported only by current develop branch)
+* CMake 3.8 - 3.16.x
 
 ### Libraries accepted by our build system
-* CUDA 8.0 - 10.1 (recommended: 10.1)
+* CUDA 8.0 - 10.x (10.1 currently)
 * ITK 4.10.0 - latest (5.0.1 currently)
 * VTK 8.0.0 - latest (8.2.0 currently)
 * Qt 5.9.0 - latest (5.13.2 currently)
