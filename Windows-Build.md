@@ -231,6 +231,10 @@ During CMake configuration, you can set some additional options:
 
 ## Troubleshooting
 
+* If you get an error that some vtk or itk lib is not found, check the project properties. If they contain the referenced lib without a path (in the project properties, under Linker->Input->Additional Dependencies), then the respective lib bin directory has become corrupted. You will have to remove it and start the build for that library and all depending libraries from scratch (i.e. if it happens for VTK, rebuild VTK and ITK).
+
+* In case CMake or the build report some problem with any path or file specified in the CMake interface - Make sure to use correct slashes in all file/folder paths you enter in CMake - CMake expects forwards slashes ("/") instead of backslashes in path names.
+
 * During the vtk/itk/open_iA build process, you get an error for `moc.exe`, which looks something like this: `AutoMoc : error : moc process failed for`
   * This is due to a too long path name in one or all of the vtk/itk/open_iA binary or source directories.
   * The only currently known workaround is to use shorter folder names for the source and binary directories.
