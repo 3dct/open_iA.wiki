@@ -24,9 +24,7 @@ Typically you will want to use the pre-built binaries, see below. Only in very r
 
 ### Pre-built binaries
 Pre-built binaries are available directly from [the Qt project download site](https://www.qt.io/download-open-source/#section-2). You can use either the online or the offline installer.
-**Note:**
-* For Qt releases up to 5.8, there are separate installers for each build; in case you use one of those, make sure you pick the one fitting for the Visual Studio version you are developing under; in our example case used throughout this guide, this is Visual Studio 2015, 64 bit - you should download and install the file qt-opensource-windows-x86-msvc2015_64-x.y.z.exe (with x.y.z being the Qt version you chose).
-* Starting with version 5.9, Qt provides only the online and offline installer programs, which both offer multiple builds of Qt for installation. In the install wizard, make sure to check the box for the fitting build for the Visual Studio version you are using; in our example case used throughout this guide, this is Visual Studio 2015, 64 bit (named "msvc2015 64-bit" in the installer); for open_iA, you don't need to install anything else (meaning you can uncheck all other checkboxes, unless you need these options for something else).
+**Note:** Starting with version 5.9, Qt provides only the online and offline installer programs, which both offer multiple builds of Qt for installation. In the install wizard, make sure to check **only** the box for the fitting build for the Visual Studio version you are using. If you don't uncheck the myriad other available builds (mingw, android, etc.), you will end up with an unnecessarily huge Qt installation folder. In our example case used throughout this guide, this is Visual Studio 2015, 64 bit (named "msvc2015 64-bit" in the installer); for open_iA, you don't need to install anything else.
 
 ### Qt VS Addin
 To enable expansion of Qt types in Visual Studio debugger, you might want to install the latest Qt VS addin from here: https://visualstudiogallery.msdn.microsoft.com/c89ff880-8509-47a4-a262-e4fa07168408
