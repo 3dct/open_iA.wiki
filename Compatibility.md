@@ -17,12 +17,12 @@ The [released installers](https://github.com/3dct/open_iA/releases/tag/2019.12) 
 * CMake 3.8 - 3.16.x
 
 ### Libraries accepted by our build system
-* CUDA 8.0 - 10.x (10.1 currently)
-* ITK 4.10.0 - latest (5.0.1 currently)
+* CUDA 8.0 - 10.x (10.2 currently)
+* ITK 4.10.0 - latest (5.1.0 RC1 currently)
 * VTK 8.0.0 - latest (8.2.0 currently)
-* Qt 5.9.0 - latest (5.13.2 currently)
+* Qt 5.9.0 - latest (5.14.0 currently)
 * Eigen 3.2.10 - latest (3.3.7 currently)
-* HDF5 1.10.x (1.10.5 currently)
+* HDF5 1.10.x (1.10.6 currently)
 
 # open_iA 2019.07
 
