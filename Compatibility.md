@@ -3,13 +3,26 @@ This page lists the versions of libraries and tools we used to build and test fo
 Other versions might work, it is however possible that you encounter build problems.
 In that case please switch to one of the library versions listed here.
 
-# (Planned) 2019.12
+# open_iA 2019.12
 
-The [(to-be) released installers](https://github.com/3dct/open_iA/releases/tag/2019.12) were built with:
-- All released versions: ITK 5.0.1, Astra Toolbox 1.9.9 (git revision 06322245 (built with boost 1.72.0 / boost 1.58 on Linux Mint), Qt 5.14.0, CMake 3.16.2, HDF5 1.10.6 on Windows / 1.10.5 on Linux (due to build problems with 1.10.5), eigen 3.3.7, vtk 8.2.0 (OpenGL2 backend, with a minor parallel coordinate chart fix: https://gitlab.kitware.com/vtk/vtk/issues/17441), OpenVR 1.9.15
-- Linux versions: g++ 5.4.0 (Ubuntu 5.4.0-6ubuntu1~16.04.11), CUDA SDK 8.0
+The [released installers](https://github.com/3dct/open_iA/releases/tag/2019.12) were built with:
+- All released versions: ITK 5.0.1, Astra Toolbox 1.9.9 (git revision 06322245 (built with boost 1.72.0 on Windows / boost 1.58 on Linux Mint), Qt 5.14.0, CMake 3.16.2, HDF5 1.10.6 on Windows / 1.10.5 on Linux (due to build problems there with 1.10.6), eigen 3.3.7, vtk 8.2.0 (OpenGL2 backend, with a minor parallel coordinate chart fix: https://gitlab.kitware.com/vtk/vtk/issues/17441), OpenVR 1.9.15, [ICD OpenCL](https://github.com/KhronosGroup/OpenCL-ICD-Loader)
+- Linux version: g++ 5.4.0 (Ubuntu 5.4.0-6ubuntu1~16.04.11), CUDA SDK 8.0
 - Windows version: Visual Studio 2019 16.4.2 / Windows SDK 10.0.17763.132 on Windows 10 (version 1909, Build 18363.535), CUDA SDK 10.2
 
+### Typical Build Tools
+* Visual Studio 2015-2019 (pre-built Qt for VS2017 also works with VS2019)
+* g++ 4.8.x - 9.x
+* clang 6.x - 9.x
+* CMake 3.8 - 3.16.x
+
+### Libraries accepted by our build system
+* CUDA 8.0 - 10.x (10.1 currently)
+* ITK 4.10.0 - latest (5.0.1 currently)
+* VTK 8.0.0 - latest (8.2.0 currently)
+* Qt 5.9.0 - latest (5.13.2 currently)
+* Eigen 3.2.10 - latest (3.3.7 currently)
+* HDF5 1.10.x (1.10.5 currently)
 
 # open_iA 2019.07
 
