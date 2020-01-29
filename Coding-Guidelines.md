@@ -2,31 +2,39 @@
 - Preprocessor defines should be all upper case, e.g. `MY_PREPROCESSOR_DEFINE`. Avoid them though if possible (and use constants/methods/... instead).
 - All names use CamelCase/camelCase (instead of e.g. underscore; i.e. not: camel_case)
 - Constant names start with an upper case letter, e.g. `MyConstantValue`
-- variable names start with a lower case letter, e.g. `myVariableValue`
+- Variable names start with a lower case letter, e.g. `myVariableValue`
 - Method names start with a lower case letter, e.g. myMethod
 - Classes in open_iA should start with the "iA" prefix.
 - Place the opening brace on the line after the thing you're starting; example:
 ```
-class Test
+class iATest
 {
     // ...
 }
 
-void foo()
+void foo(bool bar)
 {
+}
+```
+- Always use braces, even if only one statement is to be executed in a branch; i.e. Do:
+```
     if (bar)
     {
-        // ...
+        oneStatement();
     }
-}
+```
+Not:
+```
+    if (bar)
+        oneStatement();
 ```
 
 # Includes
 There should be as few includes as possible in a header file (ideally none). You only need to include a header file here if you:
 * Derive from a class/struct
-* Use a class/struct as member (but not if you are only using a pointer, reference or smart pointer to that class!)
+* Use a class/struct as member (but not if you are only using a pointer, reference or smart pointer to that class)
 
-In all other cases (e.g. when declaring a pointer to a class member), forward-declare any referenced classes!
+In all other cases (e.g. when declaring a pointer to a class member), forward-declare any referenced classes.
 
 Example header file:
 ```
@@ -59,22 +67,18 @@ In the cpp file, includes should be sorted from application-specific to the most
   * STL & system/platform-specific includes
 
 # C++ 11/...
-
 open_iA requires a compiler capable of at least C++ 11, so feel free to use its features. For the moment, you should not use newer (C++ 14 / C++ 17 / C++ 20 /...) features, to maintain backwards compatibility.
 Especially recommended is the usage of the `override` keyword to mark methods that override a virtual method from a base class, as this can help prevent subtle bugs which otherwise might be quite hard to find.
 
 # Include Guards / Pragma Once
-
 Since all supported compilers (Visual C++, g++) support it, the simpler `#pragma once` should be used.
 
 # Avoid using namespace std
-
 `using namespace std`, while sometimes making it a bit easier to write names from the std namespace (e.g. std::vector or std::string) should be avoided, as it pulls in all sorts of functions and might lead to weird compilation errors, e.g. on other compilers or when new standards are introduced), or even weird bugs.
 See e.g. [this stackoverflow question](https://stackoverflow.com/questions/1452721/why-is-using-namespace-std-considered-bad-practice) for more details. 
 
 # Precompiled headers
-
-Enable by marking openiA_USE_COTIRE in CMake. This will enable precompiled headers through the COmpile TIme REduction library for CMake. However, in our experiments, it only slightly decreased the build time, but significantly increased the binary directory size.
+Enable by marking openiA_PRECOMPILE in CMake. This will enable precompiled headers (supported with CMake 3.16). However, in our experiments, it only slightly decreased the build time, but significantly increased the binary directory size.
 
 # Use QString
 Whenever possible, use the `QString` type within open_iA for strings. Only when calling external library code that requires `std::string` or `char *`, convert to these types. This avoids encoding errors, as QString works with an UTF-8 encoded string; `std::string` and `char *` both are encoding-agnostic, and if not carefully handled, this can lead to problems with special characters. For conversion of a `QString` to a `std::string` or `char *` used in a system library for accessing files, use the method `getLocalEncodingFileName` from `core/src/io/iAFileUtils.h`.
