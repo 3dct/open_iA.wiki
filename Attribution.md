@@ -27,3 +27,5 @@ Icons are to some part self-designed, but the main theme was adopted from the br
 * Breeze Icons (https://github.com/kde/breeze-icons), released under the GNU Lesser General Public License v2.1
 
 For creation of some of the icons used in open_iA, the font "Blogger Sans" (http://firstsiteguide.com/new-blogger-sans-font/) was used, which is licensed under the Creative Commons Attribution License v4.00 (CC-BY 4.0).
+
+We have also started to incorporate some icons from the octave project (http://hg.savannah.gnu.org/hgweb/octave/file/9354d33dfbc4/libgui/src/icons), which is released under the GNU General Public License (GPL).
