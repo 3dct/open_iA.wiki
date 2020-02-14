@@ -3,6 +3,10 @@ This page lists the versions of libraries and tools we used to build and test fo
 Other versions might work, it is however possible that you encounter build problems.
 In that case please switch to one of the library versions listed here.
 
+# open_iA 2020.01
+
+Since this version, we report information on the build environment via "Help"->"Build information".
+
 # open_iA 2019.12
 
 The [released installers](https://github.com/3dct/open_iA/releases/tag/2019.12) were built with:
