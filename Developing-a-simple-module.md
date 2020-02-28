@@ -26,7 +26,7 @@ Here's a short tutorial on writing a simple open\_iA module.
     };
     ```
 
-    **Note that the class and file need to exactly follow the convention of being named `iA<ModuleName>ModuleInterface` (with [.h|.cpp] suffix for the files). The <ModuleName> needs to be exactly the same as the name given to the subdirectory of the "module" folder - as you can see, in our case, ModuleName is 'Test'.**
+    **Note that the class and file need to exactly follow the convention of being named `iA<ModuleName>ModuleInterface` (with [.h|.cpp] suffix for the files). The <ModuleName> needs to be exactly the same (also regarding upper/lowercase!) as the name given to the subdirectory of the "module" folder - as you can see, in our case, ModuleName is 'Test'.**
   * `iATestModuleInterface.cpp`, the implementation for the module interface:
 
     ```
