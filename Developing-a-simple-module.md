@@ -1,21 +1,17 @@
 Here's a short tutorial on writing a simple open\_iA module.
 
 1. Create a new folder in the `modules` subdirectory of the open\_iA source directory, with the name of your module. Here we will use the name "Test". Make sure that you create all the source files mentioned here in the source directory. For example Visual Studio will typically propose to store files in the binary directory if you have set up an out-of-source build environment, as recommended and as described in our [[Build Instructions|Building-open_iA]]. Note that CMake only detects source files in the source folder when run. Any source files in the binary folder are ignored, and since the project files are recreated, files in the binary folders will be removed from the project on running CMake, in case they were manually added to it before.
-2. In that new subdirectory, the creation of several new files is required:
-  * Create an empty Dependencies.cmake file (we don't have any dependencies). You can add dependencies to libraries such as the CUDA library later, should the need arise. See other modules for how to specify dependencies, e.g. the [[ASTRAReconstruction module|https://github.com/3dct/open_iA/blob/develop/modules/AstraReconstruction/Dependencies.cmake]] with references to the ASTRA toolbox and CUDA.
-  * Create a CMakeLists.txt with the following content:
+2. In that new subdirectory, we need to create a few files:
+  * description.cmake with the following content:
 
     ```
-    SET( MODULE_DESCRIPTION_OUT
+    SET( MODULE_DESCRIPTION
         "Test module description"
-        PARENT_SCOPE
     )
-    SET( MODULE_DEFAULT_OPTION_VALUE_OUT OFF  PARENT_SCOPE)
     ```
 
-    This file specifies a description of the module (line 2) and whether or not the module should be enabled or disabled by default (line 5, here we set it to disabled through "OFF").
- * A module interface iATestModuleInterface.h:
-
+    This file just specifies a description of the module.
+ * A module interface `iATestModuleInterface.h`:
     ```
     #pragma once
     #include "iAModuleInterface.h"
@@ -30,7 +26,7 @@ Here's a short tutorial on writing a simple open\_iA module.
     };
     ```
 
-    Note that the class and file need to follow the convention of being named `iA<ModuleName>ModuleInterface` (with [.h|.cpp] suffix for the files). The <ModuleName> needs to be exactly the same as the name given to the subdirectory of the "module" folder - as you can see, in our case, ModuleName is 'Test'.
+    **Note that the class and file need to exactly follow the convention of being named `iA<ModuleName>ModuleInterface` (with [.h|.cpp] suffix for the files). The <ModuleName> needs to be exactly the same as the name given to the subdirectory of the "module" folder - as you can see, in our case, ModuleName is 'Test'.**
   * The implementation for the module interface, iATestModuleInterface.cpp:
 
     ```
@@ -64,6 +60,11 @@ Here's a short tutorial on writing a simple open\_iA module.
 6. Start open\_iA, and open the "Filters" menu. You should see a "Test" menu entry; when you click on this entry, a messagebox saying "This is a Test Module" should appear.
 
 Congratulations, you have just finished your first open\_iA module!
+
+As a side note, the following files are optionally also considered in our CMake build system:
+  * Dependencies.cmake - specifies dependencies of the module - we don't need it as we don't have any dependencies. You can add dependencies to libraries such as the CUDA library later, should the need arise. See other modules for how to specify dependencies, e.g. the [[ASTRAReconstruction module|https://github.com/3dct/open_iA/blob/develop/modules/AstraReconstruction/Dependencies.cmake]] with references to the ASTRA toolbox and CUDA.
+  * enabled.cmake - executed by CMake if the module is enabled by the user. Can contain scripts for adding test cases for this module, or some other operations that need to be executed in the Configure step when this module is enabled.
+  * precompile.cmake - a list of header files that should be included in the precompiled header if this option is enabled (openiA_PRECOMPILE). See the [[precompile.cmake in the 4DCT module|https://github.com/3dct/open_iA/blob/develop/modules/4DCT/precompile.cmake]]  as an example
 
 Of course, this module does not yet do much.
 The simplest thing a module can do is to add an image processing filter to open\_iA. This is what we will explore in the next section: [[Developing a filter module]].
