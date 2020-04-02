@@ -41,7 +41,7 @@ For versions 2010 and 2013 of Visual Studio, use the Qt Addin from here: https:/
 * Press "Configure"
 * When asked, specify "Visual Studio 14 2015 Win64" as generator, leave "Use default native compilers" checked
 * CMake options that need to be enabled:
-  * BUILD_SHARED_LIBS
+  * BUILD_SHARED_LIBS (should be enabled by default)
   * VTK_LEGACY_REMOVE (enable this flag on VTK > 8 if you are building open_iA >= 2018.12 and OpenGL2 as VTK_RENDERING_BACKEND - older versions require QVTKWidget(2))
   * VTK_LEGACY_SILENT (only enable this flag on VTK < 8 or VTK >= 8.2, it causes problems on 8.1.x)
   * Module_vtkGUISupportQt
