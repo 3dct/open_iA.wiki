@@ -28,8 +28,9 @@ Pre-built binaries are available directly from [the Qt project download site](ht
 
 ### Qt VS Addin
 To enable expansion of Qt types in Visual Studio debugger, you might want to install the latest Qt VS addin from here: https://visualstudiogallery.msdn.microsoft.com/c89ff880-8509-47a4-a262-e4fa07168408
+For Visual Studio 2019, the Qt addin directly available in its extension menu works just fine.
 
-For versions 2010 and 2013 of Visual Studio 2015, use the Visual Studio Addin from here: https://download.qt.io/official_releases/vsaddin/.
+For versions 2010 and 2013 of Visual Studio, use the Qt Addin from here: https://download.qt.io/official_releases/vsaddin/.
 
 ## VTK
 * Download the latest release source zip from [VTK Downloads](http://www.vtk.org/VTK/resources/software.html).
