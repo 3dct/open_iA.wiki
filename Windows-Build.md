@@ -169,8 +169,8 @@ Building this library requires several other libraries:
   * In that command prompt, execute this command:
 	`b2 -j8 toolset=msvc-14.0 address-model=64 architecture=x86 link=static threading=multi runtime-link=shared --build-type=complete stage`
   * (Optional:) To verify that the built libs are 64 bit: 
-    * In the command prompt opened before, use this command: `dumpbin /headers stage/libs/boost-xyz.lib | findstr machine` 
-    * Make sure you replace "boost-xyz.lib" with the actual name of one of the .lib files in the stage/libs directory (e.g. libboost_chrono-vc140-mt-1_64.lib for version 1.64 of boost and version 2015 of visual studio)
+    * In the command prompt opened before, use this command: `dumpbin /headers stage/lib/boost-xyz.lib | findstr machine` 
+    * Make sure you replace "boost-xyz.lib" with the actual name of one of the .lib files in the stage/lib directory (e.g. libboost_chrono-vc140-mt-1_64.lib for version 1.64 of boost and version 2015 of visual studio)
     * There should be some output (if there's none, the path to the .lib is probably not correct)
     * If there is output, and it shows "8664 machine (x64)" at least once, then the boost libraries were successfully built for 64 bit
   * see also: https://stackoverflow.com/a/43950508/671366 / https://stackoverflow.com/a/35223257/671366
