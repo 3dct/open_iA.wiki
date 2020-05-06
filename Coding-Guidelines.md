@@ -1,3 +1,5 @@
+See also the [.clang-format](https://github.com/3dct/open_iA/blob/master/.clang-format) file embedded in the source code; this codifies some of the rules laid out here.
+
 # Code Format
 - Preprocessor defines should be all upper case, e.g. `MY_PREPROCESSOR_DEFINE`. Avoid them though if possible (and use constants/methods/... instead).
 - All names use CamelCase/camelCase (instead of e.g. underscore; i.e. not: camel_case)
