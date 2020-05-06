@@ -4,7 +4,7 @@ open\_iA provides several filters for image processing, for example:
 * Edge Detection
 * Resampling
 
-These filters are available via the "Filters" menu entry.
+These filters are available via the "Filters" menu entry. Most image processing filters are implemented in the [CommonImageFilters module](https://github.com/3dct/open_iA/tree/master/modules/CommonImageFilters).
 
 All these filters either modify the currently open image, or create a new child window containing the modified image. Via the preferences (red "P" in the toolbar on the bottom) the desired behavior can be configured (Checkbox "Results in new window").
 
