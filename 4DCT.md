@@ -1,4 +1,4 @@
-[[http://www.3dct.at/cms2/images/software/open_iA_4dct.png]
+[[http://www.3dct.at/cms2/images/software/open_iA_4dct.png]]
 
 With the 4DCT module, a time series of 3D X-ray CT data of fiber-reinforced polymers resulting from different damaging steps can be analyzed.
 
