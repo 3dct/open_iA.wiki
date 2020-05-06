@@ -2,7 +2,7 @@ By default, these tools (implemented in modules) are shipped with open_iA:
 
 * [[4DCT]] - analyzing the evolution of damage in a time series of CT datasets
 * [[DreamCaster]] - optimiziation of specimen placement
-* [[FeatureAnalyzer]] - analyze parameter space of feature characterization pipelines 
+* [[FeatureAnalyser]] - analyze parameter space of feature characterization pipelines 
 * [FeatureScout (formerly known as FiberScout)](FeatureScout) - analyzing feature characteristics
 * [[Dynamic Volume Lines]] -  interactive visual analysis of sets of 3D volumes.
 * [[FIAKER]] - analyze and compare results of (iterative) fiber reconstruction algorithms
@@ -11,7 +11,7 @@ By default, these tools (implemented in modules) are shipped with open_iA:
 * [[InSpectr]] - visualize combination of CT with spectral datasets
 * [[MObjects]] - mean object over multiple e.g. pores
 * [[Multi-Modal Transfer Functions]] - defining transfer functions and weightings for blending two to three modalities
-* [[PorosityAnalyzer]] - analyze parameter and result space of porosity computation pipelines.
+* [[PorosityAnalyser]] - analyze parameter and result space of porosity computation pipelines.
 
 Test datasets for most of these tools are included in our [test datasets](https://github.com/3dct/open_iA/releases/download/2019.07/open_iA-TestDatasets-2019.07.zip).
 You can extend open_iA by [developing your own modules](Development).
