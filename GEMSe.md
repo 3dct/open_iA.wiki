@@ -99,3 +99,5 @@ With a simple synthetic dataset loaded it looks like this:
 [[images/GEMSe-analysis-synthetic.png]]
 
 For a detailed description of the views and their interaction, please refer to the paper [linked to above](#description).
+
+See also the [GEMSe module code](https://github.com/3dct/open_iA/tree/master/modules/GEMSe).
