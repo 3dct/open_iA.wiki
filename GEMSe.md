@@ -1,3 +1,5 @@
+[[http://www.3dct.at/cms2/images/software/open_iA_GEMSe.png]]
+
 ## Description
 
 GEMSe is a tool for the visualization-Guided Exploration of Multi-channel Segmentation algorithms.
