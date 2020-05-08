@@ -2,11 +2,11 @@ See also the [.clang-format](https://github.com/3dct/open_iA/blob/master/.clang-
 
 # Code Format
 - Preprocessor defines should be all upper case, e.g. `MY_PREPROCESSOR_DEFINE`. Avoid them though if possible (and use constants/methods/... instead).
-- All names use CamelCase/camelCase (instead of e.g. underscore; i.e. not: camel_case)
+- All names use CamelCase/camelCase (instead of e.g. underscore; i.e. camelCase, not: camel_case)
 - Constant names start with an upper case letter, e.g. `MyConstantValue`
 - Variable names start with a lower case letter, e.g. `myVariableValue`
 - Method names start with a lower case letter, e.g. myMethod
-- Classes in open_iA should start with the "iA" prefix.
+- Classes in open_iA need to start with the prefix "iA".
 - Place the opening brace on the line after the thing you're starting; example:
 ```
 class iATest
@@ -67,6 +67,7 @@ In the cpp file, includes should be sorted from application-specific to the most
   * vtk
   * Qt
   * STL & system/platform-specific includes
+The .clang-format file will enforce this kind of ordering.
 
 # C++ 11/...
 open_iA requires a compiler capable of at least C++ 11, so feel free to use its features. For the moment, you should not use newer (C++ 14 / C++ 17 / C++ 20 /...) features, to maintain backwards compatibility.
@@ -88,6 +89,30 @@ Whenever possible, use the `QString` type within open_iA for strings. Only when 
 # ITK vs. VTK image types
 Rule of Thumb: Use ITK images whenever possible (rationale: I/O is much faster, more processing filters available). Only when you need to show an image, convert it to vtkImageData using an iAConnector.
 Use helper methods in `iAITKIO.h` and `iATypedCallHelper.h` to make filters applicable for multiple different image types.
+
+# Qt signals/slots
+Use the new mechanism for specifying signal/slot connections:
+```
+    connect(foo, &iAMySignalSource::mysignal, bar &iAMySlotClass::myslot);
+```
+Not:
+```
+    connect(foo, SIGNAL(mysignal(int)), bar, SLOT(myslot(int)));
+```
+Rationale: With the new mechanism, the compiler can already check whether the connection "works" (e.g. whether the given methods exist and whether their arguments have matching types). With the old method, this would only turn up during runtime (you'd get a message in the "Output" window which is easily lost).
+
+For overloaded signals, slots, there is also a solution; most commonly encountered will be e.g. to handle the change of a QSpinBox::valueChanged signal:
+```
+    connect(spinBox, QOverload<int>::of(&QSpinBox::valueChanged), myclass, &iAMyClass::someSlot);
+```
+instead of 
+```
+    connect(spinBox, SIGNAL(valueChanged(int)), myclass, SLOT(someSlot(int));
+```
+For more information, see:
+* Blog entry on [Signals and Slots in Qt5](https://woboq.com/blog/new-signals-slots-syntax-in-qt5.html)
+* Qt documentation on [Differences between String-Based and Functor-Based Connections](https://doc.qt.io/qt-5/signalsandslots-syntaxes.html)
+* Qt documentation on [Signals and Slots](https://doc.qt.io/qt-5/signalsandslots.html) 
 
 # Code Smells to avoid
 
