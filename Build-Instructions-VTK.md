@@ -6,7 +6,7 @@ Up to [[Windows Build]] / [[Linux Build]].
 
 ## Configuration
 * Start CMake
-* Make sure "Advanced" checkbox is ticked
+* Make sure the "Advanced" checkbox is ticked
 * Specify `vtk-src-dir` under "Where is the source code", and an arbitrary `vtk-bin-dir` (e.g. C:\Tools\vtk\bin-8.2.0) under "Where to build the binaries"
 * Press "Configure"
 * Press "Yes" when asked whether the build directory should be created.
