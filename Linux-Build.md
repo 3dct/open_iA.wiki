@@ -38,7 +38,7 @@ Install via `$ sudo apt install cmake-qt-gui`
 ## OpenGL
 Install OpenGL and X11 Xt development library and headers: `$ sudo apt install libgl1-mesa-dev libxt-dev`
 
-## OpenCL SDK
+## OpenCL
 Required for some GPU-accelerated filters in ITK and open\_iA. See the [[Build Instructions OpenCL]].
 
 ## Qt
