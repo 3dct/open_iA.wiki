@@ -4,21 +4,20 @@ The easiest way to set up a working build environment for open_iA in an *automat
 In contrast, this document provides detailed instructions on how to *manually* set up a build environment for open\_iA on Windows with Visual Studio. 
 
 ## Prerequisites
-* [Visual Studio 2015](https://www.visualstudio.com/de/vs/older-downloads) (Community Edition is sufficient)
+* [Visual Studio](https://www.visualstudio.com) (Community Edition is sufficient, see below on version guidance)
 * Windows SDK (e.g. [8.1](https://developer.microsoft.com/en-us/windows/downloads/windows-8-1-sdk) (typically installed already by the Visual Studio installer!)
-* [CMake](http://www.cmake.org/cmake/resources/software.html) (>= 3.1.x required for VS2015 generator)
+* [CMake](http://www.cmake.org/cmake/resources/software.html) (>= 3.14.x required for latest sources)
 * [git](https://git-scm.com/download/win)
 * OpenCL, Qt, ITK, VTK (installation/build described below)
 * optional: ASTRA Toolbox + CUDA, eigen, HDF5, OpenVR (also described below)
 
-For the libraries below, we usually try to support the latest versions. If those don't work for you, check [[our list of supported operating systems, library versions and tools|Compatibility]]!
+For these libraries, we usually try to support the latest versions. If those don't work for you, check [[our compatibility list|Compatibility]]!
 
 ### Which Visual Studio version should I pick?
-This guide refers to [Visual Studio version 2015](https://my.visualstudio.com/Downloads?q=visual%20studio%202015&wt.mc_id=o~msft~vscom~older-downloads), even though the open\_iA core and most modules will also build with Visual Studio 2013 and 2017. Since we do not explicitly test Visual Studio 2013 anymore, it might be that some C++11 or C++14 language feature that we are using isn't supported by that version.
+open\_iA should compile fine under Visual Studio 2015, 2017 and 2019. Visual Studio 2015 is not actively used anymore and might therefore fail in compiling newer developments which start to use newer C++ (14, 17, 20, ...) features.
 
-**At the moment, we therefore recommend to use Visual Studio 2015.** In case you want to or have to use another version, make sure you replace any reference to Visual Studio 2015 in this guide with the appropriate reference for the version that you actually are using; and prepare having to do manual corrections!
-
-**Note:** In case you are thinking about building the ASTRA module, make sure to choose a version of Visual Studio supported by the CUDA toolkit! This is currently for example not the case for the newest Visual Studio version - NVidia CUDA SDK 9.2 is only compatible with [Visual Studio 2017 version 15.6.x](https://docs.microsoft.com/en-us/visualstudio/productinfo/installing-an-earlier-release-of-vs2017), but not with the latest 15.7.x versions! 
+ In case you are thinking about building the ASTRA module, consider that the official source code releases are tailored for Visual Studio 2017 and CUDA 9.0. You can of course adapt them to another Visual Studio / CUDA version.
+Also, make sure to choose a version of Visual Studio supported by the CUDA toolkit version you are using. For example, NVidia CUDA SDK 9.2 is only compatible with [Visual Studio 2017 version 15.6.x](https://docs.microsoft.com/en-us/visualstudio/productinfo/installing-an-earlier-release-of-vs2017), but not with Visual Studio 2017 version 15.7.x or later!
 
 ## Qt
 Typically you will want to use the pre-built binaries, see below. Only in very rare cases (when you're e.g. building with a Visual Studio version unsupported by Qt) you need to [[build Qt from source|Qt build from source]].
@@ -107,18 +106,7 @@ Building this library requires several other libraries:
 - Download and install Steam from https://store.steampowered.com/
 - Start Steam, login or create account
 - In the "Library", there should be an entry "SteamVR" in the list on the left -> Install
-- Download OpenVR SDK from https://github.com/ValveSoftware/openvr/releases (tested with 1.3.22)
-- Extract, e.g. to C:/Tools/openvr-1.3.22
-- In VTK (>= 7? tried with 8.2.0):
-  - In CMake, enable Module_vtkRenderingOpenVR (only available if rendering backend in VTK is set to OpenGL2), configure
-  - After (failing) configuring, set OPENVR_ROOT_DIR to where OpenVR is located, e.g. C:/Tools/openvr-1.3.22
-  - Configure, generate, Build
-- In open_iA:
-  - CMake -> Configure
-  - Set OPENVR_ROOT_DIR to where OpenVR, e.g. C:/Tools/openvr-1.3.22
-  - Enable Module_VR
-  - Configure, Generate, Build
-  
+- You'll also require the [OpenVR SDK](https://github.com/ValveSoftware/openvr/releases) for the [VTK Build](Build-Instructions-VTK) and the open_iA build (see below).
 
 ## open\_iA
 * Clone from source (https://github.com/3dct/open_iA.git) into an arbitrary source directory open\_iA-src-dir, e.g. C:\Tools\open\_iA\src. Make sure that the full path you choose for vtk-src-dir (and vtk-bin-dir, below) is not too long, otherwise you might see errors regarding the command line for moc being to long (see also troubleshooting below).
@@ -134,6 +122,9 @@ Building this library requires several other libraries:
 * Enable any modules you want to build (the Module_xyz flags). These Modules contain the [[Filters]] and [[Tools]] that make up much of the functionality of open\_iA. In case you want to build all modules, set the `openiA_BUILD_ALL_MODULES` flag (see the notes on that in the "Additional open_iA build options" section below).
   * If you enable the Random Walker segmentation module (Module_SegmentationRandomWalker), and want to improve performance, set `EIGEN3_INCLUDE_DIR` to the place where you extracted the archive downloadable from the [Eigen library homepage](http://eigen.tuxfamily.org); see also the section on Eigen above.
   * If you enable the ASTRA Toolbox module (Module_AstraReconstruction flag), you have to set the `ASTRA_TOOLBOX_DIR` to the base directory of your ASTRA Toolbox build.
+  * If you enable the VR module, or if VTK was build with `VTK_MODULE_ENABLE_VTK_RenderingOpenVR` (VTK >= 9) or `Module_vtkRenderingOpenVR` (VTK < 9):
+    * For VTK < 9: Set `OPENVR_ROOT_DIR` to where you extracted the OpenVR SDK, e.g. C:/Tools/openvr-1.3.22
+    * For VTK >= 9: Set `OpenVR_INCLUDE_DIR` and `OpenVR_LIBRARY` (See [[Build Instructions VTK]] for details).
 * Press "Configure". it should run through without errors.
 * Press "Generate".
 * Open "open\_iA.sln" in open\_iA-bin-dir in VS 2015, and build the desired configuration(s) (for example Debug).
