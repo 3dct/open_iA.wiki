@@ -14,14 +14,15 @@ On Windows, make sure that the full path you choose for `itk-src-dir` (and `itk-
 * When asked, specify the desired generator; e.g. "Visual Studio 14 2015" / "Visual Studio 15 2017" / "Visual Studio 16 2019" on Windows, or "Ninja" / "Unix Makefiles" on Linux; these generators are the ones that we use internally; choosing another generator should be no problem, but as we haven't tested them, you might encounter problems, if so please let us know!
 
 ### Mandatory CMake Settings
-These CMake options need to be changed (compared to the default configuration in ITK 4.13.0):
-* Enable BUILD_SHARED_LIBS
-* Enable Module_ITKVtkGlue
-* Enable Module_ITKReview
-* Press "Configure". It will probably result in an error regarding missing VTK libraries:
-* Set `VTK_DIR` to your vtk-bin-dir (this will also determine the VTK used for open\_iA).
+These CMake options need to be verified/changed:
+* Enable `BUILD_SHARED_LIBS`
+* Enable `Module_ITKVtkGlue`
+* Enable `Module_ITKReview`
+* Enable `ITK_USE_64BITS_IDS` (should be enabled by default in newer ITK releases).
+* Press "Configure". It will probably result in an error regarding missing VTK libraries.
+* Set `VTK_DIR` to your `vtk-bin-dir` (Note that this will also determine the VTK library used for open\_iA).
 * Press "Configure" again.
-* If you are using VTK >= 9 and have enabled OpenVR support there, you will be asked again to specify `OpenVR_INCLUDE_DIR` and `OpenVR_LIBRARY` (see [[Build Instructions VTK]]).
+* If you are using VTK >= 9 and have enabled OpenVR support there, you will be asked to specify `OpenVR_INCLUDE_DIR` and `OpenVR_LIBRARY` again (see [[Build Instructions VTK]]).
 
 ### Optional CMake Settings
 * Enable `ITK_USE_GPU` (if you want to use GPU-accelerated versions of some filters. **Note: ** This requires [OpenCL](Build-Instructions-OpenCL))
