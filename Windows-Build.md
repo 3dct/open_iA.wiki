@@ -33,7 +33,7 @@ For Visual Studio 2019, the Qt addin directly available in its extension menu wo
 For versions 2010 and 2013 of Visual Studio, use the Qt Addin from here: https://download.qt.io/official_releases/vsaddin/.
 
 ## VTK
-See [[Build Instructions VTK]]
+See [[Build Instructions VTK]].
 
 ## OpenCL
 For OpenCL, you have to options:
