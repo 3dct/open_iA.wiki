@@ -46,14 +46,8 @@ Install OpenGL and X11 Xt development library and headers: `$ sudo apt install l
 
 ## OpenCL SDK
 
-This is required for some GPU-accelerated filters in ITK and open\_iA.
-You have several options:
-* Install distribution-provided packages (recommended). Install via `$ sudo apt install ocl-icd-opencl-dev opencl-headers opencl-clhpp-headers`
-* Alternatively, you can install either:
-  * [Nvidia CUDA Toolkit](https://developer.nvidia.com/cuda-downloads)
-  * [AMD APP SDK](http://developer.amd.com/amd-accelerated-parallel-processing-app-sdk/)
-  * [Intel OpenCL SDK](https://software.intel.com/en-us/intel-opencl)
-* Or you can build the OpenCL ICL yourself, see the [[Build Instructions OpenCL]].
+Required for some GPU-accelerated filters in ITK and open\_iA. See the [[Build Instructions OpenCL]].
+
 
 ## Qt
 We recommend to install the version included in the distribution's repository.
