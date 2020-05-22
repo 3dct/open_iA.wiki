@@ -5,13 +5,13 @@ Up to [[Windows Build]] / [[Linux Build]].
 * Extract archive to an arbitrary folder; the folder containing the `CMakeLists.txt` is referenced on this page as `vtk-src-dir`, this could e.g. be `C:\Tools\vtk\VTK-8.2.0` on Windows or `/home/developer/devel/vtk/src-8.2.0` on Linux. **Note:** On Windows, make sure that the full path you choose for `vtk-src-dir` (and `vtk-bin-dir`, see below) is not too long (recommendation: below 25 characters in total), otherwise you might see errors regarding the command line for moc being too long.
 
 ## Configuration
-* Start CMake
-* Make sure the "Advanced" checkbox is ticked
-* Specify `vtk-src-dir` under "Where is the source code", and an arbitrary `vtk-bin-dir` (e.g. C:\Tools\vtk\bin-8.2.0) under "Where to build the binaries"
-* Press "Configure"
+* Start CMake.
+* Make sure the "Advanced" checkbox is ticked.
+* Specify `vtk-src-dir` under "Where is the source code", and an arbitrary `vtk-bin-dir` (e.g. C:\Tools\vtk\bin-8.2.0) under "Where to build the binaries".
+* Press "Configure".
 * Press "Yes" when asked whether the build directory should be created.
 * When asked, specify the desired generator; e.g. "Visual Studio 14 2015" / "Visual Studio 15 2017" / "Visual Studio 16 2019" on Windows, or "Ninja" / "Unix Makefiles" on Linux; these generators are the ones that we use internally; choosing another generator should be no problem, but as we haven't tested them, you might encounter problems, if so please [let us know](https://github.com/3dct/open_iA/issues)!
-* Typically, leave "Use default native compilers" checked; choose "Specify native compilers" if you know what you're doing and you want to use a different compiler (which you will be required to select in a next step).
+* Typically, you'll want to leave "Use default native compilers" checked; choose "Specify native compilers" if you know what you're doing and you want to use a different compiler (which you will be required to select in a next step).
 * Depending on which version of VTK you are using, the options to set vary:
 
 ### Configuration options for VTK < 9
