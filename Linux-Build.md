@@ -128,20 +128,23 @@ See [[Build Instructions ITK]].
 * Open a command line in `/workspace/open_iA/bin`
 * Build open_iA If you chose the make build system, run `$ make -j 8`, for ninja run `$ ninja`
 
+## Additional open_iA build options
+See [[Build Options open_iA]].
+
 # Troubleshooting
 
 ### ui_dreamcaster4.h not found
 **Problem:** The open_iA build fails with "[...]dreamcaster.h:25:30: fatal error: ui_dream_caster4.h: File or directory not found"
 
-**Workaround:** Run cmake once more. Note - this should be fixed in recent versions of open_iA (>= 2018.11). If you still get it, please let us know (e.g. via an issue).
+**Workaround:** Run cmake once more. Note - this should be fixed in recent versions of open_iA (>= 2018.11). If you still get it, please let us know (e.g. via [an issue](https://github.com/3dct/open_iA/issues)).
 
 ### cl.hpp not found
 **Problem:** The build fails with an error complaining about a missing CL/cl.hpp. This is due to open_iA currently still requiring an 1.x version of OpenCL, while newer versions of Linux come only with the 2.x headers (cl2.hpp) - substitution is unfortunately not easily possible, it would require some code rewrite.
 
-**Workaround:** Use the OpenCL-ICD library possibly included in the package repository of your distribution, or build it from source, similar as described [on the Windows environment page](https://github.com/3dct/open_iA/wiki/Windows-Build#opencl-option-2-icd-loader). Use an older OpenCL implementation, e.g. the one included in the CUDA SDK; in CMake, specify `/usr/local/cuda/include` as `OPENCL_INCLUDE_DIRS` and `/usr/local/cuda/lib64/libOpenCL.so` as `OPENCL_LIBRARIES` (when the CUDA SDK, e.g. version 8.0, is installed in `/usr/local/cuda`).
+**Workaround:** Use the OpenCL-ICD library possibly included in the package repository of your distribution, build it from source, as described [in the OpenCL build instructions](Build-Instructions-OpenCL), or use an older OpenCL implementation, e.g. the one included in the CUDA SDK; in CMake, specify `/usr/local/cuda/include` as `OPENCL_INCLUDE_DIRS` and `/usr/local/cuda/lib64/libOpenCL.so` as `OPENCL_LIBRARIES` (when the CUDA SDK, e.g. version 8.0, is installed in `/usr/local/cuda`).
 
 ### Linux Compilation Problems:
-We mostly build open_iA on Windows; there are some issues that occur on Linux but are not an issue on Windows. These are listed here:
+We mostly build open_iA on Windows; there are some issues that occur on Linux but are not an issue on Windows. We do run daily builds on Linux, so at least in the `develop` branch there shouldn't be any such issues, but with other branchs, such issues might occur:
 * Wrong case in includes. e.g. `#include <qButton>`. Linux is case-sensitive regarding files, and thus requires `#include <QButton>`
 * Missing includes e.g. for `size_t` datatype. `size_t` requires `#include <cstddef>` under Linux.
 * Missing `typename` keyword. Visual Studio (< 2017 15.6) does some simpler template evaluation scheme and therefore does not require the `typename` keyword for dependent types (e.g. a typedef defined inside a class defined as template, such as if you declare `typedef itk::Image<T, 3> ImageType;` and then say somewhwere `ImageType::Pointer xyz;`. Under Linux (and Visual Studio >= 2017 15.6), you need to write `typename ImageType::Pointer`.
