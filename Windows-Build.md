@@ -33,29 +33,7 @@ For Visual Studio 2019, the Qt addin directly available in its extension menu wo
 For versions 2010 and 2013 of Visual Studio, use the Qt Addin from here: https://download.qt.io/official_releases/vsaddin/.
 
 ## VTK
-* Download the latest release source zip from [VTK Downloads](http://www.vtk.org/VTK/resources/software.html).
-* Extract zip to an arbitrary location vtk-src-dir (e.g. C:\Tools\vtk\src-8.1.1). Make sure that the full path you choose for vtk-src-dir (and vtk-bin-dir, below) is not too long, otherwise you might see errors regarding the command line for moc being to long (see also troubleshooting below).
-* Run CMake
-* Turn on advanced mode
-* Specify source directory vtk-src-dir, and an arbitrary vtk-bin-dir (e.g. C:\Tools\vtk\bin-8.1.1)
-* Press "Configure"
-* When asked, specify "Visual Studio 14 2015 Win64" as generator, leave "Use default native compilers" checked
-* CMake options that need to be enabled:
-  * BUILD_SHARED_LIBS (should be enabled by default)
-  * VTK_LEGACY_REMOVE (enable this flag on VTK > 8 if you are building open_iA >= 2018.12 and OpenGL2 as VTK_RENDERING_BACKEND - older versions require QVTKWidget(2))
-  * VTK_LEGACY_SILENT (only enable this flag on VTK < 8 or VTK >= 8.2, it causes problems on 8.1.x)
-  * Module_vtkGUISupportQt
-  * Module_vtkGUISupportQtOpenGL
-  * Module_vtkRenderingOpenVR (if you plan to build the VR module; see also OpenVR section)
-  * Module_vtkRenderingQt
-  * Module_vtkViewsQt
-* Set VTK_RENDERING_BACKEND to "OpenGL2" (for versions <= 2018.05, use OpenGL backend)
-* Press "Configure" again. You will probably receive Qt-related errors regarding version 4 of Qt not being found or a wrong version of Qt having been found.
-* Set VTK_Qt_VERSION to 5
-* Press "Configure" again.
-* You might receive an error message that Qt5_DIR couldn't be determined. In that case, set the `Qt5_DIR` variable to the `version/buildtype/lib/cmake/Qt5` sub-directory of the Qt installation folder (with Qt 5.9.x and the Visual Studio 2015 64 bit build installed, this would be Qt-installation-dir/5.9/msvc2015_64/lib/cmake )
-* When Configure runs through without errors, press "Generate".
-* Open vtk.sln in vtk-bin-dir in VS 2015, and build desired configuration(s) (for example Debug)
+See [[Build Instructions VTK]]
 
 ## OpenCL
 For OpenCL, you have to options:
