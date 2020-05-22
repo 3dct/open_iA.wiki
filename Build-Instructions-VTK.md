@@ -1,4 +1,4 @@
-Up to [[Windows Build]] / [[Linux Build]].
+Up to [Windows Build](Windows-Build#vtk) / [Linux Build](Linux-Build#vtk).
 
 ## Getting the Source Code
 * Download the latest release source archive (.zip for VTK < 9 on Windows, tar.gz for all others) from [VTK Downloads](https://vtk.org/download/).
@@ -70,5 +70,5 @@ If there are any problems, check the respective troubleshooting section:
 * [Linux Build Troubleshooting](https://github.com/3dct/open_iA/wiki/Linux-Build#troubleshooting)
 
 Navigation:
-* Up to [[Windows Build]] / [[Linux Build]].
+* Up to [Windows Build](Windows-Build#vtk) / [Linux Build](Linux-Build#vtk).
 * Continue to [[Build Instructions OpenCL]].
