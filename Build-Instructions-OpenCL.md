@@ -1,3 +1,5 @@
+Up to [[Windows Build]] / [[Linux Build]].
+
 OpenCL is required for the GPU-acceleration of some ITK filters available in open\_iA, and the acceleration of some tools (e.g. DreamCaster) in open\_iA.
 
 ### OpenCL option 1: Vendor SDK
@@ -36,3 +38,7 @@ Alternatively, or on Windows build the ICD loader yourself; this is slightly mor
   - Build the solution.
 
 You can now use the "inc" folder in the ICD-Loader source directory as OpenCL_INCLUDE_DIRS as well as e.g. the Release/OpenCL.lib as OPENCL_LIBRARIES when building ITK and open_iA. The resulting build should be independent of which vendor's OpenCL compute capabilities are available.
+
+Navigation:
+* Up to [[Windows Build]] / [[Linux Build]].
+* Continue to [[Build Instructions ITK]].
