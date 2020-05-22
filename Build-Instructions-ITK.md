@@ -6,12 +6,14 @@ Up to [[Windows Build]] / [[Linux Build]].
 On Windows, make sure that the full path you choose for `itk-src-dir` (and `itk-bin-dir`, see below) is not too long (recommendation: below 25 characters in total), otherwise you might see errors regarding the command line for moc being too long.
 * In case you (have to) use an ITK version before 4.12, check the [[ITK build fixes]] page.
 
-## Configuration 
-* Run CMake.
+## Configuration
+* Start CMake.
 * Make sure the "Advanced" checkbox is ticked.
-* Specify `itk-src-dir` under "Where is the source code", and an arbitrary `itk-bin-dir` (e.g. C:\Tools\itk\bin-4.13.0)
+* Specify `itk-src-dir` under "Where is the source code", and an arbitrary `itk-bin-dir` (e.g. C:\Tools\itk\bin-4.13.0) under "Where to build the binaries".
 * Press "Configure".
-* When asked, specify the desired generator; e.g. "Visual Studio 14 2015" / "Visual Studio 15 2017" / "Visual Studio 16 2019" on Windows, or "Ninja" / "Unix Makefiles" on Linux; these generators are the ones that we use internally; choosing another generator should be no problem, but as we haven't tested them, you might encounter problems, if so please let us know!
+* Press "Yes" when asked whether the build directory should be created.
+* When asked, specify the desired generator; e.g. "Visual Studio 14 2015" / "Visual Studio 15 2017" / "Visual Studio 16 2019" on Windows, or "Ninja" / "Unix Makefiles" on Linux; these generators are the ones that we use internally; choosing another generator should be no problem, but as we haven't tested them, you might encounter problems, if so please [let us know](https://github.com/3dct/open_iA/issues)!
+* Typically, you'll want to leave "Use default native compilers" checked; choose "Specify native compilers" if you know what you're doing and you want to use a different compiler (which you will be required to select in a next step).
 
 ### Mandatory CMake Settings
 These CMake options need to be verified/changed:
