@@ -24,7 +24,6 @@ Up to [[Windows Build]] / [[Linux Build]].
 * Consider what `VTK_RENDERING_BACKEND` to use (VTK < 9 only); typically, use "OpenGL2". If building open_iA <= 2018.05, or if you are working on a system with a driver only supporting old OpenGL versions (requirement for OpenGL2 is GL version 3.2 with the gpu_shader4 extension), e.g. on a VirtualBox or on a Linux system with Intel graphics card, set `VTK_RENDERING_BACKEND` to "OpenGL" (note that the "OpenGL" backend is only available in VTK <= 8.1.2).
 * Optional: Enable `VTK_LEGACY_REMOVE` (enable only if you are building open_iA >= 2018.12, or master/develop branches and have set OpenGL2 as `VTK_RENDERING_BACKEND` - older versions of open_iA require QVTKWidget(2), which is only available if legacy code is not removed)
 * Optional: Enable `VTK_LEGACY_SILENT` (do not set this flag on VTK 8.1.x, as it potentially causes build problems there)
-* On Linux / on a non-multi-Set `CMAKE_BUILD_TYPE` to the build type you want to create (e.g., Debug if you plan to fix problems in open_iA, Release if you plan to use it productively and run long-running operations).
 * Press "Configure" again.
 * You will probably receive Qt-related errors regarding version 4 of Qt not being found or a wrong version of Qt having been found. In that case, set VTK_Qt_VERSION to 5, and press "Configure" again.
 * You will probably receive an error message that Qt5_DIR couldn't be determined. In that case, set the `Qt5_DIR` variable to the `version/buildtype/lib/cmake/Qt5` sub-directory of the Qt installation folder (with Qt 5.9.x and the Visual Studio 2015 64 bit build installed, this would be Qt-installation-dir/5.9/msvc2015_64/lib/cmake )
@@ -53,7 +52,7 @@ Up to [[Windows Build]] / [[Linux Build]].
 
 ### Finishing configuration
 * When using a "single-configuration" generator, such as "Ninja" or "Unix Makefiles", also set `CMAKE_BUILD_TYPE` to the build type you want to create (e.g., Debug if you plan to fix problems in open_iA, Release if you plan to use it productively and run long-running operations). For Visual Studio generators, you don't need to create/modify this setting (it is a multi-configuration generator, the option typically even will not exist).
-* Press "Configure" one last time; If there still are errors, the corresponding messages should give you a hint as to what to do to resolve them.
+* Press "Configure" one last time; if there still are errors, the corresponding messages should give you a hint as to what to do to resolve them.
 * When there are no more errors, and "Configuring done" is shown at the bottom of the log, press "Generate".
 
 ## Building
