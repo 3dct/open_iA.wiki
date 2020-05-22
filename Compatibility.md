@@ -1,7 +1,23 @@
-This page lists the versions of libraries and tools we used to build and test for recent open_iA releases, as well as the operating systems / distributions that we tested it on.
-
+This page lists the versions of libraries and tools we used to build and test for recent open_iA releases.
 Other versions might work, it is however possible that you encounter build problems.
 In that case please switch to one of the library versions listed here.
+
+# open_iA 2020.04
+
+### Supported Build Tools
+* Visual Studio 2015-2019
+* g++ 4.8.x - 9.x
+* clang 6.x - 9.x
+* CMake 3.14 - 3.17.x
+
+### Libraries accepted by our build system
+* CUDA 8.0 - 10.x (10.2 currently)
+* ITK 4.10.0 - 5.1.0 RC)
+* VTK 8.0.0 - 9.0.0
+* Qt 5.9.0 - 5.14.2 (pre-built Qt for VS2017 also works with VS2019)
+* Eigen 3.2.10 - 3.3.7
+* HDF5 1.10.x - 1.12.x
+* OpenVR SDK 1.9.15 - 1.11.11
 
 # open_iA 2020.01
 
