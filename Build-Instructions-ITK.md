@@ -41,8 +41,6 @@ These CMake options need to be verified/changed:
 * When there are no more errors, and "Configuring done" is shown at the bottom of the log, press "Generate".
 
 ## Building
-* Open itk.sln in itk-bin-dir in VS 2015, and build desired configuration(s) (for example Debug).
-
 * On Windows with Visual Studio:
   * Click "Open Project" (check carefully that it opens with the correct Visual Studio version in case you have multiple versions installed!), or open itk.sln in `itk-bin-dir` in Visual Studio
   * Build desired configuration(s) (for example Debug), e.g. via "Build"->"Build Solution", or multiple configurations at once via "Build"->"Batch Build".
