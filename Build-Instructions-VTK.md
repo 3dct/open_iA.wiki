@@ -16,14 +16,14 @@ Up to [[Windows Build]] / [[Linux Build]].
 
 ### Configuration options for VTK < 9
 * Enable BUILD_SHARED_LIBS (should be enabled by default)
-* Enable VTK_LEGACY_REMOVE (enable this flag on VTK > 8 if you are building open_iA >= 2018.12 or master/develop branches and have set OpenGL2 as VTK_RENDERING_BACKEND - older versions of open_iA require QVTKWidget(2) only available if legacy code is not removed)
-* Enable VTK_LEGACY_SILENT (do not set this flag on VTK 8.1.x, as it potentially causes build problems there)
 * Enable Module_vtkGUISupportQt
 * Enable Module_vtkGUISupportQtOpenGL
 * Enable Module_vtkRenderingQt
 * Enable Module_vtkViewsQt
 * Enable Module_vtkRenderingOpenVR (if you plan to build the VR module; see also the OpenVR section in the respective info for your operating system in [[Building open_iA]])
 * Set VTK_RENDERING_BACKEND to "OpenGL2". If building open_iA <= 2018.05, or if you are working on a system with a driver only supporting old OpenGL versions (requirement for OpenGL2 is GL version 3.2 with the gpu_shader4 extension), e.g. on a VirtualBox or on a Linux system with Intel graphics card, set VTK_RENDERING_BACKEND "OpenGL" (note that the "OpenGL" backend is only available in VTK <= 8.1.2).
+* Optional: Enable VTK_LEGACY_REMOVE (enable only if you are building open_iA >= 2018.12, or master/develop branches and have set OpenGL2 as VTK_RENDERING_BACKEND - older versions of open_iA require QVTKWidget(2), which is only available if legacy code is not removed)
+* Optional: Enable VTK_LEGACY_SILENT (do not set this flag on VTK 8.1.x, as it potentially causes build problems there)
 * On Linux / on a non-multi-Set `CMAKE_BUILD_TYPE` to the build type you want to create (e.g., Debug if you plan to fix problems in open_iA, Release if you plan to use it productively and run long-running operations).
 * Press "Configure" again.
 * You will probably receive Qt-related errors regarding version 4 of Qt not being found or a wrong version of Qt having been found. In that case, set VTK_Qt_VERSION to 5, and press "Configure" again.
