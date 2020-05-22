@@ -36,7 +36,7 @@ For versions 2010 and 2013 of Visual Studio, use the Qt Addin from here: https:/
 See [[Build Instructions VTK]].
 
 ## OpenCL
-See [[Build Instructions OpenCL]].
+Required for some GPU-accelerated filters in ITK and open\_iA. See [[Build Instructions OpenCL]].
 
 ## ITK
 * Download the latest release source zip from [ITK Downloads](http://www.itk.org/ITK/resources/software.html)
