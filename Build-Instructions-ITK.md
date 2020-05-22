@@ -1,0 +1,58 @@
+Up to [[Windows Build]] / [[Linux Build]].
+
+## Getting the Source Code
+* Download the latest release source archive (.zip for Windows, .tar.gz for Linux) from [ITK Downloads](https://itk.org/download/)
+* Extract to an arbitrary location from now on referred to as `itk-src-dir` (e.g. `C:\Tools\itk\src-4.13.0`). **Note:**
+On Windows, make sure that the full path you choose for `itk-src-dir` (and `itk-bin-dir`, see below) is not too long (recommendation: below 25 characters in total), otherwise you might see errors regarding the command line for moc being too long.
+* In case you (have to) use an ITK version before 4.12, check the [[ITK build fixes]] page.
+
+## Configuration 
+* Run CMake.
+* Make sure the "Advanced" checkbox is ticked.
+* Specify `itk-src-dir` under "Where is the source code", and an arbitrary `itk-bin-dir` (e.g. C:\Tools\itk\bin-4.13.0)
+* Press "Configure".
+* When asked, specify the desired generator; e.g. "Visual Studio 14 2015" / "Visual Studio 15 2017" / "Visual Studio 16 2019" on Windows, or "Ninja" / "Unix Makefiles" on Linux; these generators are the ones that we use internally; choosing another generator should be no problem, but as we haven't tested them, you might encounter problems, if so please let us know!
+
+### Mandatory CMake Settings
+These CMake options need to be changed (compared to the default configuration in ITK 4.13.0):
+* Enable BUILD_SHARED_LIBS
+* Enable Module_ITKVtkGlue
+* Enable Module_ITKReview
+* Press "Configure". Depending on your system, it will result in an error regarding missing VTK and/or OpenCL libraries:
+  * For VTK:
+    * Set `VTK_DIR` to your vtk-bin-dir (this will also determine the VTK used for open\_iA).
+    * Press "Configure" again.
+    * If you configured VTK to use OpenVR support, you will be asked again to specify OPENVR_
+  * For OpenCL:
+    * Set `OPENCL_INCLUDE_DIRS` to the "include" subdirectory of the OpenCL SDK installation directory.
+    * Set `OPENCL_LIBRARIES` to the "OpenCL.lib" situated inside the "lib" subfolder of the OpenCL SDK installation directory (choose the one from the x86_64 / x64 subfolder).
+    * Press "Configure" again. It should run through without errors regarding OpenCL.
+
+### Optional CMake Settings
+* Enable `ITK_USE_GPU` (if you want to use GPU-accelerated versions of some filters)
+* Enable `Module_HigherOrderAccurateGradient` (on some ITK versions this might require also enabling Module_SplitComponents)
+* Enable `Module_SCIFIO` for broader file version support. **Note:** Including this module has some side effects, such as getting an error message when loading files in open\_iA if SCIFIO_PATH environment variable is not set to point to the jar files required by it; see also the CMake warning open\_iA generates when building with ITK with SCIFIO enabled. Note that you do not require this flag to be enabled for open\_iA; so unless you explicitly require the format support this library provides, we recommend disabling the flag.
+
+### Finishing configuration
+* When using a "single-configuration" generator, such as "Ninja" or "Unix Makefiles", also set `CMAKE_BUILD_TYPE` to the build type you want to create (e.g., Debug if you plan to fix problems in open_iA, Release if you plan to use it productively and run long-running operations). For Visual Studio generators, you don't need to create/modify this setting (it is a multi-configuration generator, the option typically even will not exist).
+* Press "Configure" one last time; if there still are errors, the corresponding messages should give you a hint as to what to do to resolve them.
+* When there are no more errors, and "Configuring done" is shown at the bottom of the log, press "Generate".
+
+## Building
+* Open itk.sln in itk-bin-dir in VS 2015, and build desired configuration(s) (for example Debug).
+
+* On Windows with Visual Studio:
+  * Click "Open Project" (check carefully that it opens with the correct Visual Studio version in case you have multiple versions installed!), or open itk.sln in `itk-bin-dir` in Visual Studio
+  * Build desired configuration(s) (for example Debug), e.g. via "Build"->"Build Solution", or multiple configurations at once via "Build"->"Batch Build".
+* On Unix/Linux:
+  * Open a command line in `itk-bin-dir`.
+  * Depending on the chosen generator:
+    * If "Unix Makefiles", run `make -j 8` - the `8` specifies the number of parallel compilations, you can adapt that to better match the number of (virtual) processor cores in your computer
+    * If "Ninja, run `ninja`
+
+If there are any problems, check the respective troubleshooting section:
+* [Windows Build Troubleshooting](https://github.com/3dct/open_iA/wiki/Windows-Build#troubleshooting)
+* [Linux Build Troubleshooting](https://github.com/3dct/open_iA/wiki/Linux-Build#troubleshooting)
+
+Navigation:
+* Up to [[Windows Build]] / [[Linux Build]].
