@@ -39,30 +39,7 @@ See [[Build Instructions VTK]].
 Required for some GPU-accelerated filters in ITK and open\_iA. See [[Build Instructions OpenCL]].
 
 ## ITK
-* Download the latest release source zip from [ITK Downloads](http://www.itk.org/ITK/resources/software.html)
-* Extract to an arbitrary location from now on referred to as itk-src-dir (e.g. C:\Tools\itk\src-4.13.0). Make sure that the full path you choose for itk-src-dir (and itk-bin-dir, below) is not too long, otherwise you might see errors regarding the command line for moc being to long (see also troubleshooting below).
-* In case you (have to) use an ITK version before 4.12, check the [[ITK build fixes]] page.
-* Run CMake.
-* Specify itk-src-dir as source directory, and an arbitrary itk-bin-dir (e.g. C:\Tools\itk\bin-vs2015-4.13.0)
-* Press "Configure"
-* When asked, specify "Visual Studio 14 2015 Win64" as generator, leave "Use default native compilers" checked
-* Cmake options that need to be enabled (compared to the default configuration in ITK 4.13.0):
-  * BUILD_SHARED_LIBS 
-  * ITK_USE_GPU (if you want to use GPU-accelerated versions of some filters)
-  * Module_ITKReview
-  * Module_ITKVtkGlue
-  * Module_HigherOrderAccurateGradient (on some ITK versions this might require also enabling Module_SplitComponents)
-  * In case you have enabled Module_SCIFIO, note that including this module might have side effects, such as getting an error message when loading files in open\_iA if SCIFIO_PATH environment variable is not set to point to the jar files required by it; see also the CMake warning open\_iA generates when building with ITK with SCIFIO enabled. Note that you do not need this flag to be enabled for open\_iA; so unless you are using the ITK build also for something else and need SCIFIO there, we recommend disabling the flag.
-* Press "Configure". Depending on your system, it will result in an error regarding missing VTK or OpenCL libraries.
-  * For VTK:
-    * Set VTK_DIR to your vtk-bin-dir (this will also determine the VTK used for open\_iA).
-    * Press "Configure" again. It should run through without errors regarding VTK.
-  * For OpenCL:
-    * Set OPENCL_INCLUDE_DIRS to the "include" subdirectory of the OpenCL SDK installation directory.
-    * Set OPENCL_LIBRARIES to the "OpenCL.lib" situated inside the "lib" subfolder of the OpenCL SDK installation directory (choose the one from the x86_64 / x64 subfolder).
-    * Press "Configure" again. It should run through without errors regarding OpenCL.
-* Press "Generate".
-* Open itk.sln in itk-bin-dir in VS 2015, and build desired configuration(s) (for example Debug).
+See [[Build Instructions ITK]].
 
 
 ## Eigen
