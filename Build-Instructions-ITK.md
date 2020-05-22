@@ -27,10 +27,10 @@ These CMake options need to be verified/changed:
 * If you are using VTK >= 9 and have enabled OpenVR support there, you will be asked to specify `OpenVR_INCLUDE_DIR` and `OpenVR_LIBRARY` again (see [[Build Instructions VTK]]).
 
 ### Optional CMake Settings
-* Enable `ITK_USE_GPU` (if you want to use GPU-accelerated versions of some filters. **Note: ** This requires [OpenCL](Build-Instructions-OpenCL))
-* After pressing "Configure", you will be asked to specify the OpenCL library to use:
-  * Set `OPENCL_INCLUDE_DIRS` to the "include" subdirectory of the OpenCL SDK installation directory.
-  * Set `OPENCL_LIBRARIES` to the "OpenCL.lib" situated inside the "lib" subfolder of the OpenCL SDK installation directory (choose the one from the x86_64 / x64 subfolder).
+* Enable `ITK_USE_GPU` if you want to use GPU-accelerated versions of some filters. **Note: ** This requires OpenCL, see the according [OpenCL Build Instructions](Build-Instructions-OpenCL)
+  * After enabling `ITK_USE_GPU` and pressing "Configure", either CMake doesn't find OpenCL and will print an error; or if it found OpenCL, you will want to check whether CMake found the correct OpenCL library to use:
+  * Make sure `OPENCL_INCLUDE_DIRS` points to the include subdirectory of the OpenCL installation directory.
+  * Make sure `OPENCL_LIBRARIES` points to the "OpenCL.lib" (Windows) / "libOpenCL.so" (Linux) situated inside the "lib" subfolder of the OpenCL installation directory (from the x86_64 / x64 subfolder).
   * Press "Configure" again. It should run through without errors regarding OpenCL.
 * Enable `Module_HigherOrderAccurateGradient` (on some ITK versions this might require also enabling Module_SplitComponents) if you plan to use higher order gradient filters from within open\_iA.
 * Enable `Module_SCIFIO` for broader file version support. **Note:** Including this module has some side effects, such as getting an error message when loading files in open\_iA if SCIFIO_PATH environment variable is not set to point to the jar files required by it; see also the CMake warning open\_iA generates when building with ITK with SCIFIO enabled. Note that you do not require this flag to be enabled for open\_iA; so unless you explicitly require the format support this library provides, we recommend disabling the flag.
