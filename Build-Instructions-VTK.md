@@ -1,6 +1,6 @@
 ## Getting the Source Code
 * Download the latest release source archive (.zip for VTK < 9 on Windows, tar.gz for all others) from [VTK Downloads](https://vtk.org/download/).
-* Extract archive to an arbitrary folder; the folder containing the `CMakeLists.txt` is referenced on this page as `vtk-src-dir`, this could e.g. be `C:\Tools\vtk\VTK-8.2.0` on Windows or `/home/developer/devel/vtk/src-8.2.0` on Linux). **Note:** On Windows, make sure that the full path you choose for `vtk-src-dir` (and `vtk-bin-dir`, see below) is not too long (recommendation: below 25 characters in total), otherwise you might see errors regarding the command line for moc being too long (see also troubleshooting below).
+* Extract archive to an arbitrary folder; the folder containing the `CMakeLists.txt` is referenced on this page as `vtk-src-dir`, this could e.g. be `C:\Tools\vtk\VTK-8.2.0` on Windows or `/home/developer/devel/vtk/src-8.2.0` on Linux. **Note:** On Windows, make sure that the full path you choose for `vtk-src-dir` (and `vtk-bin-dir`, see below) is not too long (recommendation: below 25 characters in total), otherwise you might see errors regarding the command line for moc being too long (see also troubleshooting below).
 
 ## Configuration
 * Start CMake
