@@ -53,6 +53,7 @@ You have several options:
   * [Nvidia CUDA Toolkit](https://developer.nvidia.com/cuda-downloads)
   * [AMD APP SDK](http://developer.amd.com/amd-accelerated-parallel-processing-app-sdk/)
   * [Intel OpenCL SDK](https://software.intel.com/en-us/intel-opencl)
+* Or you can build the OpenCL ICL yourself, see the [[Build Instructions OpenCL]].
 
 ## Qt
 We recommend to install the version included in the distribution's repository.
