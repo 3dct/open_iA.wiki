@@ -19,36 +19,36 @@ For the libraries below, we usually try to support the latest versions. If those
 
 ## Gnu C++
 
-Install via `$ sudo apt-get install g++`
+Install via `$ sudo apt install g++`
 
 
 ## Build Tool
 
 Either make or ninja are required:
-* `$ sudo apt-get install make` OR
-* `$ sudo apt-get install ninja-build`
+* `$ sudo apt install make` OR
+* `$ sudo apt install ninja-build`
 
 
 ## git
 
-Install via `$ sudo apt-get install git`
+Install via `$ sudo apt install git`
 
 
 ## CMake
 
-Install via `$ sudo apt-get install cmake-qt-gui`
+Install via `$ sudo apt install cmake-qt-gui`
 
 
 ## OpenGL
 
-Install OpenGL and X11 Xt development library and headers: `$ sudo apt-get install libgl1-mesa-dev libxt-dev`
+Install OpenGL and X11 Xt development library and headers: `$ sudo apt install libgl1-mesa-dev libxt-dev`
 
 
 ## OpenCL SDK
 
 This is required for some GPU-accelerated filters in ITK and open\_iA.
 You have several options:
-* Install distribution-provided packages (recommended). Install via `$ sudo apt-get install ocl-icd-opencl-dev opencl-headers opencl-clhpp-headers`
+* Install distribution-provided packages (recommended). Install via `$ sudo apt install ocl-icd-opencl-dev opencl-headers opencl-clhpp-headers`
 * Alternatively, you can install either:
   * [Nvidia CUDA Toolkit](https://developer.nvidia.com/cuda-downloads)
   * [AMD APP SDK](http://developer.amd.com/amd-accelerated-parallel-processing-app-sdk/)
@@ -56,7 +56,7 @@ You have several options:
 
 ## Qt
 We recommend to install the version included in the distribution's repository.
-* Install via `$ sudo apt-get install qtbase5-dev libqt5x11extras5-dev qttools5-dev qt5-default libxt-dev libqt5opengl5-dev`
+* Install via `$ sudo apt install qtbase5-dev libqt5x11extras5-dev qttools5-dev qt5-default libxt-dev libqt5opengl5-dev`
 
 If you want to build Qt yourself, see [[Qt build from source]] for our recommended build procedure.
 
@@ -138,9 +138,9 @@ See [[Build Instructions VTK]].
 ## ASTRA Toolbox
 * Only required for the AstraReconstruction module (open_iA >= 2017.08)
 * Building this library requires several other libraries:
-  * NVidia CUDA SDK (install from repositories, e.g. `$ sudo apt-get install nvidia-cuda-dev`, or download installer from https://developer.nvidia.com/cuda-downloads. **Note:** You will also have to make sure CUDA is set up properly, see e.g. http://docs.nvidia.com/cuda/cuda-installation-guide-linux/index.html)
-  * Boost (install from repositories: `$ sudo apt-get install libboost1.58-dev`)
-  * Automake/Autoconf and libtool (install with `$ sudo apt-get install automake libtool`)
+  * NVidia CUDA SDK (install from repositories, e.g. `$ sudo apt install nvidia-cuda-dev`, or download installer from https://developer.nvidia.com/cuda-downloads. **Note:** You will also have to make sure CUDA is set up properly, see e.g. http://docs.nvidia.com/cuda/cuda-installation-guide-linux/index.html)
+  * Boost (install from repositories: `$ sudo apt install libboost1.58-dev`)
+  * Automake/Autoconf and libtool (install with `$ sudo apt install automake libtool`)
 * Download the latest version from http://astra-toolbox.com (e.g. 1.8, http://astra-toolbox.com/files/astra-1.8/astra-1.8.tar.bz2) to `/workspace/astra`, and open a command line there
 * Extract: `$ tar xf astra-1.8.tar.bz2`
 * `$ mv astra-1.8 src-1.8`
