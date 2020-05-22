@@ -61,38 +61,8 @@ We recommend to install the version included in the distribution's repository.
 If you want to build Qt yourself, see [[Qt build from source]] for our recommended build procedure.
 
 ## VTK
-* Note: We use VTK version 8.1.1 here, adapt that to the actual version you are using
-* Find latest release archive tar.gz (for 8.1.1: https://www.vtk.org/files/release/8.1/VTK-8.1.1.tar.gz)
-* Download archive to `/workspace/vtk` and open terminal there
-* Extract: `$ tar xf VTK-8.1.1.tar.gz`
-* `$ mv VTK-8.1.1 src-8.1.1`
-* Remove archive: `$ rm VTK-8.1.1.tar.gz`
-* Open CMake GUI and set:
-  * Source: `/workspace/vtk/src-8.1.1`
-  * Binaries: `/workspace/vtk/bin-8.1.1`
-  * Click on the "Configure" button.
-  * Say "Yes" when asked whether the build directory should be created.
-  * In the dialog opening next, chose the "generator" - the build system (and IDE) you want to use: Depending on whether you installed make or ninja-build above, choose either "Unix Makefiles" or "Ninja" (or the respective option with IDE, for example, to create an eclipse CDT project with the ninja build system, choose "Eclipse CDT4 - Ninja").
-  * "Use default native compilers" should be selected in the radio buttons below the geberator selection, leave it like it is.
-  * Confirm the build system choice by pressing the "Finish" button.
-  * Wait for the configure run to finish.
-  * Make sure that the "Advanced" checkbox in CMake's main window is ticked.
-  * Make sure the following CMake options in the list are enabled:
-    * BUILD_SHARED_LIBS (should be enabled by default)
-    * VTK_LEGACY_REMOVE - do not set this flag on VTK > 8 or when using OpenGL Backend (see below), when compiling open_iA <= 2018.05, those versions still requires QVTKWidget(2)
-    * VTK_LEGACY_SILENT - do not set this flag on VTK 8.1.x, as this potentially causes build errors
-    * Module_vtkGUISupportQt
-    * Module_vtkGUISupportQtOpenGL
-    * Module_vtkRenderingQt
-    * Module_vtkViewsQt
-  * If building open_iA <= 2018.05, or are working on a system with a driver only supporting old OpenGL versions (requirement for OpenGL2 is GL version 2.1 with the gpu_shader4 extension), e.g. on a VirtualBox or on a system with Intel graphics card, set VTK_RENDERING_BACKEND "OpenGL". Otherwise (e.g. if you build the latest develop branch and use drivers supporting above requirements), leave it at the default "OpenGL2" value.
-  * Set `CMAKE_BUILD_TYPE` to the build type you want to create (e.g., Debug if you plan to fix problems in open_iA, Release if you plan to use it productively and run long-running operations).
-  * Click "Configure" again.
-  * In case there is any problem, CMake will tell you so in a red font in the log console at the bottom of its main window; the error message should also give you a hint as to what you have to do to resolve the problem.
-  * Click "Configure" again when you have resolved all problems. There should be no more errors, and "Configuring done" should show at the bottom of the log.
-  * Click "Generate".
-* Open a command line in /workspace/vtk/bin-8.1.1
-* Build VTK. If you chose the make build system, run `$ make -j 8`, for ninja run `$ ninja`
+
+See [[Build Instructions VTK]].
 
 ## ITK
 * Note: We use ITK version 4.13.0 here, adapt that to the actual version you are using
