@@ -40,9 +40,8 @@
 * Press "Configure" again.
 * If you enabled OpenVR, you will receive an error regarding CMake not finding OpenVR; set OPENVR_ROOT_DIR to the base directory where you extracted [the OpenVR SDK](https://github.com/ValveSoftware/openvr/releases).
 
-* You will probably receive an error message that Qt5_DIR couldn't be determined. In that case, set the `Qt5_DIR` variable to the `version/buildtype/lib/cmake/Qt5` sub-directory of the Qt installation folder (with Qt 5.9.x and the Visual Studio 2015 64 bit build installed, this would be Qt-installation-dir/5.9/msvc2015_64/lib/cmake )
-  * When using a "single-configuration" generator, such as "Ninja" or "Unix Makefiles", also set `CMAKE_BUILD_TYPE` to the build type you want to create (e.g., Debug if you plan to fix problems in open_iA, Release if you plan to use it productively and run long-running operations). For Visual Studio generators, you don't need to create/modify this setting (it is a multi-configuration generator, the option typically even will not exist).
-
+### Finishing configuration
+* When using a "single-configuration" generator, such as "Ninja" or "Unix Makefiles", also set `CMAKE_BUILD_TYPE` to the build type you want to create (e.g., Debug if you plan to fix problems in open_iA, Release if you plan to use it productively and run long-running operations). For Visual Studio generators, you don't need to create/modify this setting (it is a multi-configuration generator, the option typically even will not exist).
 * Press "Configure" one last time; If there still are errors, the corresponding messages should give you a hint as to what to do to resolve them.
 * When there are no more errors, and "Configuring done" is shown at the bottom of the log, press "Generate".
 
