@@ -1,4 +1,4 @@
-Up to [[Windows Build]] / [[Linux Build]].
+Up to [Windows Build](Windows-Build#itk) / [Linux Build](Linux-Build#itk).
 
 ## Getting the Source Code
 * Download the latest release source archive (.zip for Windows, .tar.gz for Linux) from [ITK Downloads](https://itk.org/download/)
@@ -57,4 +57,4 @@ If there are any problems, check the respective troubleshooting section:
 * [Linux Build Troubleshooting](https://github.com/3dct/open_iA/wiki/Linux-Build#troubleshooting)
 
 Navigation:
-* Up to [[Windows Build]] / [[Linux Build]].
+* Up to [Windows Build](Windows-Build#itk) / [Linux Build](Linux-Build#itk).
