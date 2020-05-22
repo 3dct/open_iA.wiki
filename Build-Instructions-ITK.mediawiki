@@ -18,19 +18,18 @@ These CMake options need to be changed (compared to the default configuration in
 * Enable BUILD_SHARED_LIBS
 * Enable Module_ITKVtkGlue
 * Enable Module_ITKReview
-* Press "Configure". Depending on your system, it will result in an error regarding missing VTK and/or OpenCL libraries:
-  * For VTK:
-    * Set `VTK_DIR` to your vtk-bin-dir (this will also determine the VTK used for open\_iA).
-    * Press "Configure" again.
-    * If you configured VTK to use OpenVR support, you will be asked again to specify OPENVR_
-  * For OpenCL:
-    * Set `OPENCL_INCLUDE_DIRS` to the "include" subdirectory of the OpenCL SDK installation directory.
-    * Set `OPENCL_LIBRARIES` to the "OpenCL.lib" situated inside the "lib" subfolder of the OpenCL SDK installation directory (choose the one from the x86_64 / x64 subfolder).
-    * Press "Configure" again. It should run through without errors regarding OpenCL.
+* Press "Configure". It will probably result in an error regarding missing VTK libraries:
+* Set `VTK_DIR` to your vtk-bin-dir (this will also determine the VTK used for open\_iA).
+* Press "Configure" again.
+* If you are using VTK >= 9 and have enabled OpenVR support there, you will be asked again to specify `OpenVR_INCLUDE_DIR` and `OpenVR_LIBRARY` (see [[Build Instructions VTK]]).
 
 ### Optional CMake Settings
-* Enable `ITK_USE_GPU` (if you want to use GPU-accelerated versions of some filters)
-* Enable `Module_HigherOrderAccurateGradient` (on some ITK versions this might require also enabling Module_SplitComponents)
+* Enable `ITK_USE_GPU` (if you want to use GPU-accelerated versions of some filters. **Note: ** This requires [OpenCL](Build-Instructions-OpenCL))
+* After pressing "Configure", you will be asked to specify the OpenCL library to use:
+  * Set `OPENCL_INCLUDE_DIRS` to the "include" subdirectory of the OpenCL SDK installation directory.
+  * Set `OPENCL_LIBRARIES` to the "OpenCL.lib" situated inside the "lib" subfolder of the OpenCL SDK installation directory (choose the one from the x86_64 / x64 subfolder).
+  * Press "Configure" again. It should run through without errors regarding OpenCL.
+* Enable `Module_HigherOrderAccurateGradient` (on some ITK versions this might require also enabling Module_SplitComponents) if you plan to use higher order gradient filters from within open\_iA.
 * Enable `Module_SCIFIO` for broader file version support. **Note:** Including this module has some side effects, such as getting an error message when loading files in open\_iA if SCIFIO_PATH environment variable is not set to point to the jar files required by it; see also the CMake warning open\_iA generates when building with ITK with SCIFIO enabled. Note that you do not require this flag to be enabled for open\_iA; so unless you explicitly require the format support this library provides, we recommend disabling the flag.
 
 ### Finishing configuration
