@@ -1,5 +1,3 @@
-Back to [Tools](Tools).
-
 The DreamCaster module estimates the optimal placement of a specimen using its 3D geometrical model prior to a real scan.
 
 **Publications:**
@@ -7,3 +5,5 @@ The DreamCaster module estimates the optimal placement of a specimen using its 3
 * Artem Amirkhanov, Christoph Heinzl, Michael Reiter, Eduard Gröller: "Visual Optimality and Stability Analysis of 3DCT Scan Positions", 21st IEEE Visualization Conference, Salt Lake City, Utah, USA, pp. 1477-1486, October 2010, doi: [10.1109/TVCG.2010.214](http://doi.org/10.1109/TVCG.2010.214).
 
 See also the [DreamCaster module code](https://github.com/3dct/open_iA/tree/master/modules/DreamCaster).
+
+Back to [Tools](Tools).
