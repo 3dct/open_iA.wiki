@@ -37,7 +37,7 @@ Up to [Windows Build](Windows-Build#vtk) / [Linux Build](Linux-Build#vtk).
 ### Configuration options for VTK >= 9
 * Enable BUILD_SHARED_LIBS (should be enabled by default)
 * Set `VTK_MODULE_ENABLE_VTK_GUISupportQt` to `YES`
-* Set `VTK_MODULE_ENABLE_VTK_vtkRenderingQt` to `YES`
+* Set `VTK_MODULE_ENABLE_VTK_RenderingQt` to `YES`
 * Set `VTK_MODULE_ENABLE_VTK_ViewsQt` to `YES`
 * Set `VTK_MODULE_ENABLE_VTK_RenderingOpenVR` to `YES` (if you plan to build the VR module; see also the OpenVR section in the respective info for your operating system in [[Building open_iA]])
 * Press "Configure" again.
