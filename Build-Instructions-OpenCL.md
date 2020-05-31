@@ -23,7 +23,7 @@ Alternatively, or on Windows build the ICD loader yourself; this is slightly mor
   - These headers need to be built.
   - As prerequisite, install python and make sure it is on the PATH (i.e. when starting a command prompt and entering "python --version" followd by <ENTER>, you should get version output about python)
   - Start CMake, with the downloaded CLHPP folder as source, and some empty folder as binary folder
-  - For our purposes, you can uncheck "BUILD_DOCS", "BUIDL_EXAMPLES" and "BUILD_TESTS"
+  - For our purposes, you can uncheck "BUILD_DOCS", "BUILD_EXAMPLES" and "BUILD_TESTS"
   - Finish configuration and generation in CMake
   - Open generated project in build tool (e.g. Visual Studio)
   - Build the solution
