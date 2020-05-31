@@ -143,6 +143,16 @@ See [[Build Options open_iA]].
 
 **Workaround:** Use the OpenCL-ICD library possibly included in the package repository of your distribution, build it from source, as described [in the OpenCL build instructions](Build-Instructions-OpenCL), or use an older OpenCL implementation, e.g. the one included in the CUDA SDK; in CMake, specify `/usr/local/cuda/include` as `OPENCL_INCLUDE_DIRS` and `/usr/local/cuda/lib64/libOpenCL.so` as `OPENCL_LIBRARIES` (when the CUDA SDK, e.g. version 8.0, is installed in `/usr/local/cuda`).
 
+### NVidia Compilation Problems:
+When compiling on very recent versions of Linux (gcc >= 9 / clang >= 10), you might receive errors such as this:
+```
+In file included from /usr/include/cuda_runtime.h:83,
+                 from <command-line>:
+/usr/include/crt/host_config.h:138:2: error: #error -- unsupported GNU version! gcc versions later than 8 are not supported!
+  138 | #error -- unsupported GNU version! gcc versions later than 8 are not supported!
+```
+In this case, set the `CUDA_HOST_COMPILER` to a lower version of your compiler, e.g. `/usr/bin/gcc-8`.
+
 ### Linux Compilation Problems:
 We mostly build open_iA on Windows; there are some issues that occur on Linux but are not an issue on Windows. We do run daily builds on Linux, so at least in the `develop` branch there shouldn't be any such issues, but with other branchs, such issues might occur:
 * Wrong case in includes. e.g. `#include <qButton>`. Linux is case-sensitive regarding files, and thus requires `#include <QButton>`
