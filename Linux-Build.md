@@ -143,6 +143,18 @@ See [[Build Options open_iA]].
 
 **Workaround:** Use the OpenCL-ICD library possibly included in the package repository of your distribution, build it from source, as described [in the OpenCL build instructions](Build-Instructions-OpenCL), or use an older OpenCL implementation, e.g. the one included in the CUDA SDK; in CMake, specify `/usr/local/cuda/include` as `OPENCL_INCLUDE_DIRS` and `/usr/local/cuda/lib64/libOpenCL.so` as `OPENCL_LIBRARIES` (when the CUDA SDK, e.g. version 8.0, is installed in `/usr/local/cuda`).
 
+### Ninja Memory Problems:
+If you get error messages like this during a ninja build:
+```
+{standard input}: Assembler messages:
+{standard input}:2211035: Warning: File end is not at the end of a line; added new line
+{standard input}:2211222: Error: unknown pseudo-op: `.uleb12'
+{standard input}:2211219: Error: invalid operands (*AND* and .gcc_except_table sections) for `-'
+g++: fatal error: Killed signal terminated program cc1plus
+compilation terminated.
+```
+or similar messages, your build probably runs out of memory. Either just restart the ninja, but this might terminate again in a similar fashion, so you might have to restart it multiple times), or restrict the number of compilations running in parallel via the `-j <NumOfProcesses>` option (by default, ninja starts **a lot** of parallel processes, which can lead to using more than 32GB RAM).
+
 ### NVidia Compilation Problems:
 When compiling on very recent versions of Linux (gcc >= 9 / clang >= 10), you might receive errors such as this:
 ```
