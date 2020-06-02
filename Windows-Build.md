@@ -36,7 +36,7 @@ For versions 2010 and 2013 of Visual Studio, use the Qt Addin from here: https:/
 See [[Build Instructions VTK]].
 
 ## OpenCL
-Required for some GPU-accelerated filters in ITK and open\_iA. See [[Build Instructions OpenCL]].
+*Optional* - only required for the GPU-accelerated versions of some filters in ITK (which are used in open\_iA if available), as well as for the [[DreamCaster]] module. See [[Build Instructions OpenCL]].
 
 ## ITK
 See [[Build Instructions ITK]].
