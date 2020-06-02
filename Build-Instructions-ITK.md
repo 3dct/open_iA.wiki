@@ -53,7 +53,7 @@ These CMake options need to be verified/changed:
 If there are any problems, check the respective troubleshooting section:
 * [Windows Build Troubleshooting](https://github.com/3dct/open_iA/wiki/Windows-Build#troubleshooting)
 * [Linux Build Troubleshooting](https://github.com/3dct/open_iA/wiki/Linux-Build#troubleshooting)
-* For ITK >= 5.0 and Visual Studio 2019, you might run into the following error: `fatal error C1090: PDB API call failed, error code '3'`. This is a [Visual Studio bug](https://developercommunity.visualstudio.com/content/problem/552999/fatal-error-c1090-pdb-api-call-failed-error-code-3.html), the solution is to add " /FS" (without the quotes) to the `CMAKE_CXX_FLAGS` and `CMAKE_C_FLAGS` in the CMake configuration steps above.
+* For ITK >= 5.0 and Visual Studio 2019, you might run into the following error: `fatal error C1090: PDB API call failed, error code '3'`. This is a [Visual Studio bug](https://developercommunity.visualstudio.com/content/problem/552999/fatal-error-c1090-pdb-api-call-failed-error-code-3.html); as workaround, add " /FS" (without the quotes) to the `CMAKE_CXX_FLAGS` and `CMAKE_C_FLAGS` in the CMake configuration steps above.
 
 Navigation:
 * Up to [Windows Build](Windows-Build#itk) / [Linux Build](Linux-Build#itk).
