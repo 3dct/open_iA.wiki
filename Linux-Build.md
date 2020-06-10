@@ -5,7 +5,7 @@ A leading `$` in code-formatted parts denotes commands to be executed on the she
 
 # Prerequisites
 
-* Gnu C++ Compiler >= 5.3
+* Compiler: Gnu C++ >= 4.8 / clang >= 6
 * git
 * CMake (>= 3.0)
 * Build Tool (e.g. make or ninja)
@@ -17,9 +17,11 @@ A leading `$` in code-formatted parts denotes commands to be executed on the she
 For the libraries below, we usually try to support the latest versions. If those don't work for you, check [[our list of supported operating systems, library versions and tools|Compatibility]]!
 
 
-## Gnu C++
+## Compiler
 
-Install via `$ sudo apt install g++`
+Either g++ or clang are required:
+* g++: `$ sudo apt install g++`
+* clang: `$ sudo apt install clang`
 
 
 ## Build Tool
