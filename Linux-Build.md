@@ -45,7 +45,7 @@ Required for some GPU-accelerated filters in ITK and open\_iA. See the [[Build I
 
 ## Qt
 We recommend to install the version included in the distribution's repository.
-* Install via `$ sudo apt install qtbase5-dev libqt5x11extras5-dev qttools5-dev qt5-default libxt-dev libqt5opengl5-dev libqt5svg5-dev`
+* Install via `$ sudo apt install qtbase5-dev libqt5x11extras5-dev qttools5-dev qt5-default libxt-dev libqt5opengl5-dev libqt5svg5-dev libqt5charts5-dev`
 
 If you want to build Qt yourself, see [[Qt build from source]] for our recommended build procedure.
 
