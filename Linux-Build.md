@@ -135,6 +135,11 @@ See [[Build Options open_iA]].
 
 # Troubleshooting
 
+### /usr/bin/ld: cannot find -lomp
+**Problem:** Some of our modules are using OpenMP, and when using e.g. the clang compiler, this might require the installation of additional packages.
+
+**Solution:** Install the package containing the LLVM OpenMP library; e.g. on Ubuntu, do `sudo apt install libomp-dev`
+
 ### ui_dreamcaster4.h not found
 **Problem:** The open_iA build fails with "[...]dreamcaster.h:25:30: fatal error: ui_dream_caster4.h: File or directory not found"
 
