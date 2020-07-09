@@ -180,3 +180,5 @@ See [[Build Options open_iA]].
   * Solution: (**note:** see point above before trying this!)
     * Create new folder where open\_iA.exe is located named 'platforms'
     * Copy qwindows.dll and qwindowsd.dll from Qt-installation-dir/qtbase/plugins/platforms into this folder
+
+* In case of a `fatal error C1090: PDB API call failed, error code '3'` error in ITK build, see [our ITK page](https://github.com/3dct/open_iA/wiki/Build-Instructions-ITK#building).
