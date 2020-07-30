@@ -39,6 +39,7 @@ Up to [Windows Build](Windows-Build#vtk) / [Linux Build](Linux-Build#vtk).
 * Set `VTK_MODULE_ENABLE_VTK_GUISupportQt` to `YES`
 * Set `VTK_MODULE_ENABLE_VTK_RenderingQt` to `YES`
 * Set `VTK_MODULE_ENABLE_VTK_ViewsQt` to `YES`
+* Set `VTK_MODULE_ENABLE_VTK_RenderingContextOpenGL2` to `YES`
 * Set `VTK_MODULE_ENABLE_VTK_RenderingOpenVR` to `YES` (if you plan to build the VR module; see also the OpenVR section in the respective info for your operating system in [[Building open_iA]])
 * Press "Configure" again.
 * You will probably receive an error message that Qt5_DIR couldn't be determined. In that case, set the `Qt5_DIR` variable to the `version/buildtype/lib/cmake/Qt5` sub-directory of the Qt installation folder (with Qt 5.9.x and the Visual Studio 2015 64 bit build installed, this would be Qt-installation-dir/5.9/msvc2015_64/lib/cmake )
