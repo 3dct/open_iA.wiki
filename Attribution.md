@@ -17,6 +17,7 @@ open\_iA includes:
 * source code from the Qt Examples (under its BSD license usage)
 * a few modified source files from the ITK library (released under the Apache-2.0 License)
 * a few modified source files from the VTK library (released under a BSD 3-clause "New" or "Revised" License)
+* references to CUDA and cuDNN runtimes from NVIDA; as per the requirement of NVIDIA's Software License Agreement, we therefore state that "This software contains source code provided by NVIDIA Corporation.".
 
 open_iA itself is licensed under the GNU GPL license v3.
 
