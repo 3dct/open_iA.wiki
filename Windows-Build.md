@@ -35,6 +35,9 @@ open\_iA should compile fine under Visual Studio 2015, 2017 and 2019. Visual Stu
   against. For example, onnx runtimes 1.2.0 to 1.4.0 are built against CUDA 10.1.
   You will also require the cuDNN library for this module.
 
+Long story short: If you want to build all modules, it is currently recommended to use
+Visual Studio 2017 with CUDA 10.1 (and onnx runtime 1.4.0)
+
 ## Qt
 Typically you will want to use the pre-built binaries, see below. Only in very rare cases (when you're e.g. building with a Visual Studio version unsupported by Qt) you need to [[build Qt from source|Qt build from source]].
 
