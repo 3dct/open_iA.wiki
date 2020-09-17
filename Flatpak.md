@@ -1,4 +1,4 @@
-It is basically impossible to build a generic executable for any linux distribution without a framework such as flatpak; nor is it feasible with our time budget to build a binary release for all linux distributions currently in use out there.
+It is basically impossible to build a generic executable for any linux distribution without a framework such as flatpak; nor is it feasible with our time budget to build a separate binary release package for all linux distributions currently in use out there.
 
 Therefore, we provide a flatpak repository for the installation of open_iA under linux. Please see the user manual or community of your distribution on how to install flatpak itself; to install the open_iA flatpak package, enter:
 ```
