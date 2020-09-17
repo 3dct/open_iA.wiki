@@ -4,6 +4,6 @@ Therefore, we provide a flatpak repository for the installation of open_iA under
 ```
 $ [sudo] flatpak install http://flatpak.3dct.at/openia.flatpakref
 ```
-**Note:** This package does not include modules which rely on CUDA (i.e., the AI and ASTRA modules), since as far as we know there is no way to address CUDA devices from flatpak yet.
+**Note:** This package does not include modules which rely on CUDA (i.e., the AI and ASTRA modules), since as far as we know there is no way to address CUDA devices from flatpak yet. If you need to run these modules on Linux, please refer to our [Build instructions](https://github.com/3dct/open_iA/wiki/Linux-Build) to build a version for your distribution.
 
 Should you encounter any issues with our flatpak, please [submit an issue](https://github.com/3dct/open_iA/issues)!
