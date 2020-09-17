@@ -9,15 +9,16 @@ In contrast, this document provides detailed instructions on how to *manually* s
 * [CMake](http://www.cmake.org/cmake/resources/software.html) (>= 3.14.x required for latest sources)
 * [git](https://git-scm.com/download/win)
 * OpenCL, Qt, ITK, VTK (installation/build described below)
-* optional: ASTRA Toolbox + CUDA, eigen, HDF5, OpenVR (also described below)
+* optional (also described below): ASTRA Toolbox + CUDA, eigen, HDF5, OpenVR, onnx runtime
 
 For these libraries, we usually try to support the latest versions. If those don't work for you, check [[our compatibility list|Compatibility]]!
 
 ### Which Visual Studio version should I pick?
 open\_iA should compile fine under Visual Studio 2015, 2017 and 2019. Visual Studio 2015 is not actively used anymore and might therefore fail in compiling newer developments which start to use newer C++ (14, 17, 20, ...) features.
 
- In case you are thinking about building the ASTRA module, consider that the official source code releases are tailored for Visual Studio 2017 and CUDA 9.0. You can of course adapt them to another Visual Studio / CUDA version.
+ In case you are thinking about building the ASTRA module, consider that the official source code releases are tailored for Visual Studio 2017 and CUDA 9.0. You can of course adapt them to another Visual Studio / CUDA version (and the [open_iA superbuild](https://github.com/3dct/open_iA-superbuild) already contains adaptive patches that do this).
 Also, make sure to choose a version of Visual Studio supported by the CUDA toolkit version you are using. For example, NVidia CUDA SDK 9.2 is only compatible with [Visual Studio 2017 version 15.6.x](https://docs.microsoft.com/en-us/visualstudio/productinfo/installing-an-earlier-release-of-vs2017), but not with Visual Studio 2017 version 15.7.x or later!
+In case you are building the **AI module** with CUDA backend, you will want to make sure that the CUDA version you are using is compatible with the one that the onnx runtime was built against. For example, onnx runtimes 1.2.0 to 1.4.0 are built against CUDA 10.1.
 
 ## Qt
 Typically you will want to use the pre-built binaries, see below. Only in very rare cases (when you're e.g. building with a Visual Studio version unsupported by Qt) you need to [[build Qt from source|Qt build from source]].
@@ -107,6 +108,12 @@ Building this library requires several other libraries:
 - Start Steam, login or create account
 - In the "Library", there should be an entry "SteamVR" in the list on the left -> Install
 - You'll also require the [OpenVR SDK](https://github.com/ValveSoftware/openvr/releases) for the [VTK Build](Build-Instructions-VTK) and the open_iA build (see below).
+
+## onnx runtime
+* Optional* - only required if you want to build the AI module.
+
+- Download and extract an [onnx runtime release](https://github.com/microsoft/onnxruntime/releases) (**Note:** Currently, we recommend choosing the version with CUDA backend (packages with "gpu" in the name), since DirectML support seems limited to cutting-edge Windows versions.
+- Make sure that you use a matching CUDA and Visual Studio version (see [Which version of Visual Studio should I pick?](#which-visual-studio-version-should-i-pick) above).
 
 ## open\_iA
 * Clone from source (https://github.com/3dct/open_iA.git) into an arbitrary source directory open\_iA-src-dir, e.g. C:\Tools\open\_iA\src. Make sure that the full path you choose for vtk-src-dir (and vtk-bin-dir, below) is not too long, otherwise you might see errors regarding the command line for moc being to long (see also troubleshooting below).
