@@ -17,8 +17,12 @@ For these libraries, we usually try to support the latest versions. If those don
 open\_iA should compile fine under Visual Studio 2015, 2017 and 2019. Visual Studio 2015 is not actively used anymore and might therefore fail in compiling newer developments which start to use newer C++ (14, 17, 20, ...) features. The version of Visual Studio to choose is also very important to consider in case you want to use any module requiring CUDA (AstraReconstruction and AI, currently):
 
 - First, make sure to choose a version of Visual Studio supported by the CUDA toolkit version
-  you are using. For example, NVidia CUDA SDK 9.2 is only compatible with
-  [Visual Studio 2017 version 15.6.x](https://docs.microsoft.com/en-us/visualstudio/productinfo/installing-an-earlier-release-of-vs2017), but not with Visual Studio 2017 version 15.7.x or later!
+  you are using. For example, NVidia CUDA SDK 9.2 is only compatible with [Visual Studio 2017
+  version 15.6.x](https://docs.microsoft.com/en-us/visualstudio/productinfo/installing-an-earlier-release-of-vs2017),
+  but not with Visual Studio 2017 version 15.7.x or later! Unfortunately, there does not seem to be a
+  table listing the compatibility of CUDA SDKs and Visual Studio versions; the [NVIDIA support
+  pages](https://docs.nvidia.com/cuda/cuda-installation-guide-microsoft-windows/index.html)
+  only include information on the latest CUDA version.
 
 - In case you are thinking about building the **ASTRAReconstruction** module, consider that
   the official source code releases are tailored for Visual Studio 2017 and CUDA 9.0. You
