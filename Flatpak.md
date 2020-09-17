@@ -6,6 +6,12 @@ $ sudo flatpak install http://flatpak.3dct.at/openia.flatpakref
 ```
 `$` designates the shell prompt, do not enter this; additionally, on non-Ubuntu systems, you might have to use another way than `sudo` to gain administrator privileges, please again, refer to the user manual or community of your distribution!
 
-**Note:** This package does not include modules which rely on CUDA (i.e., the AI and ASTRA modules), since as far as we know there is no way to address CUDA devices from flatpak yet. If you need to run these modules on Linux, please refer to our [Build instructions](https://github.com/3dct/open_iA/wiki/Linux-Build) to build a version for your distribution.
+**Note:** The flatpak package does not include:
 
-Should you encounter any issues with our flatpak, please [submit an issue](https://github.com/3dct/open_iA/issues)!
+  - the AI and ASTRA modules (requires CUDA; as far as we know there is no way to address CUDA devices from flatpak yet)
+  - the DreamCaster module (requires OpenCL; not supported yet from within flatpak as far as we are aware)
+  - the VR module (since we didn't have a chance to test yet whether OpenVR hardware can be accessed from within the flatpak sandbox)
+
+If you need to run any of these modules on Linux, please refer to our [Build instructions](https://github.com/3dct/open_iA/wiki/Linux-Build) to build a version for your distribution.
+
+Should you encounter any issues, please [submit an issue](https://github.com/3dct/open_iA/issues)!
