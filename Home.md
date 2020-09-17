@@ -3,7 +3,7 @@ It is developed and maintained by the Computed Tomography Research Group at the 
 
 # Getting open\_iA
 
-We provide pre-built binaries for Windows and Linux on our [Release page](https://github.com/3dct/open_iA/releases).
+We provide pre-built binaries for Windows on our [Release page](https://github.com/3dct/open_iA/releases); for Linux we provide [a flatpak package](https://github.com/3dct/open_iA/wiki/Flatpak).
 
 The [[User Guide]] can get you started on the basic usage concepts.
 
