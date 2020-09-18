@@ -39,12 +39,13 @@ Here's a short tutorial on writing a simple open\_iA module.
     void iATestModuleInterface::Initialize()
     {
     	if (!m_mainWnd)    // if m_mainWnd is not set, we are running in command line mode
+    	{
     	    return;        // in that case, we do not do anything as we can not add a menu entry there
-    	QMenu * filtersMenu = m_mainWnd->filtersMenu();  // alternatively, you can use getToolsMenu() here if you want to add a tool
-    	QAction * actionTest = new QAction( m_mainWnd );
-    	actionTest->setText( QApplication::translate( "MainWindow", "Test", 0 ) );
-    	AddActionToMenuAlphabeticallySorted(filtersMenu,  actionTest, false );
+    	}
+    	QAction * actionTest = new QAction(tr("Test"), nullptr);
     	connect( actionTest, SIGNAL( triggered() ), this, SLOT( testAction() ) );
+    	// makeActionChildDependent(actionTest);   // uncomment this to enable action only if child window is open
+    	addToMenuSorted(m_mainWnd->toolsMenu(), actionTest);
     }
     
     void iATestModuleInterface::testAction()
