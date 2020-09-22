@@ -13,7 +13,7 @@ For starting module development, we have the following tutorials available at th
 
 ## API documentation
 
-We use doxygen for documenting the classes in the core library; see the [API documentation](https://git.3dct.at/api).
+We use doxygen for documenting the classes in the core library; see the [API documentation](https://api.3dct.at).
 
 ## Automated testing
 
