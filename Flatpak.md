@@ -12,6 +12,6 @@ $ sudo flatpak install https://flatpak.3dct.at/openia.flatpakref
   - the DreamCaster module (requires OpenCL; not supported yet from within flatpak as far as we are aware)
   - the VR module (since we didn't have a chance to test yet whether OpenVR hardware can be accessed from within the flatpak sandbox)
 
-If you need to run any of these modules on Linux, please refer to our [Build instructions](https://github.com/3dct/open_iA/wiki/Linux-Build) to build a version for your distribution.
+If you need to run any of these modules on Linux, you will need to build a version for your distribution. Please use [our superbuild](https://github.com/3dct/open_iA-superbuild), which is able to build these modules, or refer to our [Build instructions](https://github.com/3dct/open_iA/wiki/Linux-Build)!
 
 Should you encounter any issues, please [submit an issue](https://github.com/3dct/open_iA/issues)!
