@@ -1,5 +1,7 @@
 Here's a short tutorial on writing a simple open\_iA module.
 
+**Note:** The code shown here is written for work based on our current `develop` branch (see also our [[Branching Strategy]]), so if you get any errors while building (such as `addToMenuSorted not found`), make sure the open_iA source repository in your [Build environment](https://github.com/3dct/open_iA/wiki/Building-open_iA) is switched to this branch!
+
 1. Create a new folder in the `modules` subdirectory of the open\_iA source directory, with the name of your module. Here we will use the name "Test". Make sure that you create all the source files mentioned here in the source directory. For example Visual Studio will typically propose to store files in the binary directory if you have set up an out-of-source build environment, as recommended and as described in our [[Build Instructions|Building-open_iA]]. Note that CMake only detects source files in the source folder when run. Any source files in the binary folder are ignored, and since the project files are recreated, files in the binary folders will be removed from the project on running CMake, in case they were manually added to it before.
 2. In that new subdirectory, we need to create a few files:
   * `description.cmake`, a file with content like this:
