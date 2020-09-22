@@ -2,7 +2,7 @@ It is basically impossible to build a generic executable for any linux distribut
 
 Therefore, we provide a flatpak repository for the installation of open_iA under linux. Please see the user manual or community of your distribution on how to install flatpak itself; to install the open_iA flatpak package, enter:
 ```
-$ sudo flatpak install http://flatpak.3dct.at/openia.flatpakref
+$ sudo flatpak install https://flatpak.3dct.at/openia.flatpakref
 ```
 `$` designates the shell prompt, do not enter this; additionally, on non-Ubuntu systems, you might have to use another way than `sudo` to gain administrator privileges, please again, refer to the user manual or community of your distribution!
 
