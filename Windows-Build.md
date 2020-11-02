@@ -13,7 +13,8 @@ In contrast, this document provides detailed instructions on how to *manually* s
 
 For these libraries, we usually try to support the latest versions. If those don't work for you, check [[our compatibility list|Compatibility]]!
 
-### Which Visual Studio version should I pick?
+## Visual Studio
+### Which version should I pick?
 open\_iA should compile fine under Visual Studio 2015, 2017 and 2019. Visual Studio 2015 is not actively used anymore and might therefore fail in compiling newer developments which start to use newer C++ (14, 17, 20, ...) features. The version of Visual Studio to choose is also very important to consider in case you want to use any module requiring CUDA (AstraReconstruction and AI, currently):
 
 - First, make sure to choose a version of Visual Studio supported by the CUDA toolkit version
@@ -37,6 +38,10 @@ open\_iA should compile fine under Visual Studio 2015, 2017 and 2019. Visual Stu
 
 Long story short: If you want to build all modules, it is currently recommended to use
 Visual Studio 2017 with CUDA 10.1 (and onnx runtime 1.4.0)
+
+### Installation
+
+Make sure that the "Desktop Development with C++" workload is selected for installation.
 
 ## Qt
 Typically you will want to use the pre-built binaries, see below. Only in very rare cases (when you're e.g. building with a Visual Studio version unsupported by Qt) you need to [[build Qt from source|Qt build from source]].
