@@ -1,6 +1,4 @@
-It is basically impossible to build a generic executable for any linux distribution without a framework such as flatpak; nor is it feasible with our time budget to build a separate binary release package for all linux distributions currently in use out there.
-
-Therefore, we provide a flatpak repository for the installation of open_iA under linux. Please see the user manual or community of your distribution on how to install flatpak itself; to install the open_iA flatpak package, enter:
+For the installation of open_iA under linux we provide a flatpak repository. Please see the user manual or community of your distribution on how to install flatpak itself; to install the open_iA flatpak package, enter:
 ```
 $ sudo flatpak install https://flatpak.3dct.at/openia.flatpakref
 ```
@@ -13,5 +11,7 @@ $ sudo flatpak install https://flatpak.3dct.at/openia.flatpakref
   - the VR module (since we didn't have a chance to test yet whether OpenVR hardware can be accessed from within the flatpak sandbox)
 
 If you need to run any of these modules on Linux, you will need to build a version for your distribution. Please use [our superbuild](https://github.com/3dct/open_iA-superbuild), which is able to build these modules, or refer to our [Build instructions](https://github.com/3dct/open_iA/wiki/Linux-Build)!
+
+Flatpak is our compromise solution, as it is basically impossible to build a generic executable for any linux distribution without it; nor is it feasible with our time budget to build a separate binary release package for all linux distributions currently in use out there. 
 
 Should you encounter any issues, please [submit an issue](https://github.com/3dct/open_iA/issues)!
