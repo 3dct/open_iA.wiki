@@ -21,6 +21,10 @@ In that case please switch to one of the library versions listed here.
 * OpenVR SDK 1.9.15 - 1.12.5
 
 
+## CPU requirements
+* AVX + SSE 4.2 extensions required in all builds >= 2019.12
+* SSE 4.1 extensions required in all builds
+
 # Information on old versions
 
 ## open_iA 2019.12
