@@ -16,13 +16,13 @@ Here's a short tutorial on writing a simple open\_iA module.
  * `iATestModuleInterface.h`, the header file of the module interface:
     ```
     #pragma once
-    #include "iAModuleInterface.h"
+    #include <iAGUIModuleInterface.h>
     
-    class iATestModuleInterface : public iAModuleInterface
+    class iATestModuleInterface : public iAGUIModuleInterface
     {
     	Q_OBJECT
     public:
-    	void Initialize();
+    	void Initialize() override;
     private slots:
     	void testAction();
     };
@@ -44,9 +44,9 @@ Here's a short tutorial on writing a simple open\_iA module.
     	{
     	    return;        // in that case, we do not do anything as we can not add a menu entry there
     	}
-    	QAction * actionTest = new QAction(tr("Test"), nullptr);
-    	connect( actionTest, SIGNAL( triggered() ), this, SLOT( testAction() ) );
-    	// makeActionChildDependent(actionTest);   // uncomment this to enable action only if child window is open
+	QAction * actionTest = new QAction(tr("Test"), m_mainWnd);
+	connect(actionTest, &QAction::triggered, this, &iATestModuleInterface::testAction);
+    	// m_mainWnd->makeActionChildDependent(actionTest);   // uncomment this to enable action only if child window is open
     	addToMenuSorted(m_mainWnd->toolsMenu(), actionTest);
     }
     
@@ -55,7 +55,7 @@ Here's a short tutorial on writing a simple open\_iA module.
     	QMessageBox::information(m_mainWnd, "Test Module", "This is the Test Module!");
     }
     ```
-    The `Initialize` method is called when the plugin gets loaded (which happens when the program starts). This is thus the main initialization method of the module. Typically, modules do one of two things here: They register filters, or they create one or more menu entries. In short, everything needed to make the functionality of the module available in the GUI needs to be done here.  Note that the module can also be initialized from the command line. In this case, the m_mainWnd member variable is a null pointer; in that case, no graphical user interface is available. In our simple test module here, we only want to do something if the module is loaded from the graphical user interface; in that case we want to add a menu entry called "Test" to the filters menu, retrieved via the reference to the Main Window, given by the `m_mainWnd` variable, which is inherited from the `ModuleInterface` class. By specifying `false` in the third parameter to  `AddActionToMenuAlphabeticallySorted` we say that the menu entry should not depend on the availability of an open file (if you say true here, the menu entry will only be enabled if a file is open). The added menu entry is linked to the method `testAction` via the call to the `connect` method (inherited from `QObject`). In the `testAction` we just open a simple information message box.
+    The `Initialize` method is called when the plugin gets loaded (which happens when the program starts). This is thus the main initialization method of the module. Typically, modules do one of two things here: They register filters, or they create one or more menu entries. In short, everything needed to make the functionality of the module available in the GUI needs to be done here.  Note that the module can also be initialized from the command line. In this case, the `m_mainWnd` member variable is not set (`nullptr`); in that case, no graphical user interface is available. In our simple test module here, we only want to do something if the module is loaded from the graphical user interface; in that case we want to add a menu entry called "Test" to the filters menu, retrieved via the reference to the Main Window, given by the `m_mainWnd` variable, which is inherited from the `iAGUIModuleInterface` class. The menu entry is not depending on the availability of an open file; if you want to make the menu entry only be enabled if a file is open, then uncomment the call to `m_mainWnd->makeActionChildDependent`. The added menu entry is linked to the method `testAction` via the call to the `connect` method (inherited from `QObject`). In the `testAction` we just open a simple information message box.
 
 3. With these files created, open CMake, and configure open\_iA again. When it finished, you will see a new option pop up: `Module_Test`
 4. Check this option and "Generate"
@@ -68,7 +68,7 @@ As a side note, the following files are optionally also considered in our CMake 
   * `Dependencies.cmake` - specifies dependencies of the module - we don't need it as we don't have any dependencies. You can add dependencies to libraries such as the CUDA library later, should the need arise. See other modules for how to specify dependencies, e.g. the [[ASTRAReconstruction module|https://github.com/3dct/open_iA/blob/develop/modules/AstraReconstruction/Dependencies.cmake]] with references to the ASTRA toolbox and CUDA.
   * `enabled.cmake` - executed by CMake if the module is enabled by the user. Can contain scripts for adding test cases for this module, or some other operations that need to be executed in the Configure step when this module is enabled.
   * `precompile.cmake` - a list of header files that should be included in the precompiled header if this option is enabled (openiA_PRECOMPILE). See the [[precompile.cmake in the 4DCT module|https://github.com/3dct/open_iA/blob/develop/modules/4DCT/precompile.cmake]]  as an example
-  * Additional *.cpp, *.h, *.ui and *.qrc files are also automatically added to the build by our CMake scripts. Just make sure to execute CMake Configure/Generate after you have added them!
+  * Additional *.cpp, *.h, *.ui and *.qrc files are also automatically added to the build by our CMake scripts. Just make sure to execute CMake Configure/Generate after you have added them! If you include a *.qrc resource file, you have to initialize it by calling the `Q_INIT_RESOURCE` macro; see e.g. the `Initialize` method in the [[FeatureScout module interface|https://github.com/3dct/open_iA/blob/develop/modules/FeatureScout/iAFeatureScoutModuleInterface.cpp]]
 
 Of course, this module does not yet do much.
 The simplest thing a module can do is to add an image processing filter to open\_iA. This is what we will explore in the next section: [[Developing a filter module]].
