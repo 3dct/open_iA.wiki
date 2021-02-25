@@ -2,7 +2,7 @@ Here's a guide for how to implement an image processing filter inside an open\_i
 
 Start by creating a new module, or choosing an existing module to extend. You can find more information on creating a new module in our other tutorial on [[Developing a simple module]].
 
-For the remainder of the tutorial here we assume a new module named `Derivative`. Inside the module folder, create a class deriving from `iAFilter`:
+For the remainder of the tutorial here we assume a new module named `Derivative`, with a description.cmake file as described in the previous tutorial. Inside the module folder, create a class deriving from `iAFilter`:
 
 iADerivativeFilter.h:
 ```
