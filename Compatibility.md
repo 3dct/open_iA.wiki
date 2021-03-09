@@ -7,18 +7,18 @@ In that case please switch to one of the library versions listed here.
 
 # Currently Supported Build Tools
 * Visual Studio 2015-2019
-* g++ 4.8.x - 9.x
+* g++ 4.8.x - 10.x
 * clang 6.x - 10.x
-* CMake 3.14 - 3.18.x
+* CMake 3.14 - 3.19.x
 
 # Currently accepted versions of libraries
-* CUDA 8.0 - 10.x (10.2 currently)
-* ITK 4.10.0 - 5.1.1
+* CUDA 8.0 - 11.x (10.2 currently)
+* ITK 4.10.0 - 5.2.x (5.2 tested with RC2)
 * VTK 8.0.0 - 9.0.1
-* Qt 5.9.0 - 5.15.1
-* Eigen 3.2.10 - 3.3.7
+* Qt 5.9.0 - 6.1.0
+* Eigen 3.2.10 - 3.3.9
 * HDF5 1.10.x - 1.12.x
-* OpenVR SDK 1.9.15 - 1.12.5
+* OpenVR SDK 1.9.15 - 1.16.8
 
 
 ## CPU requirements
