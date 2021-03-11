@@ -69,8 +69,8 @@ In the cpp file, includes should be sorted from application-specific to the most
   * STL & system/platform-specific includes
 The .clang-format file will enforce this kind of ordering.
 
-# C++ 11/...
-open_iA requires a compiler capable of at least C++ 11, so feel free to use its features. For the moment, you should not use newer (C++ 14 / C++ 17 / C++ 20 /...) features, to maintain backwards compatibility.
+# C++ Standard
+open_iA requires a compiler capable of at least C++ 11, so feel free to use its features. We strive for C++ 17 support; for the moment, you should not use features only available there, to maintain backwards compatibility.
 Especially recommended is the usage of the `override` keyword to mark methods that override a virtual method from a base class, as this can help prevent subtle bugs which otherwise might be quite hard to find.
 
 # Include Guards / Pragma Once
@@ -84,10 +84,10 @@ See e.g. [this stackoverflow question](https://stackoverflow.com/questions/14527
 Enable by marking openiA_PRECOMPILE in CMake. This will enable precompiled headers (supported with CMake 3.16). However, in our experiments, it only slightly decreased the build time, but significantly increased the binary directory size.
 
 # Use QString
-Whenever possible, use the `QString` type within open_iA for strings. Only when calling external library code that requires `std::string` or `char *`, convert to these types. This avoids encoding errors, as QString works with an UTF-8 encoded string; `std::string` and `char *` both are encoding-agnostic, and if not carefully handled, this can lead to problems with special characters. For conversion of a `QString` to a `std::string` or `char *` used in a system library for accessing files, use the method `getLocalEncodingFileName` from `core/src/io/iAFileUtils.h`.
+Whenever possible, use the `QString` type within open_iA for strings. Only when calling external library code that requires `std::string` or `char *`, convert to these types. This avoids encoding errors, as QString works with an UTF-8 encoded string; `std::string` and `char *` both are encoding-agnostic, and if not carefully handled, this can lead to problems with special characters. For conversion of a `QString` to a `std::string` or `char *` used in a system library for accessing files, use the method `getLocalEncodingFileName` from `libs/base/iAFileUtils.h`.
 
 # ITK vs. VTK image types
-Rule of Thumb: Use ITK images whenever possible (rationale: I/O is much faster, more processing filters available). Only when you need to show an image, convert it to vtkImageData using an iAConnector.
+Rule of Thumb: Use ITK images whenever possible (rationale: I/O is faster, and more processing filters are available). Only when you need to show an image, convert it to vtkImageData using an iAConnector.
 Use helper methods in `iAITKIO.h` and `iATypedCallHelper.h` to make filters applicable for multiple different image types.
 
 # Qt signals/slots
@@ -135,7 +135,7 @@ Things to look out for in the code; recommendations what to do when encountering
   - *Recommendation:*
     - open_iA is written in c++, not c - c++ allows declaration of variables nearly anywhere
     - Declare variables as late as possible (ideally where you can usefully initialize them)
-    - Also prefer declaring variable inside of loop! performance gain of declaring outside is negligible
+    - Also, prefer declaring variable inside of loop! The performance gain of declaring outside is negligible
     (https://stackoverflow.com/questions/7959573/declaring-variables-inside-loops-good-practice-or-bad-practice)
 - Methods that have one or more boolean parameter that switches between large parts of execution flows in the methods	
   - *Recommendation:* See if they can be refactored, e.g. split up into multiple methods
