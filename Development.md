@@ -3,7 +3,7 @@ Here you can find info on some aspects of developing in the open\_iA framework.
 ## How to start contributing to open\_iA development
 
 The easiest way to start developing with open\_iA is to write your own module.
-First, make sure you have a [[working build environment set up for open_iA|Building open_iA]].
+First, make sure you have a [[working build environment set up for open\_iA|Building open_iA]].
 
 It might also help to familiarize yourself with our [[Coding Guidelines]] and our [[Branching Strategy]].
 
@@ -19,4 +19,13 @@ We use doxygen for documenting the classes in the core library; see the [API doc
 
 We are in the process of setting up automated GUI / command line tests.
 These are specified inside the CMakeLists.txt files inside `IF(BUILD_TESTING)` blocks. Check for example `modules/Intensity/CMakeLists.txt`.
-Command line filter tests should create their output in bin-folder/Testing/Temporary in .mhd/.raw format, then it will be automatically cleaned up (see test/Nightly_Run.(bat|sh)).
+Command line filter tests should create their output in bin-folder/Testing/Temporary in .mhd/.raw format, then it will be automatically cleaned up (see test/Nightly\_Run.(bat|sh)).
+
+## Code structure
+
+At the core of open\_iA are several libraries providing basic functionality:
+![open\_iA library details](images/dev-lib-structure-detail.png)
+
+As noted above, open\_iA can be extended through modules; these modules build
+upon the functionality provided by the core libraries:
+![open\_iA library details](images/dev-lib-structure.png)
