@@ -23,9 +23,10 @@ Command line filter tests should create their output in bin-folder/Testing/Tempo
 
 ## Code structure
 
-At the core of open\_iA are several libraries providing basic functionality:
+At the core of open\_iA are several libraries providing basic functionality (located in the `libs` subfolder):
 ![open\_iA library details](images/dev-lib-structure-detail.png)
 
-As noted above, open\_iA can be extended through modules; these modules build
-upon the functionality provided by the core libraries:
+As noted above, open\_iA can be extended through modules; these modules (located in the `modules` subfolder),
+as well as the graphical user interface executable (in the `gui` subfolder) and the command line executable
+(in the `cmd` subfolder) build upon the functionality provided by the core libraries:
 ![open\_iA library details](images/dev-lib-structure.png)
