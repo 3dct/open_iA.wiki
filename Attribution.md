@@ -18,7 +18,11 @@ open\_iA includes:
 * a few modified source files from the ITK library (released under the Apache-2.0 License)
 * a few modified source files from the VTK library (released under a BSD 3-clause "New" or "Revised" License)
 * references to CUDA and cuDNN runtimes from NVIDA; as per the requirement of NVIDIA's Software License Agreement, we therefore state that "This software contains source code provided by NVIDIA Corporation.".
-* color maps from the [matplotlib library](https://github.com/BIDS/colormap), released under the CC0 license / public domain.
+* color maps from:
+    * the ["jet" color palette created by inkscape contributor inductiveload](https://bugs.launchpad.net/inkscape/+bug/236508).
+    * the [Google "Turbo" Rainbow color map](https://gist.github.com/mikhailov-work/6a308c20e494d9e0ccc29036b28faa7a) released under the Apache-2.0 license.
+    * the [matplotlib library](https://github.com/BIDS/colormap), released under the CC0 license / public domain.
+    * [ColorBrewer2](https://colorbrewer2.org), released under the Apache-2.0 license.
 
 open_iA itself is licensed under the GNU GPL license v3.
 
