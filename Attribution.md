@@ -23,6 +23,7 @@ open\_iA includes:
     * the [Google "Turbo" Rainbow color map](https://gist.github.com/mikhailov-work/6a308c20e494d9e0ccc29036b28faa7a) released under the Apache-2.0 license.
     * the [matplotlib library](https://github.com/BIDS/colormap), released under the CC0 license / public domain.
     * [ColorBrewer2](https://colorbrewer2.org), released under the Apache-2.0 license.
+    * [Kenneth Moreland's Color Map Advice page](http://www.kennethmoreland.com/color-advice/), with maps released under the CC0 license / public domain.
 
 open_iA itself is licensed under the GNU GPL license v3.
 
