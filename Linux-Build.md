@@ -70,23 +70,24 @@ See [[Build Instructions ITK]].
 *Optional* - required if you want to be able to read arbitrary HDF5 files (open\_iA >= 2017.11).
 * Go to the [HDF5 group download page](https://portal.hdfgroup.org/display/support/Downloads), click on the latest 1.10.x release there in the "Looking for a specific release?" section (e.g. 1.10.4), there download respective CMake source bundle (e.g. CMake-hdf5-1.10.4.tar.gz).
 * Extract the archive.
-* Uncomment two lines in HDF5options.cmake; change
+* Change the options to build static libraries. For that, you need to uncomment one line in HDF5options.cmake; change
 
     `#set (ADD_BUILD_OPTIONS "${ADD_BUILD_OPTIONS} -DBUILD_SHARED_LIBS:BOOL=OFF")`
 
   to 
 
     `set (ADD_BUILD_OPTIONS "${ADD_BUILD_OPTIONS} -DBUILD_SHARED_LIBS:BOOL=OFF")`
+  **Note that for versions prior to 2018.12, HDF5 was linked dynamically; if you are building such an old version, you should not uncomment the `SHARED_LIBS` line.**
 
-  as well as
+* In some previous versions, you could also disable the testing build, by changing
 
     `#set(ADD_BUILD_OPTIONS "${ADD_BUILD_OPTIONS} -DBUILD_TESTING:BOOL=OFF")`
 
   to
 
     `set(ADD_BUILD_OPTIONS "${ADD_BUILD_OPTIONS} -DBUILD_TESTING:BOOL=OFF")`
+ **In recent 1.10.x versions, this leads to an unsuccessful build, however; so best leave the line commented out.**
 
-    Note that for versions prior to 2018.12, HDF5 was linked dynamically; if you are building such an old version, you should not uncomment the `SHARED_LIBS` line.
 * Execute `build-unix.sh` to build
 * For more information, see the [CMake build instructions](https://portal.hdfgroup.org/display/support/Building+HDF5+with+CMake) of the HDF5 group
 * After the build has finished, run the created file "HDF5-1.10.x-Linux.sh"
