@@ -77,6 +77,7 @@ See [[Build Instructions ITK]].
   to 
 
     `set (ADD_BUILD_OPTIONS "${ADD_BUILD_OPTIONS} -DBUILD_SHARED_LIBS:BOOL=OFF")`
+
   **Note that for versions prior to 2018.12, HDF5 was linked dynamically; if you are building such an old version, you should not uncomment the `SHARED_LIBS` line.**
 
 * In some previous versions, you could also disable the testing build, by changing
@@ -86,7 +87,8 @@ See [[Build Instructions ITK]].
   to
 
     `set(ADD_BUILD_OPTIONS "${ADD_BUILD_OPTIONS} -DBUILD_TESTING:BOOL=OFF")`
- **In recent 1.10.x versions, this leads to an unsuccessful build, however; so best leave the line commented out.**
+
+  **In recent 1.10.x versions, this leads to an unsuccessful build, however; so best leave the line commented out.**
 
 * Execute `build-unix.sh` to build
 * For more information, see the [CMake build instructions](https://portal.hdfgroup.org/display/support/Building+HDF5+with+CMake) of the HDF5 group
