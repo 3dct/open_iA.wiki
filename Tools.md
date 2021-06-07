@@ -13,7 +13,7 @@ By default, these tools (implemented in modules) are shipped with open_iA:
 * [[Multi-Modal Transfer Functions]] - defining transfer functions and weightings for blending two to three modalities
 * [[PorosityAnalyzer]] - analyze parameter and result space of porosity computation pipelines.
 * [[AI]] - allows execution of ONNX networks using ONNX runtime
-* [[Triple Histogram]] - allows comparision of different using Histogram transfer functions 
+* [[Triple Histogram Transfer Function]] - allows comparision of different using Histogram transfer functions 
 
 Test datasets for most of these tools are included in our [test datasets](https://github.com/3dct/open_iA/releases/download/2020.09/open_iA-TestDatasets-2020.09.zip).
 You can extend open_iA by [developing your own modules](Development).
