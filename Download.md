@@ -1,3 +1,3 @@
 - For Windows, we provide pre-built binaries on our [Release page](https://github.com/3dct/open_iA/releases)
 - For Linux we provide [a flatpak package](https://github.com/3dct/open_iA/wiki/Flatpak).
-- We also provide [Test Datasets](https://github.com/3dct/open_iA/releases/download/2019.07/open_iA-TestDatasets-2019.07.zip) for the different [Tools](Tools).
+- We also provide [Test Datasets](https://github.com/3dct/open_iA/releases/download/2020.09/open_iA-TestDatasets-2020.09.zip) for the different [Tools](Tools).
