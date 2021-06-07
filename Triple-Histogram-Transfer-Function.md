@@ -1,1 +1,1 @@
-More details you find [[Multi Modal Transfer Functions]]
+More details you find under [[Multi Modal Transfer Functions]]
