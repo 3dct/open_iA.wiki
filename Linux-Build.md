@@ -1,6 +1,6 @@
 Up to [Build Environment](Building-open_iA).
 
-The easiest way to set up a working build environment for open_iA in an *automated fashion* is through [our superbuild](https://github.com/3dct/open_iA-superbuild). In contrast, this document provides detailed instructions on how to *manually* set up a build environment for open_iA on Ubuntu 18.04 / 18.10. For older versions of Ubuntu you might have to adapt the names of the packages to install, for other Linux distributions you might have to use completely different commands to install packages and the package names might also differ; please consult the manuals of the respective distribution!
+The easiest way to set up a working build environment for open_iA in an *automated fashion* is through [our superbuild](https://github.com/3dct/open_iA-superbuild). In contrast, this document provides detailed instructions on how to *manually* set up a build environment for open_iA on Ubuntu, for example on 20.04. For older versions of Ubuntu you might have to adapt the names of the packages to install, for other Linux distributions you might have to use completely different commands to install packages and the package names might also differ; please consult the manuals of the respective distribution!
 A leading `$` in code-formatted parts denotes commands to be executed on the shell (don't type the '$' character).
 
 # Prerequisites
@@ -58,7 +58,7 @@ See [[Build Instructions ITK]].
 
 ## eigen
 * **Optional**; only used in RandomWalker algorithm in Segmentation module, and optional there
-* Download the latest version from http://eigen.tuxfamily.org (e.g. 3.2.10 from http://bitbucket.org/eigen/eigen/get/3.2.10.tar.bz2) to `/workspace/`.
+* Download a suitable version from http://eigen.tuxfamily.org to `/workspace/`.
   **Note:** If using ITK >= 5.0.0, use a 3.3.x version of eigen; if you use ITK <= 4.13.x, use a 3.2.x eigen version
 * Open a command line in `/workspace`.
 * Extract: `$ tar xf 3.2.10.tar.bz2`
@@ -68,7 +68,7 @@ See [[Build Instructions ITK]].
 
 ## HDF5
 * **Optional**; required if you want to be able to read arbitrary HDF5 files (open\_iA >= 2017.11).
-* Go to the [HDF5 group download page](https://portal.hdfgroup.org/display/support/Downloads), click on the latest 1.10.x release there in the "Looking for a specific release?" section (e.g. 1.10.4), there download respective CMake source bundle (e.g. CMake-hdf5-1.10.4.tar.gz).
+* Go to the [HDF5 group download page](https://portal.hdfgroup.org/display/support/Downloads), click on the latest 1.10.x release there in the "Looking for a specific release?" section (e.g. 1.10.7), there download respective CMake source bundle (e.g. CMake-hdf5-1.10.7.tar.gz).
 * Extract the archive.
 * Change the options to build static libraries. For that, you need to uncomment one line in HDF5options.cmake; change
 
@@ -94,8 +94,8 @@ See [[Build Instructions ITK]].
 * For more information, see the [CMake build instructions](https://portal.hdfgroup.org/display/support/Building+HDF5+with+CMake) of the HDF5 group
 * After the build has finished, run the created file "HDF5-1.10.x-Linux.sh"
 * Choose a location of your choice as installation destination
-* If you want to shorten the path, only the content of the 1.10.x directory under HDF_Group/HDF5 is required, you can move it to a shorter path (e.g. /workspace/hdf5-1.10.4, such that you have the directories /workspace/hdf5-1.10.4/bin, /workspace/hdf5-1.10.4/lib, etc...)
-* In the open_iA build, specify HDF5_DIR as the share/cmake/hdf5 subdirectory of the install location, e.g. /workspace/hdf5-1.10.4/share/cmake/hdf5
+* If you want to shorten the path, only the content of the 1.10.x directory under HDF_Group/HDF5 is required, you can move it to a shorter path (e.g. /workspace/hdf5-1.10.7, such that you have the directories /workspace/hdf5-1.10.7/bin, /workspace/hdf5-1.10.7/lib, etc...)
+* In the open_iA build, specify HDF5_DIR as the share/cmake/hdf5 subdirectory of the install location, e.g. /workspace/hdf5-1.10.7/share/cmake/hdf5
 
 ## ASTRA Toolbox
 * **Optional**; required for the AstraReconstruction module (open_iA >= 2017.08)
@@ -103,10 +103,8 @@ See [[Build Instructions ITK]].
   * NVidia CUDA SDK (install from repositories, e.g. `$ sudo apt install nvidia-cuda-dev`, or download installer from https://developer.nvidia.com/cuda-downloads. **Note:** You will also have to make sure CUDA is set up properly, see e.g. http://docs.nvidia.com/cuda/cuda-installation-guide-linux/index.html)
   * Boost (install from repositories: `$ sudo apt install libboost-dev`)
   * Automake/Autoconf and libtool (install with `$ sudo apt install automake libtool`)
-* Download the latest version from http://astra-toolbox.com (e.g. 1.8, http://astra-toolbox.com/files/astra-1.8/astra-1.8.tar.bz2) to `/workspace/astra`, and open a command line there
-* Extract: `$ tar xf astra-1.8.tar.bz2`
-* `$ mv astra-1.8 src-1.8`
-* `$ rm astra-1.8.tar.bz2`
+* Download an archive of the latest version from https://github.com/astra-toolbox/astra-toolbox to `/workspace/astra`, and open a command line there
+* Extract archive
 * Follow the [build instructions for python on the ASTRA Toolbox homepage](http://www.astra-toolbox.com/docs/install.html#for-python). In the `configure` step, use the following command instead of the one shown there: `./configure --with-cuda=/usr/local/cuda[-8.0] --prefix=/workspace/astra[-versionsuffix]`
 
 ## Boost
@@ -183,4 +181,4 @@ In this case, set the `CUDA_HOST_COMPILER` to a lower version of your compiler, 
 We mostly build open_iA on Windows; there are some issues that occur on Linux but are not an issue on Windows. We do run daily builds on Linux, so at least in the `develop` branch there shouldn't be any such issues, but with other branchs, such issues might occur:
 * Wrong case in includes. e.g. `#include <qButton>`. Linux is case-sensitive regarding files, and thus requires `#include <QButton>`
 * Missing includes e.g. for `size_t` datatype. `size_t` requires `#include <cstddef>` under Linux.
-* Missing `typename` keyword. Visual Studio (< 2017 15.6) does some simpler template evaluation scheme and therefore does not require the `typename` keyword for dependent types (e.g. a typedef defined inside a class defined as template, such as if you declare `typedef itk::Image<T, 3> ImageType;` and then say somewhwere `ImageType::Pointer xyz;`. Under Linux (and Visual Studio >= 2017 15.6), you need to write `typename ImageType::Pointer`.
+* Missing `typename` keyword. Visual Studio (< 2017 15.6, and again for VS 2019 somehow) does some simpler template evaluation scheme and therefore does not require the `typename` keyword for dependent types (e.g. a typedef defined inside a class defined as template, such as if you declare `typedef itk::Image<T, 3> ImageType;` and then say somewhwere `ImageType::Pointer xyz;`. Under Linux, you need to write `typename ImageType::Pointer`.
