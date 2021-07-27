@@ -12,7 +12,7 @@ A leading `$` in code-formatted parts denotes commands to be executed on the she
 * OpenGL
 * OpenCL SDK
 * Qt, VTK, ITK (installation/build described below)
-* optional: ASTRA Toolbox, eigen, HDF5 (also described below), an IDE with CMake support such as QtCreator
+* optional: ASTRA Toolbox, boost, eigen, HDF5 (also described below), an IDE with CMake support such as QtCreator
 
 For the libraries below, we usually try to support the latest versions. If those don't work for you, check [[our list of supported operating systems, library versions and tools|Compatibility]]!
 
@@ -44,8 +44,8 @@ Install OpenGL and X11 Xt development library and headers: `$ sudo apt install l
 Required for some GPU-accelerated filters in ITK and open\_iA. See the [[Build Instructions OpenCL]].
 
 ## Qt
-We recommend to install the version included in the distribution's repository.
-* Install via `$ sudo apt install qtbase5-dev libqt5x11extras5-dev qttools5-dev qt5-default libxt-dev libqt5opengl5-dev libqt5svg5-dev libqt5charts5-dev`
+We recommend to install the version (of Qt 5 or Qt 6) included in the distribution's repository.
+* For Qt 5 for example, install via `$ sudo apt install qtbase5-dev libqt5x11extras5-dev qttools5-dev qt5-default libxt-dev libqt5opengl5-dev libqt5svg5-dev libqt5charts5-dev`
 
 If you want to build Qt yourself, see [[Qt build from source]] for our recommended build procedure.
 
@@ -57,7 +57,7 @@ See [[Build Instructions VTK]].
 See [[Build Instructions ITK]].
 
 ## eigen
-* Only used in RandomWalker module, and optional there
+* **Optional**; only used in RandomWalker algorithm in Segmentation module, and optional there
 * Download the latest version from http://eigen.tuxfamily.org (e.g. 3.2.10 from http://bitbucket.org/eigen/eigen/get/3.2.10.tar.bz2) to `/workspace/`.
   **Note:** If using ITK >= 5.0.0, use a 3.3.x version of eigen; if you use ITK <= 4.13.x, use a 3.2.x eigen version
 * Open a command line in `/workspace`.
@@ -67,7 +67,7 @@ See [[Build Instructions ITK]].
 * No build is required, eigen is a header-only library.
 
 ## HDF5
-*Optional* - required if you want to be able to read arbitrary HDF5 files (open\_iA >= 2017.11).
+* **Optional**; required if you want to be able to read arbitrary HDF5 files (open\_iA >= 2017.11).
 * Go to the [HDF5 group download page](https://portal.hdfgroup.org/display/support/Downloads), click on the latest 1.10.x release there in the "Looking for a specific release?" section (e.g. 1.10.4), there download respective CMake source bundle (e.g. CMake-hdf5-1.10.4.tar.gz).
 * Extract the archive.
 * Change the options to build static libraries. For that, you need to uncomment one line in HDF5options.cmake; change
@@ -98,16 +98,20 @@ See [[Build Instructions ITK]].
 * In the open_iA build, specify HDF5_DIR as the share/cmake/hdf5 subdirectory of the install location, e.g. /workspace/hdf5-1.10.4/share/cmake/hdf5
 
 ## ASTRA Toolbox
-* Only required for the AstraReconstruction module (open_iA >= 2017.08)
+* **Optional**; required for the AstraReconstruction module (open_iA >= 2017.08)
 * Building this library requires several other libraries:
   * NVidia CUDA SDK (install from repositories, e.g. `$ sudo apt install nvidia-cuda-dev`, or download installer from https://developer.nvidia.com/cuda-downloads. **Note:** You will also have to make sure CUDA is set up properly, see e.g. http://docs.nvidia.com/cuda/cuda-installation-guide-linux/index.html)
-  * Boost (install from repositories: `$ sudo apt install libboost1.58-dev`)
+  * Boost (install from repositories: `$ sudo apt install libboost-dev`)
   * Automake/Autoconf and libtool (install with `$ sudo apt install automake libtool`)
 * Download the latest version from http://astra-toolbox.com (e.g. 1.8, http://astra-toolbox.com/files/astra-1.8/astra-1.8.tar.bz2) to `/workspace/astra`, and open a command line there
 * Extract: `$ tar xf astra-1.8.tar.bz2`
 * `$ mv astra-1.8 src-1.8`
 * `$ rm astra-1.8.tar.bz2`
 * Follow the [build instructions for python on the ASTRA Toolbox homepage](http://www.astra-toolbox.com/docs/install.html#for-python). In the `configure` step, use the following command instead of the one shown there: `./configure --with-cuda=/usr/local/cuda[-8.0] --prefix=/workspace/astra[-versionsuffix]`
+
+## Boost
+* **Optional**; required for ASTRA Toolbox (see above, no version restrictions), as well as for VR module (needs to be boost >= 1.70 for open_iA >= 2021.07)
+* Typically included in distribution repositories, e.g. `$ sudo apt install libboost-dev`
 
 # Build open_iA
 * Create a folder for open_iA, e.g. `/workspace/open_iA`
