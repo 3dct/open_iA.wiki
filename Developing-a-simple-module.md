@@ -35,7 +35,8 @@ Here's a short tutorial on writing a simple open\_iA module.
     #include "iATestModuleInterface.h"
     
     #include "mainwindow.h"
-
+    
+    #include <QAction>
     #include <QMessageBox>
     
     void iATestModuleInterface::Initialize()
