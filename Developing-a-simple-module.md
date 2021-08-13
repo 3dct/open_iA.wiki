@@ -83,5 +83,8 @@ As a side note, the following files are optionally also considered in our CMake 
   * `precompile.cmake` - a list of header files that should be included in the precompiled header if this option is enabled (openiA_PRECOMPILE). See the [[precompile.cmake in the 4DCT module|https://github.com/3dct/open_iA/blob/develop/modules/4DCT/precompile.cmake]]  as an example
   * Additional *.cpp, *.h, *.ui and *.qrc files are also automatically added to the build by our CMake scripts. Just make sure to execute CMake Configure/Generate after you have added them! If you include a *.qrc resource file, you have to initialize it by calling the `Q_INIT_RESOURCE` macro; see e.g. the `Initialize` method in the [[FeatureScout module interface|https://github.com/3dct/open_iA/blob/develop/modules/FeatureScout/iAFeatureScoutModuleInterface.cpp]]
 
-Of course, this module does not yet do much.
-The simplest thing a module can do is to add an image processing filter to open\_iA. This is what we will explore in the next section: [[Developing a filter module]].
+Of course, this module does not yet do much; it only shows a message.
+
+The simplest useful thing a module can do is to add an image processing filter to open\_iA. This is what we will explore in the next section.
+
+Continue to [[Developing a filter module]].
