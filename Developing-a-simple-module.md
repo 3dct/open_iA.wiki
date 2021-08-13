@@ -45,8 +45,8 @@ Here's a short tutorial on writing a simple open\_iA module.
     	{
     	    return;        // in that case, we do not do anything as we can not add a menu entry there
     	}
-	QAction * actionTest = new QAction(tr("Test"), m_mainWnd);
-	connect(actionTest, &QAction::triggered, this, &iATestModuleInterface::testAction);
+    	QAction * actionTest = new QAction(tr("Test"), m_mainWnd);
+    	connect(actionTest, &QAction::triggered, this, &iATestModuleInterface::testAction);
     	// m_mainWnd->makeActionChildDependent(actionTest);   // uncomment this to enable action only if child window is open
     	addToMenuSorted(m_mainWnd->toolsMenu(), actionTest);
     }
