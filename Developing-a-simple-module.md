@@ -7,7 +7,7 @@ Here's a short tutorial on writing a simple open\_iA module.
   * `description.cmake`, a file with content like this:
 
     ```
-    SET( MODULE_DESCRIPTION
+    set(MODULE_DESCRIPTION
         "Test module description"
     )
     ```
