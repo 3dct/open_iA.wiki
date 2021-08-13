@@ -11,7 +11,15 @@ Here's a short tutorial on writing a simple open\_iA module.
         "Test module description"
     )
     ```
-    This file just specifies a description of the module.
+    This file specifies the description of the module, as shown in CMake when hovering over the according `Module_...` option.
+ * `Dependencies.cmake`, a file with content like this:
+    ```
+    set(DEPENDENCIES_LIBRARIES
+    	iA::guibase
+    )
+    ```
+    This file describes any compilation dependencies of the module, i.e. which libraries and headers it dependes on. In the example above, the module it depends on the guibase library, a core library from the open_iA framework, which provides access to basic GUI functionality.
+    **Note:** For a list of potential core libraries to depend on, see the "libs" subfolder; "iA:guibase" is an ALIAS for the "iAguibase" library created from the "guibase" subfolder. Only a recent `develop` branch currently supports the `iA::guibase` notation; when building older versions, use `iAguibase`; in even older versions (<= 2020.09), guibase was assumed as automatic dependency, the file Dependencies.cmake had slightly different configuration settings and was optional. Through this file, you can also add dependencies to libraries such as the CUDA library later, should the need arise. See other modules for how to specify dependencies, e.g. the [[ASTRAReconstruction module|https://github.com/3dct/open_iA/blob/develop/modules/AstraReconstruction/Dependencies.cmake]] with references to the ASTRA toolbox and CUDA.
 
  * `iATestModuleInterface.h`, the header file of the module interface:
     ```
@@ -66,7 +74,6 @@ Here's a short tutorial on writing a simple open\_iA module.
 Congratulations, you have just finished your first open\_iA module!
 
 As a side note, the following files are optionally also considered in our CMake build system:
-  * `Dependencies.cmake` - specifies dependencies of the module - we don't need it as we don't have any dependencies. You can add dependencies to libraries such as the CUDA library later, should the need arise. See other modules for how to specify dependencies, e.g. the [[ASTRAReconstruction module|https://github.com/3dct/open_iA/blob/develop/modules/AstraReconstruction/Dependencies.cmake]] with references to the ASTRA toolbox and CUDA.
   * `enabled.cmake` - executed by CMake if the module is enabled by the user. Can contain scripts for adding test cases for this module, or some other operations that need to be executed in the Configure step when this module is enabled.
   * `precompile.cmake` - a list of header files that should be included in the precompiled header if this option is enabled (openiA_PRECOMPILE). See the [[precompile.cmake in the 4DCT module|https://github.com/3dct/open_iA/blob/develop/modules/4DCT/precompile.cmake]]  as an example
   * Additional *.cpp, *.h, *.ui and *.qrc files are also automatically added to the build by our CMake scripts. Just make sure to execute CMake Configure/Generate after you have added them! If you include a *.qrc resource file, you have to initialize it by calling the `Q_INIT_RESOURCE` macro; see e.g. the `Initialize` method in the [[FeatureScout module interface|https://github.com/3dct/open_iA/blob/develop/modules/FeatureScout/iAFeatureScoutModuleInterface.cpp]]
