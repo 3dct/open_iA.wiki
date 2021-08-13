@@ -8,7 +8,7 @@ set(DEPENDENCIES_LIBRARIES
 	iA::base
 )
 ```
-Note how here we are declaring a dependency on `iA::base` library instead of `iA::guibase`, as in [the previous tutorial](https://github.com/3dct/open_iA/wiki/Developing-a-simple-module), as in this case, we require no access to graphical user interface stuff. See the [code structure overview](https://github.com/3dct/open_iA/wiki/Development#code-structure) for some information on which core libraries contain what functionality.
+Note how here we are declaring a dependency on `iA::base` library (instead of `iA::guibase` as in [the previous tutorial](https://github.com/3dct/open_iA/wiki/Developing-a-simple-module)); this is because for a filter, we require no access to graphical user interface stuff. See the [code structure overview](https://github.com/3dct/open_iA/wiki/Development#code-structure) for some information on which core libraries contain what functionality.
 
 Then, also inside the module folder, create a class deriving from `iAFilter`:
 
