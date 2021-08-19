@@ -1,4 +1,4 @@
-See also the [.clang-format](https://github.com/3dct/open_iA/blob/master/.clang-format) file embedded in the source code; this codifies some of the rules laid out here.
+See also the [.clang-format](https://github.com/3dct/open_iA/blob/master/.clang-format) file embedded in the source code; this codifies some of the rules laid out here; note that the .clang-format file still probably needs some refinement to fully fit our expectations, and therefore does not reflect exactly the style that is currently applied to the source files.
 
 # Code Format
 - Preprocessor defines should be all upper case, e.g. `MY_PREPROCESSOR_DEFINE`. Avoid them though if possible (and use constants/methods/... instead).
@@ -7,6 +7,8 @@ See also the [.clang-format](https://github.com/3dct/open_iA/blob/master/.clang-
 - Variable names start with a lower case letter, e.g. `myVariableValue`
 - Method names start with a lower case letter, e.g. myMethod
 - Classes in open_iA need to start with the prefix "iA".
+- Usually, member variables are prefixed with `m_`.
+- Getter/Setter methods are using the Qt style, i.e. `setFoo(FooType newFoo)` / `FooType foo()`, not `SetFoo(FooType newFoo)` / `FooType GetFoo()`.
 - Place the opening brace on the line after the thing you're starting; example:
 ```
 class iATest
