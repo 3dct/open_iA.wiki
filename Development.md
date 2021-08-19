@@ -13,7 +13,7 @@ For starting module development, we have the following tutorials available at th
 
 ## API documentation
 
-We use doxygen for documenting the classes in the core libraries (residing in the subfolders of [the libs folder](https://github.com/3dct/open_iA/tree/develop/libs)) as well as the include-only stuff (in the [Toolkit folder](https://github.com/3dct/open_iA/tree/develop/Toolkit); see the [API documentation](https://api.3dct.at).
+We use doxygen for documenting the classes; we provide an API documentation of code in the core libraries (residing in the subfolders of [the libs folder](https://github.com/3dct/open_iA/tree/develop/libs)) as well as the include-only stuff (in the [Toolkit folder](https://github.com/3dct/open_iA/tree/develop/Toolkit)) in our [API documentation](https://api.3dct.at).
 
 ## Automated testing
 
