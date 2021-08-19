@@ -17,9 +17,15 @@ We use doxygen for documenting the classes; we provide an API documentation of c
 
 ## Automated testing
 
-We are in the process of setting up automated GUI / command line tests.
-These are specified inside the CMakeLists.txt files inside `IF(BUILD_TESTING)` blocks. Check for example `modules/Intensity/CMakeLists.txt`.
-Command line filter tests should create their output in bin-folder/Testing/Temporary in .mhd/.raw format, then it will be automatically cleaned up (see test/Nightly\_Run.(bat|sh)).
+We are still in the process of setting up more automated testing:
+
+- We use unit tests to ensure the workings of some of our basic helper classes, see the [CMakeLists.txt in the `test` folder](https://github.com/3dct/open_iA/blob/develop/test/CMakeLists.txt).
+
+- A simple GUI test for whether open\_iA can open a file without crashing is specified in the [CMakeLists.txt in the `gui` folder](https://github.com/3dct/open_iA/blob/develop/gui/CMakeLists.txt#L45-L54).
+
+- For testing specific filters, we have set up a few tests via command line, see the `if (openiA_TESTING_ENABLED)` block in [`modules/CommonImageFilters/enabled.cmake`](https://github.com/3dct/open_iA/blob/develop/modules/CommonImageFilters/enabled.cmake#L1-L8).
+
+We are always looking to extend our automated tests, this is a great way to learn open\_iA's structure!
 
 ## Code structure
 
