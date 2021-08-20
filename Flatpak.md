@@ -14,4 +14,7 @@ If you need to run any of these modules on Linux, you will need to build a versi
 
 Flatpak is our compromise solution, as it is basically impossible to build a generic executable for any linux distribution without it; nor is it feasible with our time budget to build a separate binary release package for all linux distributions currently in use out there. 
 
-Should you encounter any issues, please [submit an issue](https://github.com/3dct/open_iA/issues)!
+Known Issues:
+- Due to currently unknown reasons, sometimes an error 503 happens when the flatpak installer is pulling the required data from our servers. The simple workaround is to re-run the install command, it will resume downloading where the previous run was aborted!
+
+Should you encounter any other issues, please [submit an issue](https://github.com/3dct/open_iA/issues)!
