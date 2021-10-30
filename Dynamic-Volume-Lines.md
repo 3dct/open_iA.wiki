@@ -10,6 +10,6 @@ https://youtu.be/rRLddk65Q68
 **Publication:** Johannes Weissenböck, Bernhard Fröhler, Eduard Gröller, Johann Kastner, and Christoph Heinzl: "Dynamic
 volume lines: Visual comparison of 3D volumes through space-filling curves", IEEE Transactions on Visualization and Computer Graphics, Vol. 25, No. 1, Jan. 2019, doi: [10.1109/TVCG.2018.2864510](https://doi.org/10.1109/TVCG.2018.2864510).
 
-See also the [DynamicVolumeLines module code](https://github.com/3dct/open_iA/tree/master/modules/DynamicVolumeLines).
+See also the [DynamicVolumeLines module code](https://github.com/3dct/open_iA/tree/main/modules/DynamicVolumeLines).
 
 Back to [Tools](Tools).

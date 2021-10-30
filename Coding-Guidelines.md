@@ -1,4 +1,4 @@
-See also the [.clang-format](https://github.com/3dct/open_iA/blob/master/.clang-format) file embedded in the source code; this codifies some of the rules laid out here; note that the .clang-format file still probably needs some refinement to fully fit our expectations, and therefore does not reflect exactly the style that is currently applied to the source files.
+See also the [.clang-format](https://github.com/3dct/open_iA/blob/main/.clang-format) file embedded in the source code; this codifies some of the rules laid out here; note that the .clang-format file still probably needs some refinement to fully fit our expectations, and therefore does not reflect exactly the style that is currently applied to the source files.
 
 # Code Format
 - Preprocessor defines should be all upper case, e.g. `MY_PREPROCESSOR_DEFINE`. Avoid them though if possible (and use constants/methods/... instead).

@@ -4,6 +4,6 @@ FeatureAnalyzer is generalization of the previously introduced [[PorosityAnalyze
 
 **Publication:** M. Schiwarth, J. Weissenböck, B. Plank, B. Fröhler, C. Heinzl, and J. Kastner, Visual analysis of void and reinforcement characteristics in x-ray computed tomography dataset series of fiber-reinforced polymers, 13th International Conference on Textile Composites (TexComp-13), Milan, Italy, Sep. 2018. doi: [10.1088/1757-899X/406/1/012014](https://doi.org/10.1088/1757-899X/406/1/012014).
 
-See also the [FeatureAnalyzer module code](https://github.com/3dct/open_iA/tree/master/modules/PorosityAnalyser).
+See also the [FeatureAnalyzer module code](https://github.com/3dct/open_iA/tree/main/modules/PorosityAnalyser).
 
 Back to [Tools](Tools).

@@ -9,7 +9,7 @@ The [[User Guide]] can get you started on the basic usage concepts.
 
 # Development and Contributing
 
-See also the [CONTRIBUTING.md](https://github.com/3dct/open_iA/blob/master/CONTRIBUTING.md) in the repository.
+See also the [CONTRIBUTING.md](https://github.com/3dct/open_iA/blob/main/CONTRIBUTING.md) in the repository.
 open\_iA is intended as a framework for research prototypes and tools. In our [[Development]] section we have gathered information on how you can start writing your own extensions for usage from within open\_iA.
 
 We also highly welcome improvements to the core libraries, ideally in the form of pull requests (see the [excellent github documentation on working with pull requests](https://help.github.com/articles/using-pull-requests/) in case you have never worked with these).

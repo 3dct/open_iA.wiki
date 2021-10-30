@@ -11,6 +11,6 @@ Johannes Weissenböck, Artem Amirkhanov, Eduard Gröller, Johannes Kastner, Chri
 Further information:
 https://www.cg.tuwien.ac.at/research/publications/2016/Groeller_2016_P6/
 
-See also the info on the [[FeatureAnalyzer]] module and the [PorosityAnalyser module code](https://github.com/3dct/open_iA/tree/master/modules/PorosityAnalyser).
+See also the info on the [[FeatureAnalyzer]] module and the [PorosityAnalyser module code](https://github.com/3dct/open_iA/tree/main/modules/PorosityAnalyser).
 
 Back to [Tools](Tools).

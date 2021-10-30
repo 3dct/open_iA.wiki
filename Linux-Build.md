@@ -114,8 +114,8 @@ See [[Build Instructions ITK]].
 # Build open_iA
 * Create a folder for open_iA, e.g. `/workspace/open_iA`
 * Open a terminal window in that folder
-* Clone the open_iA project into the src subfolder: `$ git clone https://github.com/3dct/open_iA.git src`
-* You will have to decide which version you want to build. In case you want to build the latest stable release, then you can stay on the default branch (master). In case you want to build the latest development version (potentially containing some new features and/or bugfixes, but potentially also less stable than master), you can check out the `develop` branch: `git checkout develop`
+* Clone the open\_iA project into the src subfolder: `$ git clone https://github.com/3dct/open_iA.git src`
+* You will have to decide which version you want to build. In case you want to build the latest stable release, then you can stay on the default branch (main). In case you want to build the latest development version (potentially containing some new features and/or bugfixes, but potentially also less stable than main), you can check out the `develop` branch: `git checkout develop`
 * Open CMake GUI and set:
   * Source: `/workspace/open_iA/src`
   * Binaries: `/workspace/open_iA/bin`
