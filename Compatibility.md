@@ -1,5 +1,5 @@
-**Note:** Since open_iA 2020.01, we report information on the build environment via "Help"->"Build information".
-This page lists the versions of libraries and tools we used to build older open_iA releases.
+**Note:** Since open\_iA 2020.01, we report information on the build environment via "Help"->"Build information".
+This page lists the versions of libraries and tools we used to build older open\_iA releases.
 
 It also lists the build tool and library versions that the current develop branch is compatible with.
 Other versions might work, it is however possible that you encounter build problems.
@@ -27,7 +27,7 @@ In that case please switch to one of the library versions listed here.
 
 # Information on old versions
 
-## open_iA 2019.12
+## open\_iA 2019.12
 
 The [released installers](https://github.com/3dct/open_iA/releases/tag/2019.12) were built with:
 - All released versions: ITK 5.0.1, Astra Toolbox 1.9.9 (git revision 06322245 (built with boost 1.72.0 on Windows / boost 1.58 on Linux Mint), Qt 5.14.0, CMake 3.16.2, HDF5 1.10.6 on Windows / 1.10.5 on Linux (due to build problems there with 1.10.6), eigen 3.3.7, vtk 8.2.0 (OpenGL2 backend, with a minor parallel coordinate chart fix: https://gitlab.kitware.com/vtk/vtk/issues/17441), OpenVR 1.9.15, [ICD OpenCL](https://github.com/KhronosGroup/OpenCL-ICD-Loader)
@@ -50,7 +50,7 @@ The [released installers](https://github.com/3dct/open_iA/releases/tag/2019.12) 
 - Eigen 3.2.10 - latest (3.3.7 currently)
 - HDF5 1.10.x (1.10.6 currently)
 
-## open_iA 2019.07
+## open\_iA 2019.07
 
 The [released installers](https://github.com/3dct/open_iA/releases/tag/2019.07) were built with:
 - All released versions: ITK 5.0.0, Astra Toolbox git revision 9a58b74 (built with boost 1.70.0 / boost 1.58 on Linux Mint), Qt 5.13.0, CMake 3.15.0, HDF5 1.10.5, eigen 3.3.7
@@ -82,7 +82,7 @@ The [released installers](https://github.com/3dct/open_iA/releases/tag/2019.07) 
 * Eigen 3.2.10 - latest (3.3.7 currently)
 * HDF5 1.10.x (1.10.5 currently)
 
-## open_iA 2019.03
+## open\_iA 2019.03
 
 The [released installers](https://github.com/3dct/open_iA/releases/tag/2019.03) were built with:
 

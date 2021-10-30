@@ -1,6 +1,6 @@
 Up to [Build Environment](Building-open_iA).
 
-The easiest way to set up a working build environment for open_iA in an *automated fashion* is through [our superbuild](https://github.com/3dct/open_iA-superbuild). In contrast, this document provides detailed instructions on how to *manually* set up a build environment for open_iA on Ubuntu, for example on 20.04. For older versions of Ubuntu you might have to adapt the names of the packages to install, for other Linux distributions you might have to use completely different commands to install packages and the package names might also differ; please consult the manuals of the respective distribution!
+The easiest way to set up a working build environment for open\_iA in an *automated fashion* is through [our superbuild](https://github.com/3dct/open_iA-superbuild). In contrast, this document provides detailed instructions on how to *manually* set up a build environment for open\_iA on Ubuntu, for example on 20.04. For older versions of Ubuntu you might have to adapt the names of the packages to install, for other Linux distributions you might have to use completely different commands to install packages and the package names might also differ; please consult the manuals of the respective distribution!
 A leading `$` in code-formatted parts denotes commands to be executed on the shell (don't type the '$' character).
 
 # Prerequisites
@@ -94,11 +94,11 @@ See [[Build Instructions ITK]].
 * For more information, see the [CMake build instructions](https://portal.hdfgroup.org/display/support/Building+HDF5+with+CMake) of the HDF5 group
 * After the build has finished, run the created file "HDF5-1.10.x-Linux.sh"
 * Choose a location of your choice as installation destination
-* If you want to shorten the path, only the content of the 1.10.x directory under HDF_Group/HDF5 is required, you can move it to a shorter path (e.g. /workspace/hdf5-1.10.7, such that you have the directories /workspace/hdf5-1.10.7/bin, /workspace/hdf5-1.10.7/lib, etc...)
-* In the open_iA build, specify HDF5_DIR as the share/cmake/hdf5 subdirectory of the install location, e.g. /workspace/hdf5-1.10.7/share/cmake/hdf5
+* If you want to shorten the path, only the content of the 1.10.x directory under HDF\_Group/HDF5 is required, you can move it to a shorter path (e.g. /workspace/hdf5-1.10.7, such that you have the directories /workspace/hdf5-1.10.7/bin, /workspace/hdf5-1.10.7/lib, etc...)
+* In the open\_iA build, specify HDF5\_DIR as the share/cmake/hdf5 subdirectory of the install location, e.g. /workspace/hdf5-1.10.7/share/cmake/hdf5
 
 ## ASTRA Toolbox
-* **Optional**; required for the AstraReconstruction module (open_iA >= 2017.08)
+* **Optional**; required for the AstraReconstruction module (open\_iA >= 2017.08)
 * Building this library requires several other libraries:
   * NVidia CUDA SDK (install from repositories, e.g. `$ sudo apt install nvidia-cuda-dev`, or download installer from https://developer.nvidia.com/cuda-downloads. **Note:** You will also have to make sure CUDA is set up properly, see e.g. http://docs.nvidia.com/cuda/cuda-installation-guide-linux/index.html)
   * Boost (install from repositories: `$ sudo apt install libboost-dev`)
@@ -108,11 +108,11 @@ See [[Build Instructions ITK]].
 * Follow the [build instructions for python on the ASTRA Toolbox homepage](http://www.astra-toolbox.com/docs/install.html#for-python). In the `configure` step, use the following command instead of the one shown there: `./configure --with-cuda=/usr/local/cuda[-8.0] --prefix=/workspace/astra[-versionsuffix]`
 
 ## Boost
-* **Optional**; required for ASTRA Toolbox (see above, no version restrictions), as well as for VR module (needs to be boost >= 1.70 for open_iA >= 2021.07)
+* **Optional**; required for ASTRA Toolbox (see above, no version restrictions), as well as for VR module (needs to be boost >= 1.70 for open\_iA >= 2021.07)
 * Typically included in distribution repositories, e.g. `$ sudo apt install libboost-dev`
 
-# Build open_iA
-* Create a folder for open_iA, e.g. `/workspace/open_iA`
+# Build open\_iA
+* Create a folder for open\_iA, e.g. `/workspace/open_iA`
 * Open a terminal window in that folder
 * Clone the open\_iA project into the src subfolder: `$ git clone https://github.com/3dct/open_iA.git src`
 * You will have to decide which version you want to build. In case you want to build the latest stable release, then you can stay on the default branch (main). In case you want to build the latest development version (potentially containing some new features and/or bugfixes, but potentially also less stable than main), you can check out the `develop` branch: `git checkout develop`
@@ -127,15 +127,15 @@ See [[Build Instructions ITK]].
   * Wait for the configure run to finish.
   * There will be some errors. Set the following configuration:
   * Set `CMAKE_BUILD_TYPE` to the same value you used for VTK and ITK.
-  * Set ITK_DIR: /workspace/ITK/bin-4.13.0`
-  * In case you want to enable HDF5 support, set HDF5_DIR to the HDF_Group/HDF5/1.10.x/share/cmake subdirectory of where you extracted the HDF5 build files.
-  * Enable the modules you want to build (by enabling any of the Module_[ModuleName] options, or by enabling openiA_BUILD_ALL_MODULES to automatically enable all modules)
+  * Set `ITK_DIR`: `/workspace/ITK/bin-4.13.0`
+  * In case you want to enable HDF5 support, set `HDF5_DIR` to the `HDF_Group/HDF5/1.10.x/share/cmake` subdirectory of where you extracted the HDF5 build files.
+  * Enable the modules you want to build (by enabling any of the Module_[ModuleName] options, or by enabling `openiA_BUILD_ALL_MODULES` to automatically enable all modules)
   * Click "Configure" again.
   * When CMake does not report errors anymore when Configuring, click "Generate". 
 * Open a command line in `/workspace/open_iA/bin`
 * Build open_iA If you chose the make build system, run `$ make -j 8`, for ninja run `$ ninja`
 
-## Additional open_iA build options
+## Additional open\_iA build options
 See [[Build Options open_iA]].
 
 # Troubleshooting
@@ -145,8 +145,8 @@ See [[Build Options open_iA]].
 
 **Solution:** Install the package containing the LLVM OpenMP library; e.g. on Ubuntu, do `sudo apt install libomp-dev`
 
-### ui_dreamcaster4.h not found
-**Problem:** The open_iA build fails with "[...]dreamcaster.h:25:30: fatal error: ui_dream_caster4.h: File or directory not found"
+### ui\_dreamcaster4.h not found
+**Problem:** The open\_iA build fails with "[...]dreamcaster.h:25:30: fatal error: ui_dream_caster4.h: File or directory not found"
 
 **Workaround:** Run cmake once more. Note - this should be fixed in recent versions of open_iA (>= 2018.11). If you still get it, please let us know (e.g. via [an issue](https://github.com/3dct/open_iA/issues)).
 

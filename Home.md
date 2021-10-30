@@ -16,14 +16,14 @@ We also highly welcome improvements to the core libraries, ideally in the form o
 
 ## Building open\_iA
 
-The easiest way to set up a working build environment for open_iA is through [our superbuild](https://github.com/3dct/open_iA-superbuild).
+The easiest way to set up a working build environment for open\_iA is through [our superbuild](https://github.com/3dct/open_iA-superbuild).
 
 Alternatively, we provide [instructions for manually setting up a build environment](https://github.com/3dct/open_iA/wiki/Building-open_iA). 
 
 # References / Citing open\_iA
 
-If you use open_iA in your research work, please cite this paper:
-B. Fröhler, J. Weissenböck, M. Schiwarth, J. Kastner, C. Heinzl, open_iA: A tool for processing and visual analysis of industrial computed tomography datasets, Journal of Open Source Software, 4 (35), 1185, 2019, doi: [10.21105/joss.01185](https://doi.org/10.21105/joss.01185).
+If you use open\_iA in your research work, please cite this paper:
+B. Fröhler, J. Weissenböck, M. Schiwarth, J. Kastner, C. Heinzl, open\_iA: A tool for processing and visual analysis of industrial computed tomography datasets, Journal of Open Source Software, 4 (35), 1185, 2019, doi: [10.21105/joss.01185](https://doi.org/10.21105/joss.01185).
 [![DOI](http://joss.theoj.org/papers/10.21105/joss.01185/status.svg)](https://doi.org/10.21105/joss.01185)
 
 If you use a specific tool included in open\_iA, we would appreciate if you cite the according paper as mentioned in the [[Tools]] section.
