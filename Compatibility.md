@@ -1,31 +1,32 @@
-**Note:** Since open\_iA 2020.01, we report information on the build environment via "Help"->"Build information".
-This page lists the versions of libraries and tools we used to build older open\_iA releases.
+# Currently tested configurations
 
-It also lists the build tool and library versions that the current develop branch is compatible with.
-Other versions might work, it is however possible that you encounter build problems.
-In that case please switch to one of the library versions listed here.
+Here we list the build tool and library versions that the current develop branch is tested with daily.
+Build problems with any of these versions are therefore typically fixed within short time.
+Other versions might work, but are untested; it is possible that you encounter permanent build problems there.
 
-# Currently Supported Build Tools
-* Visual Studio 2015-2019
-* g++ 4.8.x - 10.x
+## Compilers/Build Tools
+* General requirement: (Reasonable) support for C++ 14
+* Visual Studio 2019-2022
+* g++ 7.x - 10.x
 * clang 6.x - 10.x
-* CMake 3.14 - 3.19.x
+* CMake 3.14.0 - 3.22.x
 
-# Currently accepted versions of libraries
-* CUDA 8.0 - 11.x (10.2 currently)
-* ITK 4.10.0 - 5.2.x (5.2 tested with RC2)
-* VTK 8.0.0 - 9.0.1
-* Qt 5.9.0 - 6.1.0
+## Libraries
+* CUDA 10.x - 11.x (11.2 currently)
+* ITK 4.10.0 - 5.2.1
+* VTK 8.0.0 - 9.1.0
+* Qt 5.9.0 - 6.2.1
 * Eigen 3.2.10 - 3.3.9
 * HDF5 1.10.x - 1.12.x
 * OpenVR SDK 1.9.15 - 1.16.8
-
 
 ## CPU requirements
 * AVX + SSE 4.2 extensions required in all builds >= 2019.12
 * SSE 4.1 extensions required in all builds
 
 # Information on old versions
+Here we list the versions of libraries and tools we used to build older [binary open\_iA releases](https://github.com/3dct/open_iA/releases).
+**Note:** Since open\_iA 2020.01, we report information on the libraries and build environment via "Help"->"Build information".
 
 ## open\_iA 2019.12
 
