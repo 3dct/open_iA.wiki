@@ -13,7 +13,7 @@ Other versions might work, but are untested; it is possible that you encounter p
 
 ## Libraries
 * CUDA 10.x - 11.x (11.2 currently)
-* ITK 4.10.0 - 5.2.1
+* ITK 4.12.2 - 5.2.1
 * VTK 8.0.0 - 9.1.0
 * Qt 5.9.0 - 6.2.1
 * Eigen 3.2.10 - 3.3.9
