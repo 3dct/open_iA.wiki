@@ -12,7 +12,9 @@ open_iA supports several file formats. It reads:
 * [STL files](https://en.wikipedia.org/wiki/STL_(file_format)) (Polygon data) (\*.stl)
 
 It writes:
-* MetaImage
-* AmiraMesh files (only the uncompressed volume data format)
-* ITK HDF5 files
-* STL files
+* Volumes:
+    * [MetaImage](https://github.com/kitware/MetaIO), in its bundled .mha format, or the combination of a .mhd descriptor and a .raw file (the latter is a standard raw file, as can be read by most programs dealing with volumes, if additionally given the volume dimensions and spacing, as given in the .mhd descriptor file)
+    * AmiraMesh files (only the uncompressed volume data format)
+    * ITK HDF5 files
+* Meshes:
+    * STL files
