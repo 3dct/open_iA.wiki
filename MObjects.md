@@ -26,7 +26,9 @@ Some notes on the data format / Restrictions:
 1. Load the labelled volume containing the (numbered) objects you want to analyze:
 
    [[images/FeatureScout-MObjects-01.png]]
+
    [[images/FeatureScout-MObjects-02.png]]
+
    [[images/FeatureScout-MObjects-03.png]]
 
    Adjust the layout to your needs (e.g., to show the 3D view), as explained in the
@@ -66,6 +68,7 @@ Some notes on the data format / Restrictions:
    specify a name and a color for the class:
 
    [[images/FeatureScout-MObjects-09.png]]
+
    [[images/FeatureScout-MObjects-10.png]]
 
 8. You should now see the class in the list on the left of the Class Explorer. The 3D view
