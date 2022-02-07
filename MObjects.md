@@ -94,7 +94,7 @@ Some notes on the data format / Restrictions:
 12. When the computation is finished, the mean object for each class will be shown in a new
    Voids Mean Object View subwindow:
 
-   [[images/FeatureScout-MObjects-14.png]]
+   [[images/FeatureScout-MObjects-15.png]]
 
    The cameras for the renderer for the MObject for each class are linked, which lets you
    explore the mean shape of all classes in comparison to one another.4
