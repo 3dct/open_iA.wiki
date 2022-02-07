@@ -10,6 +10,9 @@ https://youtu.be/iZPY2B_t7F8
 **Publication:**
 Johannes Weissenböck, Artem Amirkhanov, Weimin Li, Andreas Reh, Alexander Amirkhanov, Eduard Gröller, Johann Kastner, Christoph Heinzl: "FiberScout: An Interactive Tool for Exploring and Analyzing Fiber Reinforced Polymers", 2014 IEEE Pacific Visualization Symposium, Yokohama, 2014, pp. 153-160, doi: [10.1109/PacificVis.2014.52](https://doi.org/10.1109/PacificVis.2014.52).
 
- See also the [FeatureScout module code](https://github.com/3dct/open_iA/tree/main/modules/FeatureScout).
+**User Guide:**
+A short introduction into how to use FeatureScout for the analysis of pores is available [in the MObjects documentation](https://github.com/3dct/open_iA/wiki/MObjects#quick-start-user-guide); in case you're not interested in MObjects, ignore steps 10-12 there.
+
+See also the [FeatureScout module code](https://github.com/3dct/open_iA/tree/main/modules/FeatureScout).
 
 Back to [Tools](Tools).
