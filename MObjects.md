@@ -54,7 +54,7 @@ Some notes on the data format / Restrictions:
 
    [[images/FeatureScout-MObjects-06.png]]
 
-5. Use the list on the left side of the Class Explorer to select additional  characteristics
+5. Use the list on the right side of the Class Explorer to select additional characteristics
    (such as Roundness and Flatness in our example) to be shown in the parallel coordinates plot:
 
    [[images/FeatureScout-MObjects-07.png]]
