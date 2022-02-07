@@ -11,17 +11,7 @@ Andreas Reh, Christian Gusenbauer, Johann Kastner, Eduard Gröller, Christoph He
 
 For testing purposes, we will use the pores.csv from the FeatureScout/Pores subdirectory in our
 [open_iA 2020.09 test datasets](https://github.com/3dct/open_iA/releases/download/2020.09/open_iA-TestDatasets-2020.09.zip)
-here. You can of course use your own data; but you need to make sure that it conforms to the same format as the above data.
-
-Some notes on the data format / Restrictions:
-
-   - Your volume must be a segmented, numbered dataset, meaning that all voxels that belong
-     to an object (pore, fiber, etc.) that you want to analyze need to have the (integer)
-     label ID for that object as (single) intensity value.
-   - The according csv file needs to have one line per analyzed object, with the ID
-     (in the first column) matching the label ID in the volume for the respective object.
-     The properties of the objects can be configured freely in the advanced options,
-     see step 3 below.
+here. See below for [some notes on loading custom data](https://github.com/3dct/open_iA/wiki/MObjects#custom-datasets).
 
 1. Load the labelled volume containing the (numbered) objects you want to analyze:
 
@@ -99,6 +89,18 @@ Some notes on the data format / Restrictions:
    The cameras for the renderer for the MObject for each class are linked, which lets you
    explore the mean shape of all classes in comparison to one another.4
 
+### Custom datasets
+When loading other datasets than the testdata, you need to make sure that it conforms
+to the same format as the abovementioned data.
 
+Some notes on the data format / Restrictions:
+
+   - Your volume must be a segmented, numbered dataset, meaning that all voxels that belong
+     to an object (pore, fiber, etc.) that you want to analyze need to have the (integer)
+     label ID for that object as (single) intensity value.
+   - The according csv file needs to have one line per analyzed object, with the ID
+     (in the first column) matching the label ID in the volume for the respective object.
+     The properties of the objects can be configured freely in the advanced options,
+     see step 3 below.
 
 Back to [Tools](Tools).
