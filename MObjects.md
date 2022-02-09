@@ -87,7 +87,7 @@ here. See below for [some notes on loading custom data](https://github.com/3dct/
    [[images/FeatureScout-MObjects-15.png]]
 
    The cameras for the renderer for the MObject for each class are linked, which lets you
-   explore the mean shape of all classes in comparison to one another.4
+   explore the mean shape of all classes in comparison to one another.
 
 ### Custom datasets
 When loading other datasets than the testdata, you need to make sure that it conforms
