@@ -101,6 +101,6 @@ Some notes on the data format / Restrictions:
    - The according csv file needs to have one line per analyzed object, with the ID
      (in the first column) matching the label ID in the volume for the respective object.
      The properties of the objects can be configured freely in the advanced options,
-     see step 3 below.
+     see step 3 above.
 
 Back to [Tools](Tools).
