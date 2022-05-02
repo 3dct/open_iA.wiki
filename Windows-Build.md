@@ -15,7 +15,7 @@ For these libraries, we usually try to support the latest versions. If those don
 
 ## Visual Studio
 ### Which version should I pick?
-open\_iA should compile fine under Visual Studio 2015, 2017 and 2019. Visual Studio 2015 is not actively used anymore and might therefore fail in compiling newer developments which start to use newer C++ (14, 17, 20, ...) features. The version of Visual Studio to choose is also very important to consider in case you want to use any module requiring CUDA (AstraReconstruction and AI, currently):
+open\_iA should compile fine under Visual Studio 2019 and 2019. Older versions are not actively used anymore and might therefore fail in compiling newer developments which start to use newer C++ (14, 17, 20, ...) features. The version of Visual Studio to choose is also very important to consider in case you want to use any module requiring CUDA (AstraReconstruction and AI, currently):
 
 - First, make sure to choose a version of Visual Studio supported by the CUDA toolkit version
   you are using. For example, NVidia CUDA SDK 9.2 is only compatible with [Visual Studio 2017
@@ -23,21 +23,21 @@ open\_iA should compile fine under Visual Studio 2015, 2017 and 2019. Visual Stu
   but not with Visual Studio 2017 version 15.7.x or later! Unfortunately, there does not seem to be a
   table listing the compatibility of CUDA SDKs and Visual Studio versions; the [NVIDIA support
   pages](https://docs.nvidia.com/cuda/cuda-installation-guide-microsoft-windows/index.html)
-  only include information on the latest CUDA version.
+  only include information on the latest CUDA version. Later CUDA versions seem to have somewhat relaxed
+  these restrictions, but we still recommend to carefully check any requirements.
 
 - In case you are thinking about building the **ASTRAReconstruction** module, consider that
-  the official source code releases are tailored for Visual Studio 2017 and CUDA 9.0. You
+  the official source code releases are tailored for Visual Studio 2019 and CUDA 10.2. You
   can of course adapt them to another Visual Studio / CUDA version (and the
   [open_iA superbuild](https://github.com/3dct/open_iA-superbuild) already contains adaptive
-  patches that do this).
+  patches that do this, but they might not work in all situations).
  
 - In case you are building the **AI module** with CUDA backend, you will want to make sure that
-  the CUDA version you are using is compatible with the one that the onnx runtime was built
-  against. For example, onnx runtimes 1.2.0 to 1.4.0 are built against CUDA 10.1.
-  You will also require the cuDNN library for this module.
+  the CUDA and cuDNN library versions you are using are compatible with the one that the onnx runtime was built
+  against, see [its requirement table](https://onnxruntime.ai/docs/execution-providers/CUDA-ExecutionProvider.html#requirements).
 
 Long story short: If you want to build all modules, it is currently recommended to use
-Visual Studio 2017 with CUDA 10.1 (and onnx runtime 1.4.0)
+Visual Studio 2019 with CUDA 10.2, cuDNN 8.0.3, and onnx runtime 1.6.0.
 
 ### Installation
 
