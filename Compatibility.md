@@ -4,12 +4,11 @@ Here we list the build tool and library versions that the current develop branch
 Build problems with any of these versions are therefore typically fixed within short time.
 Other versions might work, but are untested; it is possible that you encounter permanent build problems there.
 
-## Compilers/Build Tools
+## Build Environments
 * General requirement: (Reasonable) support for C++ 14
-* Visual Studio 2019-2022
-* g++ 7.x - 10.x
-* clang 6.x - 10.x
-* CMake 3.14.0 - 3.22.x
+* Operating systems: Windows 10, 11; Linux: Ubuntu 18.04, 20.04, 22.04; CentOS 7; Fedora 35
+* Compilers: Visual Studio 2019, 2022; g++ 7.3.1, 10., 11.2.0, 11.2.1; clang 6.0.0, 10.0.0
+* CMake 3.14.0, 3.16.3, 3.22.1, 3.22.2, 3.23.1
 
 ## Libraries
 * CUDA 10.x - 11.x (11.2 currently)
