@@ -13,7 +13,9 @@ For testing purposes, we will use the pores.csv from the FeatureScout/Pores subd
 [open_iA 2020.09 test datasets](https://github.com/3dct/open_iA/releases/download/2020.09/open_iA-TestDatasets-2020.09.zip)
 here. See below for [some notes on loading custom data](https://github.com/3dct/open_iA/wiki/MObjects#custom-datasets).
 
-1. Load the labelled volume containing the (numbered) objects you want to analyze:
+If you are interested in the steps required to create a labeled volume with open\_iA, you can refer to the [[Object Characteristics]] guide.
+
+1. Load the labeled volume containing the (numbered) objects you want to analyze:
 
    [[images/FeatureScout-MObjects-01.png]]
 
@@ -30,7 +32,7 @@ here. See below for [some notes on loading custom data](https://github.com/3dct/
 
 3. In the opening dialog, select the according .csv file (pores.csv, for our example dataset),
    its format ("Feature Characteristics (Pore) csv", for our example dataset),
-   and the appropriate visualization ("Labelled Volume", for our example dataset):
+   and the appropriate visualization ("Labeled Volume", for our example dataset):
 
    [[images/FeatureScout-MObjects-05.png]]
 
