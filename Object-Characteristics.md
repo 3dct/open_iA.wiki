@@ -11,6 +11,8 @@ The [[MObjects]] feature as well as the labeled objects visualization require a 
 
 You can use many image processing tools to create such a labeled volume as described above; here, we describe how you can create a labeled volume with open\_iA for a pore dataset; the raw data will be provided soon with the next open\_iA release as part of the test datasets.
 
+- Load the dataset; the example dataset comes with a descriptor file (.mhd). If you have a raw file, you might be asked to enter the dimensions (width, height and depth as well as spacing in x, y and z direction, etc.). See [[File Formats]] for more details on the formats supported by open\_iA.
+
 - First, use a filter resulting in a binary mask, indicating where the objects are situated. We can inspect the dataset using the transfer function to find out where to set appropriate thresholds:
 
   ![Step 1 - Inspection of potential thresholds via the transfer function ](images/extract_pores_01_transfer-function.png)
