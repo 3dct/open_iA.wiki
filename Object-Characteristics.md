@@ -61,10 +61,9 @@ You can use many image processing tools to create such a labeled volume as descr
   
 - You can save it for example in the default-selected "Meta Image" file format.
 
-  ![Step 12 - File format](images/extract_pores_11_save_as_fileformat.png)
+  ![Step 12 - File format](images/extract_pores_12_save_as_fileformat.png)
 
   Specify a file with an ".mhd" ending – this .mhd file is a "descriptor" for the also created, linked .raw or .zraw file in the same directory (so that you don't have to specify the raw file parameters anymore). Whether an uncompressed (.raw) or compressed (.zraw) file is created depends on the according setting in the [Preferences](https://github.com/3dct/open_iA/wiki/Core#preferences). Compressed files take less space, but cannot easily be opened by other files with specific support for it. Uncompressed .raw files take more space, but are widely compatible across tools for working with volumetric data.
-  
 
 - We can now compute characteristics (such as position, length, orientation) of each object, and generate a .csv file with these characteristics per object. Choose Filters -> Feature Characteristics -> Calculate Feature Characteristics.
 
