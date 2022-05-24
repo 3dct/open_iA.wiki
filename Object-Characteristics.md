@@ -17,11 +17,11 @@ You can use many image processing tools to create such a labeled volume as descr
 
   ![Step 1 - Inspection of potential thresholds via the transfer function ](images/extract_pores_01_transfer-function.png)
 
-- In our case, where the dataset has a good contrast between objects and other materials, we can use the "Binary thresholding" filter. (Filter -> Segmentation -> Global Segmentation):
+- In our case, where the dataset has a good contrast between objects and other materials, we can use the "Binary Thresholding" filter. (Filter -> Segmentation -> Global Thresholding):
 
   ![Step 2 - Binary thresholding filter menu entry](images/extract_pores_02_binary_thresholding_menu.png)
 
-- The lower and upper threshold should indicate intensity values in the pore; these will be assigned the "Inside value", all others the "Outside value":
+- The lower and upper threshold should indicate the range of intensity values inside the pore; these will be assigned the "Inside value", all others the "Outside value":
 
   ![Step 3 - Binary thresholding filter parameters](images/extract_pores_03_binary_thresholding_parameters.png)
 
@@ -31,7 +31,7 @@ You can use many image processing tools to create such a labeled volume as descr
 
 - In case you have an image with worse contrast, you can play around with many other filters that open\_iA provides in the Filter -> Segmentation section.
 
-- On the binary mask, use a "Connected Components" filter (Filters -> Connected Components) to get individual numbers for each object:
+- On the binary mask, use a "Connected Component" filter (Filters -> Connected Components) to get individual numbers for each object:
 
   ![Step 5 - Connect Components filter menu entry](images/extract_pores_05_connected_components_menu.png)
 
@@ -39,7 +39,7 @@ You can use many image processing tools to create such a labeled volume as descr
 
   ![Step 6 - Connected Components filter parameters](images/extract_pores_06_connected_components_parameters.png)
 
-  In case you have objects that are 1 pixel wide, consider enabling "fully connected". See the implementation details documentation linked to in the filter description for more information.
+  In case you have objects that are 1 pixel wide, consider enabling "fully connected". See the documentation on implementation details linked to in the filter description for more information.
  
 - After this step, each object will have its own "number":
 
@@ -51,7 +51,7 @@ You can use many image processing tools to create such a labeled volume as descr
 
   This filter closes any eventual "holes" in the sequential numbering, and (optionally) filter out objects under a certain minimum size:
 
-  ![Step 9 - Relabel Components filter parameters](images/extract_pores_09_relabel_components_parameters.png]]
+  ![Step 9 - Relabel Components filter parameters](images/extract_pores_09_relabel_components_parameters.png)
 
 - After the filter, the objects (i.e., the according numbers assigned to them) will now be sorted in decreasing order of their size (=number of voxels). You can see that the smallest object with only 1 voxel volume was removed, we now only have 6 objects remaining:
 
