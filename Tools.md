@@ -2,6 +2,7 @@ By default, these tools (implemented in modules) are shipped with open_iA:
 
 * [[4DCT]] - analyzing the evolution of damage in a time series of CT datasets
 * [[AI]] - allows execution of ONNX networks using ONNX runtime
+* [[CoSi]] - visual comparison of similarities in high-dimensional data ensembles
 * [[DreamCaster]] - optimiziation of specimen placement
 * [[Dynamic Volume Lines]] -  interactive visual analysis of sets of 3D volumes.
 * [[FeatureAnalyzer]] - analyze parameter space of feature characterization pipelines 
