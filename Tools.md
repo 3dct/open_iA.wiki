@@ -13,6 +13,7 @@ By default, these tools (implemented in modules) are shipped with open_iA:
 * [[MObjects]] - mean object over multiple e.g. pores
 * [[Multi-Modal Transfer Functions]] - defining transfer functions and weightings for blending two to three modalities for interactively comparing the modalities
 * [[PorosityAnalyzer]] - analyze parameter and result space of porosity computation pipelines.
+* [[XVRA]] - cross-virtuality analysis of rich X-ray computed tomography data
 
 Test datasets for most of these tools are included in our [test datasets](https://github.com/3dct/open_iA/releases/download/2020.09/open_iA-TestDatasets-2020.09.zip).
 You can extend open_iA by [developing your own modules](Development).
