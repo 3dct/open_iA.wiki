@@ -5,10 +5,11 @@ By default, these tools (implemented in modules) are shipped with open_iA:
 * [[DreamCaster]] - optimiziation of specimen placement
 * [[Dynamic Volume Lines]] -  interactive visual analysis of sets of 3D volumes.
 * [[FeatureAnalyzer]] - analyze parameter space of feature characterization pipelines 
-* [FeatureScout (formerly known as FiberScout)](FeatureScout) - analyzing feature characteristics
+* [FeatureScout (formerly known as FiberScout)](FeatureScout) - analyzing feature (=object) characteristics
 * [[FIAKER]] - analyze and compare results of (iterative) fiber reconstruction algorithms
 * [[FuzzyFeatureTracking]] - track the development of damage in a time series of CT datasets
 * [[GEMSe]] - analyze the parameter space of multi-modal image segmentation algorithms
+* [[ImNDT]] - analyze feature (=object) characteristics in an immersive environment in VR
 * [[InSpectr]] - visualize combination of CT with spectral datasets
 * [[MObjects]] - mean object over multiple e.g. pores
 * [[Multi-Modal Transfer Functions]] - defining transfer functions and weightings for blending two to three modalities for interactively comparing the modalities
