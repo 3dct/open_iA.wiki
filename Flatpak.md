@@ -4,6 +4,11 @@ $ sudo flatpak install https://flatpak.3dct.at/openia.flatpakref
 ```
 `$` designates the shell prompt, do not enter this; additionally, on non-Ubuntu systems, you might have to use another way than `sudo` to gain administrator privileges, please again, refer to the user manual or community of your distribution!
 
+To run open_iA, run:
+```
+$ flatpak run at.zfp.openia
+```
+
 **Note:** The flatpak package does not include:
 
   - the AI and ASTRA modules (requires CUDA; as far as we know there is no way to address CUDA devices from flatpak yet)
@@ -16,7 +21,7 @@ Flatpak is our compromise solution, as it is basically impossible to build a gen
 
 ## Known Issues
 
-- Due to currently unknown reasons, sometimes an error 503 happens when the flatpak installer is pulling the required data from our servers. The simple workaround is to re-run the install command, it will resume downloading where the previous run was aborted!
+- Sometimes an error 503 happens when the flatpak installer is pulling the required data from our servers. The simple workaround is to re-run the install command, it will resume downloading where the previous run was aborted!
 - Under some circumstances, the above command might result in the following output:
   ```
   error: No such ref 'app/at.zfp.openia/x86_64/stable' in remote openia-origin
@@ -27,9 +32,11 @@ Flatpak is our compromise solution, as it is basically impossible to build a gen
   BAD signature from "Bernhard Froehler <openia@bfroehler.info>"
   Primary key ID 910BE096048084E2
   ```
-  Workaround: For me it helped to
+  Workaround: For us it helped to
       - Execute `sudo flatpak update`
       - Execute `sudo flatpak install https://flatpak.3dct.at/openia.flatpakref` again.
   See also [Flatpak issue #3779](https://github.com/flatpak/flatpak/issues/3769), [Flatpak issue #4836](https://github.com/flatpak/flatpak/issues/4836)
+
+- When running open_iA with under drivers that don't support recent versions of OpenGL (e.g., in a virtual machine), you might get an according message. You might be able to work around this by running open_iA via `MESA_GL_VERSION_OVERRIDE=3.2 flatpak run at.zfp.openia`.
 
 Should you encounter any other issues, please [submit an issue](https://github.com/3dct/open_iA/issues)!
