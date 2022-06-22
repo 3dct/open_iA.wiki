@@ -16,5 +16,18 @@ Flatpak is our compromise solution, as it is basically impossible to build a gen
 
 Known Issues:
 - Due to currently unknown reasons, sometimes an error 503 happens when the flatpak installer is pulling the required data from our servers. The simple workaround is to re-run the install command, it will resume downloading where the previous run was aborted!
+- Under some circumstances, the above command might result in the following output:
+  ```
+  error: No such ref 'app/at.zfp.openia/x86_64/stable' in remote openia-origin
+  ```
+  A subsequent `flatpak remote-ls openia-origin` might result in
+  ```
+  error: Unable to load summary from remote openia-origin: Signature made ....
+  BAD signature from "Bernhard Froehler <openia@bfroehler.info>"
+  Primary key ID 910BE096048084E2
+  ```
+  Workaround:
+      - execute `sudo flatpak update`
+      - Try `sudo flatpak install https://flatpak.3dct.at/openia.flatpakref` again.
 
 Should you encounter any other issues, please [submit an issue](https://github.com/3dct/open_iA/issues)!
