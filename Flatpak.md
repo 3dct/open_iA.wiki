@@ -26,8 +26,9 @@ Known Issues:
   BAD signature from "Bernhard Froehler <openia@bfroehler.info>"
   Primary key ID 910BE096048084E2
   ```
-  Workaround:
-      - execute `sudo flatpak update`
-      - Try `sudo flatpak install https://flatpak.3dct.at/openia.flatpakref` again.
+  Workaround: For me it helped to
+      - Execute `sudo flatpak update`
+      - Execute `sudo flatpak install https://flatpak.3dct.at/openia.flatpakref` again.
+  See also [Flatpak issue #3779](https://github.com/flatpak/flatpak/issues/3769), [Flatpak issue #4836](https://github.com/flatpak/flatpak/issues/4836)
 
 Should you encounter any other issues, please [submit an issue](https://github.com/3dct/open_iA/issues)!
