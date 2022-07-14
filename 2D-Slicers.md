@@ -54,6 +54,6 @@ The final two options enable the Fisheye Lens (also enabled via 'o' key, see [[K
 
 Enabled via context menu or toolbar, the magic lens allows viewing multiple modalities overlaid on top of each other:
 
-[[slicer_magiclens.png]]
+[[images/slicer_magiclens.png]]
 
 The size of the lens can be modified via Ctrl+Mousewheel, the modality can be switched by Shift+Mousewheel, or by clicking a modality in the "data" window. The transparency of the magic lens overlay can be controlled via Alt+Mousewheel (transparency for the whole data, independent of the intensity; this is combined with the opacity from the transfer function for final transparency).
