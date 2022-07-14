@@ -41,7 +41,7 @@ When the slicer is highlighted (click on it once to highlight it), these key com
 ## Context Menu
 
 The context menu provides quick access to some settings:
-[[images/slicer-contextmenu.png]]
+[[images/slicer_contextmenu.png]]
 
 With the first two options, you can quickly enable/disable linear interpolation and tooltips (only for the current slicer widget, this individual setting will be changed back to the window's overall settings if you change the [[slicer settings|2D-Slicers#settings]] as explained above).
 
@@ -52,3 +52,8 @@ The final two options enable the Fisheye Lens (also enabled via 'o' key, see [[K
 
 ## Magic Lens
 
+Enabled via context menu or toolbar, the magic lens allows viewing multiple modalities overlaid on top of each other:
+
+![[slicer_magiclens.png]]
+
+The size of the lens can be modified via Ctrl+Mousewheel, the modality can be switched by Shift+Mousewheel, or by clicking a modality in the "data" window. The transparency of the magic lens overlay can be controlled via Alt+Mousewheel (transparency for the whole data, independent of the intensity; this is combined with the opacity from the transfer function for final transparency).
