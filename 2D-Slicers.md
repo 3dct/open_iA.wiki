@@ -48,12 +48,4 @@ With the first two options, you can quickly enable/disable linear interpolation 
 The next three entries enable configuring treatment of Mouse Click+Drag operations. By default, this interaction is disabled (Click+Drag: disabled). With  "Click+Drag: Set Transfer Function for Region", you can define a region of interest; after releasing the mouse button, the transfer function will be adapted to the data values inside of the defined region: the minimum intensity value in the dataset as a whole to the minimum intensity value in the selected region is set to color black, and opacity 0%, and the maximum value in the region up to the maximum value is set to white, opacity 100%.
 With "Click+Drag: Adjust Window/Level", you enable the same mode as with the "Adjust Window/Level via Mouse Click+Drag" setting in the slicer settings above.
 
-The final two options enable the Fisheye Lens (also enabled via 'o' key, see [[Key Commands|2D-Slicers#key-commands]] above) and the Magic Lens (see below).
-
-## Magic Lens
-
-Enabled via context menu or toolbar, the magic lens allows viewing multiple modalities overlaid on top of each other:
-
-[[images/slicer_magiclens.png]]
-
-The size of the lens can be modified via Ctrl+Mousewheel, the modality can be switched by Shift+Mousewheel, or by clicking a modality in the "data" window. The transparency of the magic lens overlay can be controlled via Alt+Mousewheel (transparency for the whole data, independent of the intensity; this is combined with the opacity from the transfer function for final transparency).
+The final two options enable the Fisheye Lens (also enabled via 'o' key, see [[Key Commands|2D-Slicers#key-commands]] above) and the [[Magic Lens|Slicer-Magic-Lens]].
