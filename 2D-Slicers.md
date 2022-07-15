@@ -45,7 +45,10 @@ The context menu provides quick access to some settings:
 
 With the first two options, you can quickly enable/disable linear interpolation and tooltips (only for the current slicer widget, this individual setting will be changed back to the window's overall settings if you change the [[slicer settings|2D-Slicers#settings]] as explained above).
 
-The next three entries enable configuring treatment of Mouse Click+Drag operations. By default, this interaction is disabled (Click+Drag: disabled). With  "Click+Drag: Set Transfer Function for Region", you can define a region of interest; after releasing the mouse button, the transfer function will be adapted to the data values inside of the defined region: the minimum intensity value in the dataset as a whole to the minimum intensity value in the selected region is set to color black, and opacity 0%, and the maximum value in the region up to the maximum value is set to white, opacity 100%.
-With "Click+Drag: Adjust Window/Level", you enable the same mode as with the "Adjust Window/Level via Mouse Click+Drag" setting in the slicer settings above.
+The next three entries enable configuring treatment of Mouse Click+Drag operations:
+
+  - By default, this interaction is disabled (Click+Drag: disabled).
+  - "Click+Drag: Set Transfer Function for Region" allows to quickly [[adapt the transfer function for maximum contrast in a selected region|Slicer-Transfer-Function-for-ROI]].
+  - With "Click+Drag: Adjust Window/Level", you enable the same mode as with the "Adjust Window/Level via Mouse Click+Drag" setting in the slicer settings above.
 
 The final two options enable the Fisheye Lens (also enabled via 'o' key, see [[Key Commands|2D-Slicers#key-commands]] above) and the [[Magic Lens|Slicer-Magic-Lens]].
