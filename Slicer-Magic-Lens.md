@@ -1,6 +1,10 @@
-Enabled via context menu or toolbar, the magic lens allows viewing multiple modalities overlaid on top of each other in the [[2D Slicers]].
+The magic lens can be enabled via [2D slicer context menu](https://github.com/3dct/open_iA/wiki/2D-Slicers#context-menu) or toolbar:
 
-[[images/slicer_magiclens.png]]
+<img src="images/slicer_magiclens_toolbar.png" height=42 />
+
+It allows viewing multiple modalities overlaid on top of each other in the [[2D Slicers]]:
+
+<img src="images/slicer_magiclens.png" height=200 />
 
 Once the magic lens is enabled, there are additional interactions available in the slicer:
 
