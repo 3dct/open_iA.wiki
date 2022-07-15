@@ -1,7 +1,7 @@
 This page describes an interaction method in the [[2D Slicers]], which allows to quickly adapt the transfer function for maximum contrast in a selected region.
 
 * Let's say you want to investigate a specific region of this image a bit further:
-  [[images/slicer_stdtf_pos.png]]
+  <img src="images/slicer_stdtf_pos.png" height="100" />
 
   The transfer function by default spans the range of intensity values of the whole dataset:
   [[images/slicer_stdtf_histogram.png]]
