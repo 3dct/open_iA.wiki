@@ -1,4 +1,6 @@
-The data modalities dialog shows all datasets loaded in the current file window, and allows loading additional dataset, and removing currently loaded datasets from display:
+The data modalities dialog shows all datasets loaded in the current file window.
+Like any other [Widget in open_iA](https://github.com/3dct/open_iA/wiki/Core#widgets), it can be enabled or disabled and arranged freely within the window, based on personal preference.
+It allows loading additional datasets, and removing currently loaded datasets from display:
 
 [[images/data-modalities.png]]
 
