@@ -5,6 +5,8 @@ Navigation works mainly via mouse, you can:
 * Shift + Mouse Drag moves the camera angle
 * Ctrl + Mouse Drag rotates the camera around the place where the datasets are shown
 
+If you have multiple datasets that you want to show in context to one another, you can use the [[3D Magic Lens|3D-Renderer-Magic-Lens]].
+
 In the top section of the rendering widget, there is a button bar:
 
 [[images/renderer-topbar.png]]
@@ -22,7 +24,6 @@ When the 3D renderer window is highlighted (click on it once to highlight it), s
 
 When the "Show slicers" mode is enabled (see rendering settings, above):
 * pressing the 'x', 'y' and 'z' keys will switch the cutting direction of the respective axis ('y' will for example switch the slicing direction in the xz-plane).
-
 
 ## Settings
 [[images/renderer-settings.png]]
