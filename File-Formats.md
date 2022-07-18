@@ -4,7 +4,7 @@ open_iA supports several file formats. It reads:
     - Some file extensions are automatically detected as raw images: \*.pro, \*.raw, \*.rec, \*.vol
     - Parameters can be guessed from the filename:
         - **Size**: `WxHxD` (with W, H and D each being integer numbers): _Size X_ = `W`, _Size Y_ = `H`, _Size Z_ = `D`
-        - **Spacing:** `Sum/m` (with S a floating point number, where `-` can also be used as comma; optionally also 3 entries can be specified separated by `x`, similar to size); -> Spacing: S in x, y and z direction
+        - **Spacing:** `Sum` / `Smm` (with S a floating point number, where `-` can also be used as comma; optionally also 3 entries can be specified separated by `x`, similar to size); -> Spacing: S in x, y and z direction
         - **Data Type:** `Nbit`	(with N=8,16,32,64), results in:
             - 8 -> unsigned char (0..255)
             - 16 -> unsigned short (0..65535)
