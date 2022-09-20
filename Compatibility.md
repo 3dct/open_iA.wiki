@@ -8,13 +8,13 @@ Other versions might work, but are untested; it is possible that you encounter p
 * General requirement: (Reasonable) support for C++ 14
 * Operating systems: Windows 10, 11; Linux: Ubuntu 18.04, 20.04, 22.04; CentOS 7; Fedora 35, 36
 * Compilers: Visual Studio 2019, 2022; g++ 7.3.1, 11.2.0, 11.2.1; clang 10, 14
-* CMake 3.14.0, 3.16.3, 3.20.5, 3.22.1, 3.22.2, 3.23.2
+* CMake 3.14.0, 3.16.3, 3.20.5, 3.22.1, 3.22.2, 3.23.2, 3.24.2
 
 ## Libraries
-* CUDA 10.x - 11.x (11.2 currently)
-* ITK 4.12.2 - 5.2.1
-* VTK 8.0.0 - 9.1.0
-* Qt 5.9.0 - 6.3.1
+* CUDA 10.x - 11.x (11.2 recommended)
+* ITK 4.12.2 - 5.2.1 (>= 5.2 recommended)
+* VTK 8.0.0 - 9.2.0rc2 (>= 9.1.0 recommended)
+* Qt 5.9.0 - 6.3.1 (>= 5.15.0 recommended)
 * Eigen 3.2.10 - 3.3.9
 * HDF5 1.10.x - 1.12.x
 * OpenVR SDK 1.9.15 - 1.16.8
