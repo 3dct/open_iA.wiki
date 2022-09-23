@@ -14,37 +14,29 @@ In contrast, this document provides detailed instructions on how to *manually* s
 For these libraries, we usually try to support the latest versions. If those don't work for you, check [[our compatibility list|Compatibility]]!
 
 ## Visual Studio
+
 ### Which version should I pick?
 open\_iA should compile fine under Visual Studio 2019 and 2022. Older versions are not actively used anymore and might therefore fail in compiling newer developments which start to use newer C++ (14, 17, 20, ...) features. The version of Visual Studio to choose is also very important to consider in case you want to use any module requiring CUDA (AstraReconstruction and AI, currently):
 
-- First, make sure to choose a version of Visual Studio supported by the CUDA toolkit version
-  you are using. For example, NVidia CUDA SDK 9.2 is only compatible with [Visual Studio 2017
-  version 15.6.x](https://docs.microsoft.com/en-us/visualstudio/productinfo/installing-an-earlier-release-of-vs2017),
-  but not with Visual Studio 2017 version 15.7.x or later! Unfortunately, there does not seem to be a
-  table listing the compatibility of CUDA SDKs and Visual Studio versions; the [NVIDIA support
-  pages](https://docs.nvidia.com/cuda/cuda-installation-guide-microsoft-windows/index.html)
-  only include information on the latest CUDA version. Later CUDA versions seem to have somewhat relaxed
-  these restrictions, but we still recommend to carefully check any requirements.
+- First, make sure to choose a version of Visual Studio supported by the CUDA toolkit version you are using.
+  This was more critical with previous CUDA versions; CUDA toolkit version 11.7 seems to be compatible to
+  Visual Studio 2019 and 2022, according to [NVidia's documentation](https://docs.nvidia.com/cuda/cuda-installation-guide-microsoft-windows/index.html).
 
 - In case you are thinking about building the **ASTRAReconstruction** module, consider that
   the official source code releases are tailored for Visual Studio 2019 and CUDA 10.2. You
   can of course adapt them to another Visual Studio / CUDA version (and the
-  [open_iA superbuild](https://github.com/3dct/open_iA-superbuild) already contains adaptive
+  [open_iA superbuild](https://github.com/3dct/open_iA-superbuild) already contains
   patches that do this, but they might not work in all situations).
  
 - In case you are building the **AI module** with CUDA backend, you will want to make sure that
   the CUDA and cuDNN library versions you are using are compatible with the one that the onnx runtime was built
   against, see [its requirement table](https://onnxruntime.ai/docs/execution-providers/CUDA-ExecutionProvider.html#requirements).
 
-Long story short: If you want to build all modules, it is currently recommended to use
-Visual Studio 2019 with CUDA 10.2, cuDNN 8.0.3, and onnx runtime 1.6.0.
-
 ### Installation
-
 Make sure that the "Desktop Development with C++" workload is selected for installation.
 
 ## Qt
-Typically you will want to use the pre-built binaries, see below. Only in very rare cases (when you're e.g. building with a Visual Studio version unsupported by Qt) you need to [[build Qt from source|Qt build from source]].
+Typically you will want to use the pre-built binaries, see below. Only in very rare cases (e.g., when you're building with a Visual Studio version unsupported by Qt) you need to [[build Qt from source|Qt build from source]].
 
 ### Pre-built binaries
 Pre-built binaries are available for installation from within the Online Installer, available at [the Qt Open Source Development site](https://www.qt.io/download-open-source). The Online Installer offers multiple different binaries. Make sure sure to expand the sub-entries of the respective version you want to install, and **check only the box for the fitting binaries for the required binaries** (for a build with Visual Studio 2019 or 2022, this is the "MSVC 2019 64-bit" entry). If you also want to build the "Adaptive Thresholding" module of open_iA, also check the "Qt Charts" checkbox under "Additional libraries". If you need Qt just for open_iA, uncheck all other checkboxes. Otherwise **you will end up with an unnecessarily huge Qt installation folder**.
