@@ -77,12 +77,14 @@ See [[Build Instructions ITK]].
 
     `set (ADD_BUILD_OPTIONS "${ADD_BUILD_OPTIONS} -DBUILD_SHARED_LIBS:BOOL=OFF")`
 
-  as well as
+  You can also disable testing by changing
 
     `#set(ADD_BUILD_OPTIONS "${ADD_BUILD_OPTIONS} -DBUILD_TESTING:BOOL=OFF")`
   to
 
     `set(ADD_BUILD_OPTIONS "${ADD_BUILD_OPTIONS} -DBUILD_TESTING:BOOL=OFF")`
+
+  but not that this also requires adding ` --no-tests=ignore` to the ctest options in `build-VS2019-64.bat`
 
 * Execute the build script, the library will be built
 * Find the generated installer. This is an executable file, e.g. HDF5-1.10.1-win64.exe
