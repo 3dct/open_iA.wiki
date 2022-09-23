@@ -15,7 +15,7 @@ For these libraries, we usually try to support the latest versions. If those don
 
 ## Visual Studio
 ### Which version should I pick?
-open\_iA should compile fine under Visual Studio 2019 and 2019. Older versions are not actively used anymore and might therefore fail in compiling newer developments which start to use newer C++ (14, 17, 20, ...) features. The version of Visual Studio to choose is also very important to consider in case you want to use any module requiring CUDA (AstraReconstruction and AI, currently):
+open\_iA should compile fine under Visual Studio 2019 and 2022. Older versions are not actively used anymore and might therefore fail in compiling newer developments which start to use newer C++ (14, 17, 20, ...) features. The version of Visual Studio to choose is also very important to consider in case you want to use any module requiring CUDA (AstraReconstruction and AI, currently):
 
 - First, make sure to choose a version of Visual Studio supported by the CUDA toolkit version
   you are using. For example, NVidia CUDA SDK 9.2 is only compatible with [Visual Studio 2017
@@ -51,9 +51,7 @@ Pre-built binaries are available for installation from within the Online Install
 
 ### Qt VS Addin
 To enable expansion of Qt types in Visual Studio debugger, you might want to install the latest Qt VS addin from here: https://visualstudiogallery.msdn.microsoft.com/c89ff880-8509-47a4-a262-e4fa07168408
-For Visual Studio 2019, the Qt addin directly available in its extension menu works just fine.
-
-For versions 2010 and 2013 of Visual Studio, use the Qt Addin from here: https://download.qt.io/official_releases/vsaddin/.
+For Visual Studio 2019 and 2022, the Qt addin directly available in its extension menu works just fine.
 
 ## VTK
 See [[Build Instructions VTK]].
