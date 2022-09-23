@@ -2,17 +2,16 @@ Up to [Windows Build](Windows-Build#itk) / [Linux Build](Linux-Build#itk).
 
 ## Getting the Source Code
 * Download the latest release source archive (.zip for Windows, .tar.gz for Linux) from [ITK Downloads](https://itk.org/download/)
-* Extract to an arbitrary location from now on referred to as `itk-src-dir` (e.g. `C:\Tools\itk\src-4.13.0`). **Note:**
+* Extract to an arbitrary location from now on referred to as `itk-src-dir` (e.g. `C:\Tools\itk\src-5.2.1`). **Note:**
 On Windows, make sure that the full path you choose for `itk-src-dir` (and `itk-bin-dir`, see below) is not too long (recommendation: below 25 characters in total), otherwise you might see errors regarding the command line for moc being too long.
-* In case you (have to) use an ITK version before 4.12, check the [[ITK build fixes]] page.
 
 ## Configuration
 * Start CMake.
 * Make sure the "Advanced" checkbox is ticked.
-* Specify `itk-src-dir` under "Where is the source code", and an arbitrary `itk-bin-dir` (e.g. C:\Tools\itk\bin-4.13.0) under "Where to build the binaries".
+* Specify `itk-src-dir` under "Where is the source code", and an arbitrary `itk-bin-dir` (e.g. C:\Tools\itk\bin-5.2.1) under "Where to build the binaries".
 * Press "Configure".
 * Press "Yes" when asked whether the build directory should be created.
-* When asked, specify the desired generator; e.g. "Visual Studio 14 2015" / "Visual Studio 15 2017" / "Visual Studio 16 2019" on Windows, or "Ninja" / "Unix Makefiles" on Linux; these generators are the ones that we use internally; choosing another generator should be no problem, but as we haven't tested them, you might encounter problems, if so please [let us know](https://github.com/3dct/open_iA/issues)!
+* When asked, specify the desired generator; e.g. "Visual Studio 16 2019" / "Visual Studio 17 2022" on Windows, or "Ninja" / "Unix Makefiles" on Linux; these generators are the ones that we use internally; choosing another generator should be no problem, but as we haven't tested them, you might encounter problems, if so please [let us know](https://github.com/3dct/open_iA/issues)!
 * Typically, you'll want to leave "Use default native compilers" checked; choose "Specify native compilers" if you know what you're doing and you want to use a different compiler (which you will be required to select in a next step).
 
 ### Mandatory CMake Settings
@@ -24,7 +23,7 @@ These CMake options need to be verified/changed:
 * Press "Configure". It will probably result in an error regarding missing VTK libraries.
 * Set `VTK_DIR` to your `vtk-bin-dir` (Note that this will also determine the VTK library used for open\_iA).
 * Press "Configure" again.
-* If you are using VTK >= 9 and have enabled OpenVR support there, you will be asked to specify `OpenVR_INCLUDE_DIR` and `OpenVR_LIBRARY` again (see [[Build Instructions VTK]]).
+* If you have enabled OpenVR support in VTK, you will be asked to specify `OpenVR_INCLUDE_DIR` and `OpenVR_LIBRARY` for the ITK build configuration (see [[Build Instructions VTK]], you can and should re-use the OpenVR SDK download used there).
 
 ### Optional CMake Settings
 * Enable `ITK_USE_GPU` if you want to use GPU-accelerated versions of some filters. **Note: ** This requires OpenCL, see the according [OpenCL Build Instructions](Build-Instructions-OpenCL)
@@ -53,7 +52,7 @@ These CMake options need to be verified/changed:
 If there are any problems, check the respective troubleshooting section:
 * [Windows Build Troubleshooting](https://github.com/3dct/open_iA/wiki/Windows-Build#troubleshooting)
 * [Linux Build Troubleshooting](https://github.com/3dct/open_iA/wiki/Linux-Build#troubleshooting)
-* For ITK >= 5.0 and Visual Studio 2019, you might run into the following error: `fatal error C1090: PDB API call failed, error code '3'`:
+* With Visual Studio 2019, you might run into the following error: `fatal error C1090: PDB API call failed, error code '3'`:
   * This was reported as Visual Studio [bug 552999](https://developercommunity.visualstudio.com/content/problem/552999/fatal-error-c1090-pdb-api-call-failed-error-code-3.html) and [bug 1262312](https://developercommunity.visualstudio.com/t/fatal-error-c1090-pdb-api-call-failed-error-code-3-2/1262312), but there doesn't seem to be a definitive fix for it yet.
   * Workarounds:
      * What helped in the past was to add " /FS" (without the quotes) to the `CMAKE_CXX_FLAGS` and `CMAKE_C_FLAGS` in the CMake configuration steps above.
