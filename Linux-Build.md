@@ -61,14 +61,13 @@ See [[Build Instructions ITK]].
 * Download a suitable version from http://eigen.tuxfamily.org to `/workspace/`.
   **Note:** Use a 3.3.x version of eigen
 * Open a command line in `/workspace`.
-* Extract: `$ tar xf 3.2.10.tar.bz2`
-* `$ mv eigen-eigen-b9cd8366d4e8 eigen-3.2.10`
-* `$ rm 3.2.10.tar.bz2`
+* Extract: `$ tar xf 3.3.9.tar.bz2`
+* `$ rm 3.3.9.tar.bz2`
 * No build is required, eigen is a header-only library.
 
 ## HDF5
 * **Optional**; required if you want to be able to read arbitrary HDF5 files.
-* Go to the [HDF5 group download page](https://confluence.hdfgroup.org/display/support/Downloads), click on the version you want to use (e.g. 1.12.2), and download the respective CMake source bundle (e.g. CMake-hdf5-1.12.2.tar.gz).
+* Go to the [HDF5 group download page](https://confluence.hdfgroup.org/display/support/Downloads), click on the version you want to use (e.g., 1.12.2, assumes for the rest of these instructions, replace if using a different version), and download the respective CMake source bundle (e.g. CMake-hdf5-1.12.2.tar.gz).
 * Extract the archive.
 * Change the options to build static libraries. For that, you need to uncomment one line in HDF5options.cmake; change
 
@@ -90,13 +89,13 @@ See [[Build Instructions ITK]].
 
 * Execute `build-unix.sh` to build
 * For more information, see the [CMake build instructions](https://portal.hdfgroup.org/display/support/Building+HDF5+with+CMake) of the HDF5 group
-* After the build has finished, run the created file "HDF5-1.10.x-Linux.sh"
+* After the build has finished, run the created file "HDF5-1.12.2-Linux.sh"
 * Choose a location of your choice as installation destination
-* If you want to shorten the path, only the content of the 1.10.x directory under HDF\_Group/HDF5 is required, you can move it to a shorter path (e.g. /workspace/hdf5-1.10.7, such that you have the directories /workspace/hdf5-1.10.7/bin, /workspace/hdf5-1.10.7/lib, etc...)
-* In the open\_iA build, specify HDF5\_DIR as the share/cmake/hdf5 subdirectory of the install location, e.g. /workspace/hdf5-1.10.7/share/cmake/hdf5
+* If you want to shorten the path, only the content of the `1.12.2` directory under HDF\_Group/HDF5 is required, you can move it to a shorter path (e.g. /workspace/hdf5-1.12.2, such that you have the directories /workspace/hdf5-1.12.2/bin, /workspace/hdf5-1.12.2/lib, etc...)
+* In the open\_iA build, specify HDF5\_DIR as the share/cmake/hdf5 subdirectory of the install location, e.g. /workspace/hdf5-1.12.2/share/cmake/hdf5
 
 ## ASTRA Toolbox
-* **Optional**; required for the AstraReconstruction module (open\_iA >= 2017.08)
+* **Optional**; required for the AstraReconstruction module
 * Building this library requires several other libraries:
   * NVidia CUDA SDK (install from repositories, e.g. `$ sudo apt install nvidia-cuda-dev`, or download installer from https://developer.nvidia.com/cuda-downloads. **Note:** You will also have to make sure CUDA is set up properly, see e.g. http://docs.nvidia.com/cuda/cuda-installation-guide-linux/index.html)
   * Boost (install from repositories: `$ sudo apt install libboost-dev`)
@@ -125,8 +124,8 @@ See [[Build Instructions ITK]].
   * Wait for the configure run to finish.
   * There will be some errors. Set the following configuration:
   * Set `CMAKE_BUILD_TYPE` to the same value you used for VTK and ITK.
-  * Set `ITK_DIR`: `/workspace/ITK/bin-4.13.0`
-  * In case you want to enable HDF5 support, set `HDF5_DIR` to the `HDF_Group/HDF5/1.10.x/share/cmake` subdirectory of where you extracted the HDF5 build files.
+  * Set `ITK_DIR`: `/workspace/ITK/bin-5.2.1`
+  * In case you want to enable HDF5 support, set `HDF5_DIR` to the `HDF_Group/HDF5/1.12.2/share/cmake` subdirectory of where you extracted the HDF5 build files.
   * Enable the modules you want to build (by enabling any of the Module_[ModuleName] options, or by enabling `openiA_BUILD_ALL_MODULES` to automatically enable all modules)
   * Click "Configure" again.
   * When CMake does not report errors anymore when Configuring, click "Generate". 
