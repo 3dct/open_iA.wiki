@@ -10,7 +10,7 @@ Up to [Windows Build](Windows-Build#vtk) / [Linux Build](Linux-Build#vtk).
 * Specify `vtk-src-dir` under "Where is the source code", and an arbitrary `vtk-bin-dir` (e.g. C:\Tools\vtk\bin-9.1.0) under "Where to build the binaries".
 * Press "Configure".
 * Press "Yes" when asked whether the build directory should be created.
-* When asked, specify the desired generator; e.g. "Visual Studio 16 2019" or "Visual Studio 17 2022" on Windows, or "Ninja" / "Unix Makefiles" on Linux; these generators are the ones that we use internally; choosing another generator should be no problem, but as we haven't tested them, you might encounter problems, if so please [let us know](https://github.com/3dct/open_iA/issues)!
+* When asked, specify the desired generator; e.g. "Visual Studio 16 2019" / "Visual Studio 17 2022" on Windows, or "Ninja" / "Unix Makefiles" on Linux; these generators are the ones that we use internally; choosing another generator should be no problem, but as we haven't tested them, you might encounter problems, if so please [let us know](https://github.com/3dct/open_iA/issues)!
 * Typically, you'll want to leave "Use default native compilers" checked; choose "Specify native compilers" if you know what you're doing and you want to use a different compiler (which you will be required to select in a next step).
 * Depending on which version of VTK you are using, the options to set vary:
 
