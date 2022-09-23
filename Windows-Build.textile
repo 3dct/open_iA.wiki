@@ -16,21 +16,21 @@ For these libraries, we usually try to support the latest versions. If those don
 ## Visual Studio
 
 ### Which version should I pick?
-open\_iA should compile fine under Visual Studio 2019 and 2022. Older versions are not actively used anymore and might therefore fail in compiling newer developments which start to use newer C++ (14, 17, 20, ...) features. The version of Visual Studio to choose is also very important to consider in case you want to use any module requiring CUDA (AstraReconstruction and AI, currently):
+We currently build open\_iA using Visual Studio 2019 and 2022. Older versions are not actively used anymore and might therefore fail in compiling newer developments which start to use newer C++ (14, 17, 20, ...) features. The version of Visual Studio to choose is also important to consider in case you want to use any module requiring CUDA (AstraReconstruction and AI, currently):
 
 - First, make sure to choose a version of Visual Studio supported by the CUDA toolkit version you are using.
   This was more critical with previous CUDA versions; CUDA toolkit version 11.7 seems to be compatible to
   Visual Studio 2019 and 2022, according to [NVidia's documentation](https://docs.nvidia.com/cuda/cuda-installation-guide-microsoft-windows/index.html).
 
-- In case you are thinking about building the **ASTRAReconstruction** module, consider that
-  the official source code releases are tailored for Visual Studio 2019 and CUDA 10.2. You
-  can of course adapt them to another Visual Studio / CUDA version (and the
-  [open_iA superbuild](https://github.com/3dct/open_iA-superbuild) already contains
-  patches that do this, but they might not work in all situations).
+- In case you are thinking about building the **ASTRAReconstruction** module, check its [build instructions](http://astra-toolbox.com/docs/install.html#windows-from-source-using-visual-studio-2015) and consider that
+  the official source code releases are tailored for specific versions of Visual Studio and CUDA, and
+  will require adaptation for other versions.
  
 - In case you are building the **AI module** with CUDA backend, you will want to make sure that
   the CUDA and cuDNN library versions you are using are compatible with the one that the onnx runtime was built
   against, see [its requirement table](https://onnxruntime.ai/docs/execution-providers/CUDA-ExecutionProvider.html#requirements).
+
+**Note:** The [open_iA superbuild](https://github.com/3dct/open_iA-superbuild) contains patches that adapt for example the Astra build to VS 2019/2022; so consider using it!
 
 ### Installation
 Make sure that the "Desktop Development with C++" workload is selected for installation.
@@ -54,7 +54,6 @@ See [[Build Instructions VTK]].
 ## ITK
 See [[Build Instructions ITK]].
 
-
 ## Eigen
 *Optional* - only a soft requirement for SegmentationRandomWalker module; it works without Eigen, using vtk's vnl math libraries, but will be a bit faster with it.
 
@@ -64,13 +63,13 @@ See [[Build Instructions ITK]].
 * During open\_iA build, set EIGEN3_INCLUDE_DIR to this directory (eigen extracts its own subfolder, e.g. `eigen-eigen-5a0156e40feb` for version 3.3.4; you can of course rename this folder, just make sure the directory you use as EIGEN3_INCLUDE_DIR is the topmost one from the zip file that contains a `README.md`).
 
 ## HDF5
-*Optional* - required if you want to be able to read arbitrary HDF5 files (open\_iA >= 2017.11).
+*Optional* - required if you want to be able to read arbitrary HDF5 files.
 
 * In the following we only list the essential build steps. For more detailed information, please refer to the [HDF5 group's support page on CMake build instructions](https://confluence.hdfgroup.org/display/support/Building+HDF5+with+CMake)
 * Prerequisites: [NSIS (Nullsoft Scriptable Installer System)](http://nsis.sourceforge.net) must be installed.
-* Go to the [HDF5 group download page](https://confluence.hdfgroup.org/display/support/Downloads), click on the latest 1.10.x release there in the "Looking for a specific release?" section (e.g. 1.10.2), there download respective CMake source bundle (e.g. CMake-hdf5-1.10.2.zip).
+* Go to the [HDF5 group download page](https://confluence.hdfgroup.org/display/support/Downloads), click on the version you want to use (e.g. 1.12.2), there download respective CMake source bundle (e.g. CMake-hdf5-1.12.2.zip).
 * Unpack this zip file into a directory of your choice.
-* Find the build script for your operating system and build environment. On Windows, for Visual Studio 2015 64 bit, this is build-VS2015-64.bat
+* Find the build script for your operating system and build environment. On Windows, for Visual Studio 2019 64 bit, this is build-VS2019-64.bat
 * Uncomment two lines in HDF5options.cmake; change
 
     `#set (ADD_BUILD_OPTIONS "${ADD_BUILD_OPTIONS} -DBUILD_SHARED_LIBS:BOOL=OFF")`
@@ -85,7 +84,6 @@ See [[Build Instructions ITK]].
 
     `set(ADD_BUILD_OPTIONS "${ADD_BUILD_OPTIONS} -DBUILD_TESTING:BOOL=OFF")`
 
-  Note that for versions prior to 2018.12, HDF5 was linked dynamically; there you should not uncomment the `SHARED_LIBS` line; you might want to add `STATIC_ONLY=NO` to the build options in build script. The line will then probably read like this: `ctest -S HDF5config.cmake,BUILD_GENERATOR=VS201564,STATIC_ONLY=NO -C Release -V -O hdf5.log`
 * Execute the build script, the library will be built
 * Find the generated installer. This is an executable file, e.g. HDF5-1.10.1-win64.exe
 * Run the installer
@@ -93,22 +91,23 @@ See [[Build Instructions ITK]].
 
 ## ASTRA Toolbox
 *Optional* - only required if you want to build and use the ASTRA Toolbox and its reconstruction methods from within open\_iA.
+**Note:** The [open_iA superbuild](https://github.com/3dct/open_iA-superbuild) can automatically adapt the Astra build for specific versions of Visual Studio and CUDA, so consider using it instead of manually building ASTRA yourself!
 
 Building this library requires several other libraries:
 * NVidia CUDA SDK (install the version for your Windows version from https://developer.nvidia.com/cuda-downloads)
-* boost (e.g. 1.64.0: https://dl.bintray.com/boostorg/release/1.64.0/source/boost_1_64_0.zip) 
+* boost (e.g. 1.78.0: https://boostorg.jfrog.io/artifactory/main/release/1.78.0/source/boost_1_78_0.zip) 
   * To build, first execute  `bootstrap.bat`
-  * Then, to build boost (with VS 2015) in 64 bit, open a Visual Studio 2015 command line ("VS2015 x64 Native Tools Command Prompt")
+  * Then, to build boost (with VS 2019) in 64 bit, open a Visual Studio 2019 command line ("VS2019 x64 Native Tools Command Prompt")
   * In that command prompt, execute this command:
-	`b2 -j8 toolset=msvc-14.0 address-model=64 architecture=x86 link=static threading=multi runtime-link=shared --build-type=complete stage`
+	`b2 -j8 toolset=msvc-14.2 address-model=64 architecture=x86 link=static threading=multi runtime-link=shared --build-type=complete stage`
   * (Optional:) To verify that the built libs are 64 bit: 
     * In the command prompt opened before, use this command: `dumpbin /headers stage/lib/boost-xyz.lib | findstr machine` 
-    * Make sure you replace "boost-xyz.lib" with the actual name of one of the .lib files in the stage/lib directory (e.g. libboost_chrono-vc140-mt-1_64.lib for version 1.64 of boost and version 2015 of visual studio)
+    * Make sure you replace "boost-xyz.lib" with the actual name of one of the .lib files in the stage/lib directory (e.g. libboost_chrono-vc142-mt-1_78.lib for version 1.78 of boost and version 2019 of visual studio)
     * There should be some output (if there's none, the path to the .lib is probably not correct)
     * If there is output, and it shows "8664 machine (x64)" at least once, then the boost libraries were successfully built for 64 bit
   * see also: https://stackoverflow.com/a/43950508/671366 / https://stackoverflow.com/a/35223257/671366
 
-* Download the latest version of the astra source code for windows from http://astra-toolbox.com (e.g. 1.8, http://astra-toolbox.com/files/astra-1.8/astra-1.8.zip) and extract to C:\Tools\astra
+* Download the latest version of the astra source code for windows from http://astra-toolbox.com (e.g. 2.1, http://astra-toolbox.com/files/astra-2.1.0/astra-2.1.0.zip) and extract to C:\Tools\astra
 * Follow the [build instructions on the ASTRA Toolbox homepage](http://astra-toolbox.com/docs/install.html#windows-from-source-using-visual-studio-2015), except that in Visual Studio, only build the astra_vc14 project.
 
 **Note:** To properly run with larger datasets, currently the GPU timeout has to be increased. See e.g. https://stackoverflow.com/a/17187135/671366 for details. In short, add a DWORD key named `TdrDelay` in the registry under `HKEY_LOCAL_MACHINE\System\CurrentControlSet\Control\GraphicsDrivers`, and enter some numeric value, which is the new timeout in seconds (default is 2, try e.g. 30 or 60). You'll have to restart your Windows for this change to be effective.
@@ -130,12 +129,12 @@ Building this library requires several other libraries:
 ## open\_iA
 * Clone from source (https://github.com/3dct/open_iA.git) into an arbitrary source directory open\_iA-src-dir, e.g. C:\Tools\open\_iA\src. Make sure that the full path you choose for vtk-src-dir (and vtk-bin-dir, below) is not too long, otherwise you might see errors regarding the command line for moc being to long (see also troubleshooting below).
 * Run CMake
-* Specify source directory open\_iA-src-dir, and an arbitrary open\_iA-bin-dir (e.g. C:\Tools\open\_iA\bin-vs2015)
+* Specify source directory open\_iA-src-dir, and an arbitrary open\_iA-bin-dir (e.g. C:\Tools\open\_iA\bin)
 * Press "Configure".
-* When asked, specify "Visual Studio 14 2015 Win64" as generator, leave "Use default native compilers" checked. You will receive an error that CMake couldn't find ITK.
+* When asked, specify "Visual Studio 16 2019 Win64" as generator, leave "Use default native compilers" checked. You will receive an error that CMake couldn't find ITK.
 * Set ITK_DIR to itk-bin-dir
 * Press "Configure" again.
-* You might receive an error message that Qt5_DIR couldn't be determined. In that case, set the `Qt5_DIR` variable to the `version/buildtype/lib/cmake/Qt5` sub-directory of the Qt installation folder (with Qt 5.9.x and the Visual Studio 2015 64 bit build installed, this would be Qt-installation-dir/5.9/msvc2015_64/lib/cmake )
+* You might receive an error message that Qt couldn't be found. In that case, set the `Qt6_DIR` variable to the `version/buildtype/lib/cmake/Qt6` (or Qt5 for Qt < 6.0.0) sub-directory of the Qt installation folder (with Qt 6.3.2 and the Visual Studio 2019 64 bit build installed, this would be Qt-installation-dir/6.3.2/msvc2019_64/lib/cmake )
 * If you want to be able to load HDF5 files, set HDF5_DIR to the 'cmake' subdirectory of where you installed the HDF5 library (see the section on HDF5 above).
 * Press "Configure". It should run through without errors.
 * Enable any modules you want to build (the Module_xyz flags). These Modules contain the [[Filters]] and [[Tools]] that make up much of the functionality of open\_iA. In case you want to build all modules, set the `openiA_BUILD_ALL_MODULES` flag (see the [Build Options](Build-Options-open_iA)).
@@ -146,7 +145,7 @@ Building this library requires several other libraries:
     * For VTK >= 9: Set `OpenVR_INCLUDE_DIR` and `OpenVR_LIBRARY` (See [[Build Instructions VTK]] for details).
 * Press "Configure". it should run through without errors.
 * Press "Generate".
-* Open "open\_iA.sln" in open\_iA-bin-dir in VS 2015, and build the desired configuration(s) (for example Debug).
+* Open "open\_iA.sln" in open\_iA-bin-dir in Visual Studio 2019, and build the desired configuration(s) (for example Debug).
 
 ## Additional open_iA build options
 See [[Build Options open_iA]].
