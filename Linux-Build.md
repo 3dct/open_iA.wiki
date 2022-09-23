@@ -59,7 +59,7 @@ See [[Build Instructions ITK]].
 ## eigen
 * **Optional**; only used in RandomWalker algorithm in Segmentation module, and optional there
 * Download a suitable version from http://eigen.tuxfamily.org to `/workspace/`.
-  **Note:** If using ITK >= 5.0.0, use a 3.3.x version of eigen; if you use ITK <= 4.13.x, use a 3.2.x eigen version
+  **Note:** Use a 3.3.x version of eigen
 * Open a command line in `/workspace`.
 * Extract: `$ tar xf 3.2.10.tar.bz2`
 * `$ mv eigen-eigen-b9cd8366d4e8 eigen-3.2.10`
@@ -67,8 +67,8 @@ See [[Build Instructions ITK]].
 * No build is required, eigen is a header-only library.
 
 ## HDF5
-* **Optional**; required if you want to be able to read arbitrary HDF5 files (open\_iA >= 2017.11).
-* Go to the [HDF5 group download page](https://portal.hdfgroup.org/display/support/Downloads), click on the latest 1.10.x release there in the "Looking for a specific release?" section (e.g. 1.10.7), there download respective CMake source bundle (e.g. CMake-hdf5-1.10.7.tar.gz).
+* **Optional**; required if you want to be able to read arbitrary HDF5 files.
+* Go to the [HDF5 group download page](https://confluence.hdfgroup.org/display/support/Downloads), click on the version you want to use (e.g. 1.12.2), and download the respective CMake source bundle (e.g. CMake-hdf5-1.12.2.tar.gz).
 * Extract the archive.
 * Change the options to build static libraries. For that, you need to uncomment one line in HDF5options.cmake; change
 
@@ -78,9 +78,7 @@ See [[Build Instructions ITK]].
 
     `set (ADD_BUILD_OPTIONS "${ADD_BUILD_OPTIONS} -DBUILD_SHARED_LIBS:BOOL=OFF")`
 
-  **Note that for versions prior to 2018.12, HDF5 was linked dynamically; if you are building such an old version, you should not uncomment the `SHARED_LIBS` line.**
-
-* In some previous versions, you could also disable the testing build, by changing
+* You could also disable the testing build, by changing
 
     `#set(ADD_BUILD_OPTIONS "${ADD_BUILD_OPTIONS} -DBUILD_TESTING:BOOL=OFF")`
 
@@ -88,7 +86,7 @@ See [[Build Instructions ITK]].
 
     `set(ADD_BUILD_OPTIONS "${ADD_BUILD_OPTIONS} -DBUILD_TESTING:BOOL=OFF")`
 
-  **In recent 1.10.x versions, this leads to an unsuccessful build, however; so best leave the line commented out.**
+  but not that this also requires adding ` --no-tests=ignore` to the ctest options in `build-VS2019-64.bat`
 
 * Execute `build-unix.sh` to build
 * For more information, see the [CMake build instructions](https://portal.hdfgroup.org/display/support/Building+HDF5+with+CMake) of the HDF5 group
