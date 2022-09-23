@@ -12,9 +12,9 @@ Other versions might work, but are untested; it is possible that you encounter p
 
 ## Libraries
 * CUDA 10.x - 11.x (11.2 recommended)
-* ITK 4.12.2 - 5.2.1 (>= 5.2 recommended)
-* VTK 8.0.0 - 9.2.0rc2 (>= 9.1.0 recommended)
-* Qt 5.9.0 - 6.3.1 (>= 5.15.0 recommended)
+* ITK 5.0.0 - 5.2.1 (>= 5.2 recommended)
+* VTK 9.0.0 - 9.2.0rc2 (>= 9.1.0 recommended)
+* Qt 5.12.0 - 6.3.1 (>= 5.15.0 recommended)
 * Eigen 3.2.10 - 3.3.9
 * HDF5 1.10.x - 1.12.x
 * OpenVR SDK 1.9.15 - 1.16.8
