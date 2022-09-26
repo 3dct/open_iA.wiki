@@ -3,7 +3,10 @@ Up to [Build Environment](Building-open_iA).
 The easiest way to set up a working build environment for open_iA in an *automated fashion* is through using [our superbuild](https://github.com/3dct/open_iA-superbuild).
 In contrast, this document provides detailed instructions on how to *manually* set up a build environment for open\_iA on Windows with Visual Studio. 
 
+
+
 ## Prerequisites
+
 * [Visual Studio](https://www.visualstudio.com) (Community Edition is sufficient, see below on version guidance)
 * Windows SDK (e.g. [8.1](https://developer.microsoft.com/en-us/windows/downloads/windows-8-1-sdk) (typically installed already by the Visual Studio installer!)
 * [CMake](http://www.cmake.org/cmake/resources/software.html) (>= 3.14.x required for latest sources)
@@ -13,16 +16,20 @@ In contrast, this document provides detailed instructions on how to *manually* s
 
 For these libraries, we usually try to support the latest versions. If those don't work for you, check [[our compatibility list|Compatibility]]!
 
+
+
 ## Visual Studio
 
 ### Which version should I pick?
-We currently build open\_iA using Visual Studio 2019 and 2022. Older versions are not actively used anymore and might therefore fail in compiling newer developments which start to use newer C++ (14, 17, 20, ...) features. The version of Visual Studio to choose is also important to consider in case you want to use any module requiring CUDA (AstraReconstruction and AI, currently):
+
+We currently build open\_iA using Visual Studio 2019 and 2022. Older versions are not actively used anymore and might therefore fail in compiling newer developments which start to use newer C++ features. The version of Visual Studio to choose is also important to consider in case you want to use any module requiring CUDA (AstraReconstruction and AI, currently):
 
 - First, make sure to choose a version of Visual Studio supported by the CUDA toolkit version you are using.
   This was more critical with previous CUDA versions; CUDA toolkit version 11.7 seems to be compatible to
   Visual Studio 2019 and 2022, according to [NVidia's documentation](https://docs.nvidia.com/cuda/cuda-installation-guide-microsoft-windows/index.html).
 
-- In case you are thinking about building the **ASTRAReconstruction** module, check its [build instructions](http://astra-toolbox.com/docs/install.html#windows-from-source-using-visual-studio-2015) and consider that
+- In case you are thinking about building the **ASTRAReconstruction** module, check its
+  [build instructions](http://astra-toolbox.com/docs/install.html#windows-from-source-using-visual-studio-2015) and consider that
   the official source code releases are tailored for specific versions of Visual Studio and CUDA, and
   will require adaptation for other versions.
  
@@ -32,29 +39,51 @@ We currently build open\_iA using Visual Studio 2019 and 2022. Older versions ar
 
 **Note:** The [open_iA superbuild](https://github.com/3dct/open_iA-superbuild) contains patches that adapt for example the Astra build to VS 2019/2022; so consider using it!
 
+
+
 ### Installation
+
 Make sure that the "Desktop Development with C++" workload is selected for installation.
 
+
+
 ## Qt
+
 Typically you will want to use the pre-built binaries, see below. Only in very rare cases (e.g., when you're building with a Visual Studio version unsupported by Qt) you need to [[build Qt from source|Qt build from source]].
 
+
 ### Pre-built binaries
+
 Pre-built binaries are available for installation from within the Online Installer, available at [the Qt Open Source Development site](https://www.qt.io/download-open-source). The Online Installer offers multiple different binaries. Make sure sure to expand the sub-entries of the respective version you want to install, and **check only the box for the fitting binaries for the required binaries** (for a build with Visual Studio 2019 or 2022, this is the "MSVC 2019 64-bit" entry). If you also want to build the "Adaptive Thresholding" module of open_iA, also check the "Qt Charts" checkbox under "Additional libraries". If you need Qt just for open_iA, uncheck all other checkboxes. Otherwise **you will end up with an unnecessarily huge Qt installation folder**.
 
+
 ### Qt VS Addin
+
 To enable expansion of Qt types in Visual Studio debugger, you might want to install the latest Qt VS addin from here: https://visualstudiogallery.msdn.microsoft.com/c89ff880-8509-47a4-a262-e4fa07168408
 For Visual Studio 2019 and 2022, the Qt addin directly available in its extension menu works just fine.
 
+
+
 ## VTK
+
 See [[Build Instructions VTK]].
 
+
+
 ## OpenCL
+
 *Optional* - only required for the GPU-accelerated versions of some filters in ITK (which are used in open\_iA if available), as well as for the [[DreamCaster]] module. See [[Build Instructions OpenCL]].
 
+
+
 ## ITK
+
 See [[Build Instructions ITK]].
 
+
+
 ## Eigen
+
 *Optional* - only a soft requirement for SegmentationRandomWalker module; it works without Eigen, using vtk's vnl math libraries, but will be a bit faster with it.
 
 * Download latest version from the [Eigen page](http://eigen.tuxfamily.org).
@@ -62,7 +91,10 @@ See [[Build Instructions ITK]].
 * This is a header-only library; there is no need to build it.
 * During open\_iA build, set EIGEN3_INCLUDE_DIR to this directory (eigen extracts its own subfolder, e.g. `eigen-eigen-5a0156e40feb` for version 3.3.4; you can of course rename this folder, just make sure the directory you use as EIGEN3_INCLUDE_DIR is the topmost one from the zip file that contains a `README.md`).
 
+
+
 ## HDF5
+
 *Optional* - required if you want to be able to read arbitrary HDF5 files.
 
 * In the following we only list the essential build steps. For more detailed information, please refer to the [HDF5 group's support page on CMake build instructions](https://confluence.hdfgroup.org/display/support/Building+HDF5+with+CMake)
@@ -91,7 +123,10 @@ See [[Build Instructions ITK]].
 * Run the installer
 * Note down the location where you install the library, you later have to add the 'cmake/hdf5' subdirectory of the install location as 'HDF5_DIR' during CMake-Configuration of open_iA
 
+
+
 ## ASTRA Toolbox
+
 *Optional* - only required if you want to build and use the ASTRA Toolbox and its reconstruction methods from within open\_iA.
 **Note:** The [open_iA superbuild](https://github.com/3dct/open_iA-superbuild) can automatically adapt the Astra build for specific versions of Visual Studio and CUDA, so consider using it instead of manually building ASTRA yourself!
 
@@ -114,7 +149,10 @@ Building this library requires several other libraries:
 
 **Note:** To properly run with larger datasets, currently the GPU timeout has to be increased. See e.g. https://stackoverflow.com/a/17187135/671366 for details. In short, add a DWORD key named `TdrDelay` in the registry under `HKEY_LOCAL_MACHINE\System\CurrentControlSet\Control\GraphicsDrivers`, and enter some numeric value, which is the new timeout in seconds (default is 2, try e.g. 30 or 60). You'll have to restart your Windows for this change to be effective.
 
+
+
 ## OpenVR
+
 *Optional* - only required if you want to build the VR module.
 
 - Download and install Steam from https://store.steampowered.com/
@@ -122,13 +160,19 @@ Building this library requires several other libraries:
 - In the "Library", there should be an entry "SteamVR" in the list on the left -> Install
 - You'll also require the [OpenVR SDK](https://github.com/ValveSoftware/openvr/releases) for the [VTK Build](Build-Instructions-VTK) and the open_iA build (see below).
 
+
+
 ## onnx runtime
+
 * Optional* - only required if you want to build the AI module.
 
 - Download and extract an [onnx runtime release](https://github.com/microsoft/onnxruntime/releases) (**Note:** Currently, we recommend choosing the version with CUDA backend (packages with "gpu" in the name), since DirectML support seems limited to cutting-edge Windows versions.
 - Make sure that you use a matching CUDA and Visual Studio version (see [Which version of Visual Studio should I pick?](#which-visual-studio-version-should-i-pick) above).
 
+
+
 ## open\_iA
+
 * Clone from source (https://github.com/3dct/open_iA.git) into an arbitrary source directory open\_iA-src-dir, e.g. C:\Tools\open\_iA\src. Make sure that the full path you choose for vtk-src-dir (and vtk-bin-dir, below) is not too long, otherwise you might see errors regarding the command line for moc being to long (see also troubleshooting below).
 * Run CMake
 * Specify source directory open\_iA-src-dir, and an arbitrary open\_iA-bin-dir (e.g. C:\Tools\open\_iA\bin)
@@ -149,8 +193,13 @@ Building this library requires several other libraries:
 * Press "Generate".
 * Open "open\_iA.sln" in open\_iA-bin-dir in Visual Studio 2019, and build the desired configuration(s) (for example Debug).
 
+
+
 ## Additional open_iA build options
+
 See [[Build Options open_iA]].
+
+
 
 ## Troubleshooting
 
@@ -186,7 +235,7 @@ See [[Build Options open_iA]].
     * Open CMake, enter your open\_iA-bin-dir under "Where to build the binaries"
     * Press "Configure"
     * Make sure that the files you deleted in step 2 and 3 were recreated
-    * Open "open\_iA.sln" in open\_iA-bin-dir in Visual Studio 2015
+    * Open "open\_iA.sln" in open\_iA-bin-dir in Visual Studio
     * You can check whether the paths were properly set:
       * Go to the ALL_BUILD or open_iA project
       * Right click on the project, select "Properties"
