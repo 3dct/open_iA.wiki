@@ -2,30 +2,44 @@
 
 Here we list the build tool and library versions that the current develop branch is tested with daily.
 Build problems with any of these versions are therefore typically fixed within a short time.
-Other versions might work, but are untested; it is possible that you encounter permanent build problems there.
+Other versions might work, but are untested; it is possible that you encounter permanent build problems there;
+let us know in the [https://github.com/3dct/open_iA/issues](issue tracker), we might be able to help.
+
 
 ## Build Environments
-* General requirement: (Reasonable) support for C++ 14
-* Operating systems: Windows 10, 11; Linux: Ubuntu 18.04, 20.04, 22.04; CentOS 7; Fedora 35, 36
-* Compilers: Visual Studio 2019, 2022; g++ 7.3.1, 11.2.0, 11.2.1; clang 10, 14
-* CMake 3.14.0, 3.16.3, 3.20.5, 3.22.1, 3.22.2, 3.23.2, 3.24.2
+
+- Operating systems: Windows 10, 11; Linux: Ubuntu 18.04, 20.04, 22.04; CentOS 7; Fedora 35, 36
+- Compilers:
+    - general requirement: support for C++ 14
+    - Visual Studio 2019, 2022;
+    - g++ 7.3.1, 11.2.0, 11.2.1;
+    - clang 10, 14
+- CMake 3.14.0, 3.16.3, 3.20.5, 3.22.1, 3.22.2, 3.23.2, 3.24.2
+
 
 ## Libraries
-* CUDA 10.x - 11.x (11.2 recommended)
-* ITK 5.0.0 - 5.2.1 (>= 5.2 recommended)
-* VTK 9.0.0 - 9.2.0rc2 (>= 9.1.0 recommended)
-* Qt 5.12.0 - 6.3.1 (>= 5.15.0 recommended)
-* Eigen 3.2.10 - 3.3.9
-* HDF5 1.10.x - 1.12.x
-* OpenVR SDK 1.9.15 - 1.16.8
+
+- CUDA 10.x - 11.x (11.7 recommended)
+- ITK 5.0.0 - 5.2.1 (>= 5.2 recommended)
+- VTK 9.0.0 - 9.2.0rc2 (>= 9.1.0 recommended)
+- Qt 5.12.0 - 6.3.2 (>= 6.0.0 recommended)
+- Eigen 3.2.10 - 3.3.9
+- HDF5 1.10.x - 1.13.x
+- OpenVR SDK 1.9.15 - 1.23.7
+
 
 ## CPU requirements
-* AVX + SSE 4.2 extensions required in all builds >= 2019.12, can be turned off optionally (see `openiA_AVX_SUPPORT` in [[Build Options]])
-* SSE 4.1 extensions required in all builds
+
+- SSE 4.1 & 4.2 extensions required in all builds
+- AVX support can be turned on optionally (see `openiA_AVX_SUPPORT` in [[Build Options]])
+
+
 
 # Information on old versions
+
 Here we list the versions of libraries and tools we used to build older [binary open\_iA releases](https://github.com/3dct/open_iA/releases).
 **Note:** Since open\_iA 2020.01, we report information on used libraries and build environment via "Help"->"Build information".
+
 
 ## open\_iA 2019.12
 
@@ -33,22 +47,14 @@ The [released installers](https://github.com/3dct/open_iA/releases/tag/2019.12) 
 - All released versions: ITK 5.0.1, Astra Toolbox 1.9.9 (git revision 06322245 (built with boost 1.72.0 on Windows / boost 1.58 on Linux Mint), Qt 5.14.0, CMake 3.16.2, HDF5 1.10.6 on Windows / 1.10.5 on Linux (due to build problems there with 1.10.6), eigen 3.3.7, vtk 8.2.0 (OpenGL2 backend, with a minor parallel coordinate chart fix: https://gitlab.kitware.com/vtk/vtk/issues/17441), OpenVR 1.9.15, [ICD OpenCL](https://github.com/KhronosGroup/OpenCL-ICD-Loader)
 - Linux version: g++ 5.4.0 (Ubuntu 5.4.0-6ubuntu1~16.04.11), CUDA SDK 8.0
 - Windows version: Visual Studio 2019 16.4.2 / Windows SDK 10.0.17763.132 on Windows 10 (version 1909, Build 18363.535), CUDA SDK 10.2
+- Libraries this version was tested with:
+    - CUDA 8.0 - 10.2
+    - ITK 4.10.0 - 5.1.0 RC1
+    - VTK 8.0.0 - 8.2.0
+    - Qt 5.9.0 - 5.14.0
+    - Eigen 3.2.10 - 3.3.7
+    - HDF5 1.10.6
 
-### Typical Build Tools
-
-- Visual Studio 2015-2019 (pre-built Qt for VS2017 also works with VS2019)
-- g++ 4.8.x - 9.x
-- clang 6.x - 9.x
-- CMake 3.8 - 3.16.x
-
-### Libraries accepted by our build system
-
-- CUDA 8.0 - 10.x (10.2 currently)
-- ITK 4.10.0 - latest (5.1.0 RC1 currently)
-- VTK 8.0.0 - latest (8.2.0 currently)
-- Qt 5.9.0 - latest (5.14.0 currently)
-- Eigen 3.2.10 - latest (3.3.7 currently)
-- HDF5 1.10.x (1.10.6 currently)
 
 ## open\_iA 2019.07
 
@@ -60,51 +66,32 @@ The [released installers](https://github.com/3dct/open_iA/releases/tag/2019.07) 
 - Windows "normal" version: Visual Studio 2017 15.9.14 on Windows 10, CUDA SDK 10.1
 - Windows Compatibility version: Visual Studio 2015 version 14.0.25431.01 Update 3 on Windows 7, CUDA SDK 8.0
 - VTK was always built with a minor parallel coordinate chart fix: https://gitlab.kitware.com/vtk/vtk/issues/17441
+- Build Tools / Libraries this version was tested with:
+    - Visual Studio 2015-2017 (preliminary tests with 2019)
+    - g++ 4.8.x - 9.x
+    - clang 6.x - 9.x (supported only by current develop branch)
+    - CMake 3.8 - 3.16.x
+    - CUDA 8.0 - 10.1
+    - ITK 4.10.0 - 5.0.1
+    - VTK 8.0.0 - 8.2.0
+    - Qt 5.9.0 - 5.13.2
+    - Eigen 3.2.10 - 3.3.7
+    - HDF5 1.10.5
 
-### Typical Build Operating Systems
-* Windows 7-10
-* Linux Distributions:
-  * Ubuntu 16.04/18.04 LTS
-  * Linux Mint 18.1
-* Mac OS 10.13 High Sierra / 10.14 Mojave
-
-### Typical Build Tools
-* Visual Studio 2015-2017 (preliminary tests with 2019)
-* g++ 4.8.x - 9.x
-* clang 6.x - 9.x (supported only by current develop branch)
-* CMake 3.8 - 3.16.x
-
-### Libraries accepted by our build system
-* CUDA 8.0 - 10.x (10.1 currently)
-* ITK 4.10.0 - latest (5.0.1 currently)
-* VTK 8.0.0 - latest (8.2.0 currently)
-* Qt 5.9.0 - latest (5.13.2 currently)
-* Eigen 3.2.10 - latest (3.3.7 currently)
-* HDF5 1.10.x (1.10.5 currently)
 
 ## open\_iA 2019.03
 
 The [released installers](https://github.com/3dct/open_iA/releases/tag/2019.03) were built with:
 
-* Windows 10, Visual Studio 2015 (14.0.25431.01 Update 3), CMake 3.13.4, Qt 5.12.1, VTK 8.2.0 (OpenGL2 backend, with a minor parallel coordinate chart fix: https://gitlab.kitware.com/vtk/vtk/issues/17441), ITK 4.13.1, Eigen 3.3.7, HDF 1.10.5, CUDA SDK 8.0, Astra Toolbox master commit 8190865 (built with boost 1.67.0)
-* Linux version: Linux Mint 18.1 (glibc 2.23), g++ 5.4.0 (Ubuntu 5.4.0-6ubuntu1~16.04.10), CMake 3.13.4, Qt 5.12.1, VTK 8.2.0 (OpenGL2 backend, with a minor parallel coordinate chart fix: https://gitlab.kitware.com/vtk/vtk/issues/17441), ITK 4.13.1, Eigen 3.2.10, HDF 1.10.5, CUDA SDK 8.0, Astra Toolbox master commit 8190865 (built with boost 1.58.0)
-
-### Typical Build Operating Systems
-* Windows 8/10
-* Linux Distributions:
-  * Ubuntu 16.04/18.04 LTS
-  * Linux Mint 18.1
-* Mac OS 10.13 High Sierra / 10.14 Mojave
-
-### Typical Build Tools
-* Visual Studio 2015-2017 (recommended: 2015)
-* g++ 5.4.x - 8.x
-* CMake 3.8 - 3.13.x
-
-### Typical Libraries
-* CUDA 8.0 - 10.0 (recommended: 8.0)
-* ITK 4.9.0 - 4.13.1
-* VTK 7.0.0 - 8.2.0
-* Qt 5.9.7 - 5.12.1
-* Eigen 3.2.10 - 3.3.7 (3.3 branch doesn't seem to work under (older?) gcc versions)
-* HDF5 1.10.1-1.10.5
+- Windows 10, Visual Studio 2015 (14.0.25431.01 Update 3), CMake 3.13.4, Qt 5.12.1, VTK 8.2.0 (OpenGL2 backend, with a minor parallel coordinate chart fix: https://gitlab.kitware.com/vtk/vtk/issues/17441), ITK 4.13.1, Eigen 3.3.7, HDF 1.10.5, CUDA SDK 8.0, Astra Toolbox master commit 8190865 (built with boost 1.67.0)
+- Linux version: Linux Mint 18.1 (glibc 2.23), g++ 5.4.0 (Ubuntu 5.4.0-6ubuntu1~16.04.10), CMake 3.13.4, Qt 5.12.1, VTK 8.2.0 (OpenGL2 backend, with a minor parallel coordinate chart fix: https://gitlab.kitware.com/vtk/vtk/issues/17441), ITK 4.13.1, Eigen 3.2.10, HDF 1.10.5, CUDA SDK 8.0, Astra Toolbox master commit 8190865 (built with boost 1.58.0)
+- Build Tools / Libraries this version was tested with:
+    - Visual Studio 2015-2017 (recommended: 2015)
+    - g++ 5.4.x - 8.x
+    - CMake 3.8 - 3.13.x
+    - CUDA 8.0 - 10.0
+    - ITK 4.9.0 - 4.13.1
+    - VTK 7.0.0 - 8.2.0
+    - Qt 5.9.7 - 5.12.1
+    - Eigen 3.2.10 - 3.3.7 (3.3 branch doesn't seem to work under (older?) gcc versions)
+    - HDF5 1.10.1 - 1.10.5
