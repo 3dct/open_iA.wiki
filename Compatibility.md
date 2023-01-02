@@ -33,7 +33,7 @@ let us know in the [issue tracker](https://github.com/3dct/open_iA/issues), we m
 ## CPU requirements
 
 - SSE 4.1 & 4.2 extensions required in all builds
-- AVX support can be turned on optionally (see `openiA_AVX_SUPPORT` in [[Build Options]])
+- AVX support can be turned on optionally (see `openiA_AVX_SUPPORT` in [Build Options](Build-Options-open_iA))
 
 
 
