@@ -8,24 +8,26 @@ let us know in the [https://github.com/3dct/open_iA/issues](issue tracker), we m
 
 ## Build Environments
 
-- Operating systems: Windows 10, 11; Linux: Ubuntu 18.04, 20.04, 22.04; CentOS 7; Fedora 35, 36
+- Operating systems: Windows 10, 11; Linux: Ubuntu 20.04, 22.04; Fedora 35, 36
 - Compilers:
-    - general requirement: support for C++ 14
-    - Visual Studio 2019, 2022;
+    - general requirement: support for C++ (14/)17
+    - [Visual Studio](https://visualstudio.microsoft.com/downloads/) (Community Edition) 2019, 2022 (2022 recommended)
     - g++ 7.3.1, 11.2.0, 11.2.1;
     - clang 10, 14
-- CMake 3.14.0, 3.16.3, 3.20.5, 3.22.1, 3.22.2, 3.23.2, 3.24.2
+- [CMake](https://cmake.org/download/) >= 3.14
 
 
 ## Libraries
 
-- CUDA 10.x - 11.x (11.7 recommended)
-- ITK 5.0.0 - 5.2.1 (>= 5.2 recommended)
-- VTK 9.0.0 - 9.2.0rc2 (>= 9.1.0 recommended)
-- Qt 5.12.0 - 6.3.2 (>= 6.0.0 recommended)
-- Eigen 3.2.10 - 3.3.9
-- HDF5 1.10.x - 1.13.x
-- OpenVR SDK 1.9.15 - 1.23.7
+- [ITK](https://itk.org/download/) 5.0.0 - 5.2.1 (>= 5.2 recommended); building with ITK 5.3.0 is currently not working, see [this discussion](https://discourse.itk.org/t/itk-build-error-in-itk-shapedneighborhooditerator/4861).
+- [VTK](https://vtk.org/download/) 9.0.0 - 9.2.2 (9.2.2 recommended)
+- [Qt](https://www.qt.io/download) 5.15.0 - 6.5.0 (>= 6.0 recommended)
+- optional: [boost](https://www.boost.org/) 1.78 - 1.81 (1.81 recommended)
+- optional: [CUDA Toolkit](https://developer.nvidia.com/cuda-downloads) >= 10.x - 11.x (11.7 recommended)
+- optional: [Eigen](https://eigen.tuxfamily.org/index.php?title=Main_Page) 3.2.10 - 3.3.9 (3.3.9 recommended)
+- optional: [HDF5](https://www.hdfgroup.org/downloads/hdf5/source-code/) 1.10.x - 1.13.x (1.12.2 recommended)
+- optional: [OpenVR SDK](https://github.com/ValveSoftware/openvr/releases) 1.9.15 - 1.23.7 (1.23.7 recommended)
+- optional: [ONNX runtime](https://github.com/microsoft/onnxruntime/releases) 1.9.0 - 1.13.1
 
 
 ## CPU requirements
