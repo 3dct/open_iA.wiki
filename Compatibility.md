@@ -3,7 +3,7 @@
 Here we list the build tool and library versions that the current develop branch is tested with daily.
 Build problems with any of these versions are therefore typically fixed within a short time.
 Other versions might work, but are untested; it is possible that you encounter permanent build problems there;
-let us know in the [https://github.com/3dct/open_iA/issues](issue tracker), we might be able to help.
+let us know in the [issue tracker](https://github.com/3dct/open_iA/issues), we might be able to help.
 
 
 ## Build Environments
