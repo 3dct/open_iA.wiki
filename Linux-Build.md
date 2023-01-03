@@ -137,6 +137,8 @@ See [[Build Options open_iA]].
 
 # Troubleshooting
 
+For more potential problems, see [the troubleshooting section of our superbuild](https://github.com/3dct/open_iA-superbuild#troubleshooting)
+
 ### /usr/bin/ld: cannot find -lomp
 **Problem:** Some of our modules are using OpenMP, and when using e.g. the clang compiler, this might require the installation of additional packages.
 
