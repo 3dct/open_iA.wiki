@@ -1,5 +1,7 @@
 Up to [Windows Build](Windows-Build#itk) / [Linux Build](Linux-Build#itk).
 
+See also the [official build instructions in the ITK wiki](https://itk.org/Wiki/ITK/Configuring_and_Building).
+
 ## Getting the Source Code
 * Download the latest release source archive (.zip for Windows, .tar.gz for Linux) from [ITK Downloads](https://itk.org/download/)
 * Extract to an arbitrary location from now on referred to as `itk-src-dir` (e.g. `C:\Tools\itk\src-5.2.1`). **Note:**
