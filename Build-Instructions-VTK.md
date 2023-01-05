@@ -1,5 +1,7 @@
 Up to [Windows Build](Windows-Build#vtk) / [Linux Build](Linux-Build#vtk).
 
+See also the [official VTK build instructions](https://gitlab.kitware.com/vtk/vtk/-/blob/master/Documentation/dev/build.md).
+
 ## Getting the Source Code
 * Download the latest release source archive (.tar.gz) from [VTK Downloads](https://vtk.org/download/).
 * Extract archive to an arbitrary folder; the folder containing the `CMakeLists.txt` is referenced on this page as `vtk-src-dir`, this could e.g. be `C:\Tools\vtk\VTK-9.1.0` on Windows or `/home/developer/devel/vtk/src-9.1.0` on Linux. **Note:** On Windows, make sure that the full path you choose for `vtk-src-dir` (and `vtk-bin-dir`, see below) is not too long (recommendation: below 25 characters in total), otherwise you might see errors regarding the command line for moc being too long.
