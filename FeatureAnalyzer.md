@@ -1,4 +1,4 @@
-[[http://www.3dct.at/cms2/images/PorosityAnalyzer.png]]
+[[images/tools_PorosityAnalyzer.png]]
 
 FeatureAnalyzer is generalization of the previously introduced [[PorosityAnalyzer]] tool, which allows to analyze dataset series as generated for exploring the parameter space of image processing workflows (including pre-filtering, segmentation, postprocessing or quantification) applied to XCT datasets of fiber-reinforced polymers. With a scatter plot matrix (SPLOM), the characteristics of the features of interest may be examined in more detail regarding the used input and output parameters. Individual results may be selected in the SPLOM and analyzed using 2D slice views and 3D renderings. Single results can also be analyzed through a link to the [[FeatureScout]] tool.
 

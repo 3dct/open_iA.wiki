@@ -1,4 +1,4 @@
-[[http://www.3dct.at/cms2/images/software/open_iA_DynamicVolumeLines.png]]
+[[images/tools_DynamicVolumeLines.png]]
 
 The comparison of many members of an ensemble is difficult, tedious, and error-prone, which is aggravated by often just subtle differences.
 

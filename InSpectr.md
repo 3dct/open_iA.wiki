@@ -1,4 +1,4 @@
-[[http://www.3dct.at/cms2/images/software/open_iA_InSpectr.png]]
+[[images/tools_InSpectr.png]]
 
 With the InSpectr/XRF module you can analyze the combination of single and multi-channel spatial data, such as CT data combined with X-Ray Fluorescence Tomography data.
 

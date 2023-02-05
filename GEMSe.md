@@ -1,4 +1,4 @@
-[[http://www.3dct.at/cms2/images/software/open_iA_GEMSe.png]]
+[[images/tools_GEMSe.png]]
 
 ## Description
 
