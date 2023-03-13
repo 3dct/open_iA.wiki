@@ -1,4 +1,4 @@
-[[images/tools_FeatureScout.jpg]]
+[[images/tools_FeatureScout.png]]
 
 FeatureScout, formerly known as FiberScout, is designed to accurately analyze fiber-reinforced polymers with respect to their fiber/pore properties (for example, distribution of fiber lengths and fiber orientation). The individual fibers/pores can be selected and displayed by certain criteria. Fibers/pores with similar properties can be grouped into classes and stored with additional statistical information in a list. Specific visualization methods simultaneously show the spatial position of all defined fiber/pore classes in the CT volume data set.
 
