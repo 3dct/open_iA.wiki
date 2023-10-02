@@ -12,7 +12,7 @@ In contrast, this document provides detailed instructions on how to *manually* s
 * [CMake](http://www.cmake.org/cmake/resources/software.html) (>= 3.14.x required for latest sources)
 * [git](https://git-scm.com/download/win)
 * OpenCL, Qt, ITK, VTK (installation/build described below)
-* optional (also described below): ASTRA Toolbox + CUDA, eigen, HDF5, OpenVR, onnx runtime
+* optional (also described below): ASTRA Toolbox + CUDA, eigen, HDF5, OpenVR / OpenXR, onnx runtime
 
 For these libraries, we usually try to support the latest versions. If those don't work for you, check [[our compatibility list|Compatibility]]!
 
@@ -153,12 +153,24 @@ Building this library requires several other libraries:
 
 ## OpenVR
 
-*Optional* - only required if you want to build the VR module.
+*Optional* - one out of OpenVR or OpenXR (see below) is required if you want to build the XVRA module.
 
 - Download and install Steam from https://store.steampowered.com/
 - Start Steam, login or create account
 - In the "Library", there should be an entry "SteamVR" in the list on the left -> Install
 - You'll also require the [OpenVR SDK](https://github.com/ValveSoftware/openvr/releases) for the [VTK Build](Build-Instructions-VTK) and the open_iA build (see below).
+
+
+
+## OpenXR
+
+*Optional* - one out of OpenVR or OpenXR (see above) is required if you want to build the XVRA module.
+
+- As backend, you will probably require some compatible runtime, such as SteamVR; see OpenVR section above for guidance on how to install that.
+- Download the [OpenXR SDK](https://github.com/KhronosGroup/OpenXR-SDK-Source/releases):
+    - For the respective release, check under assets (at the very bottom)
+    - Look for the `openxr_loader_windows...` file (you might have to press the "Show all ... assets" at the bottom)
+    - Extract the file, and have it available for the [VTK Build](Build-Instructions-VTK) and the open_iA build (see below).
 
 
 
