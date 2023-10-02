@@ -37,7 +37,7 @@ See also the [official VTK build instructions](https://gitlab.kitware.com/vtk/vt
   * Extract the archive.
   * In the CMake window where you configure VTK:
     * Set `OpenXR_INCLUDE_DIR` to the `include` subfolder of where you extracted the OpenXR archive.
-    * Set `OpenXR_LIBRARY` to the loader library; on Windows, this is the file `x64/bin/openxr_loader.dll` inside the SDK.
+    * Set `OpenXR_LIBRARY` to the loader library; on Windows, this is the file `x64/lib/openxr_loader.lib` inside the SDK.
 
 ### Finishing configuration
 * When using a "single-configuration" generator, such as "Ninja" or "Unix Makefiles", also set `CMAKE_BUILD_TYPE` to the build type you want to create (e.g., `Debug` if you plan to fix problems in open_iA, `Release` if you plan to use it productively and run long-running operations). For Visual Studio generators, you don't need to create/modify this setting (it is a multi-configuration generator, the option typically even will not exist).
