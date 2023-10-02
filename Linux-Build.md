@@ -12,7 +12,7 @@ A leading `$` in code-formatted parts denotes commands to be executed on the she
 * OpenGL
 * OpenCL SDK
 * Qt, VTK, ITK (installation/build described below)
-* optional: ASTRA Toolbox, boost, eigen, HDF5 (also described below), an IDE with CMake support such as QtCreator
+* optional: ASTRA Toolbox, boost, eigen, HDF5 (also described below), an IDE with CMake support such as QtCreator; OpenVR / OpenXR (untested under Linux, therefore no detailed description available here)
 
 For the libraries below, we usually try to support the latest versions. If those don't work for you, check [[our list of supported operating systems, library versions and tools|Compatibility]]!
 
