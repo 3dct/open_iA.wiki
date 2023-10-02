@@ -22,16 +22,22 @@ See also the [official VTK build instructions](https://gitlab.kitware.com/vtk/vt
 * Set `VTK_MODULE_ENABLE_VTK_RenderingQt` to `YES`
 * Set `VTK_MODULE_ENABLE_VTK_ViewsQt` to `YES`
 * Set `VTK_MODULE_ENABLE_VTK_RenderingContextOpenGL2` to `YES`
-* Optional: Set `VTK_MODULE_ENABLE_VTK_RenderingOpenVR` to `YES` (if you plan to build the VR module; see also the OpenVR section in the respective info for your operating system in [[Building open_iA]])
+* Optional: Set `VTK_MODULE_ENABLE_VTK_RenderingOpenVR`, `VTK_MODULE_ENABLE_VTK_RenderingOpenXR` or both to `YES` if you plan to build the ImNDT/XVRA module; make sure to check the OpenVR/OpenXR section in the respective info for your operating system in [[Building open_iA]]). **Note that we experienced [some issues with VR when using VTK version 9.2](https://discourse.vtk.org/t/openvr-problems-with-vtk-9-2/10992/19); currently we recommend 9.1 if VR is required!**
 * Press "Configure" again.
 * You will probably receive an error message that CMake `Could not find a valid Qt installation`. In that case, set either the `Qt5_DIR` or `Qt6_DIR` variable to the `version/buildtype/lib/cmake/Qt5/6` sub-directory of the Qt installation folder (with Qt 6.3.2 and the Visual Studio 2019 64 bit build installed, you would need to set Qt6_DIR to `Qt-installation-dir/6.3.2/msvc2019_64/lib/cmake`)
 * Press "Configure" again.
-* If you enabled OpenVR, you will receive an error regarding CMake not finding OpenVR. To fix this:
+* If you have enabled OpenVR by setting `VTK_MODULE_ENABLE_VTK_RenderingOpenVR` to YES, you will receive an error regarding CMake not finding the OpenVR SDK. To fix this:
   * Download archive for [the OpenVR SDK](https://github.com/ValveSoftware/openvr/releases).
   * Extract the archive.
   * In the CMake window where you configure VTK:
     * Set `OpenVR_INCLUDE_DIR` to the `headers` subfolder of where you extracted the OpenVR archive.
     * Set `OpenVR_LIBRARY` to the respective file required for linking to the SDK; on Windows, this is the file `lib/win64/openvr_api.lib` inside the SDK, on Linux, this is the file `bin/linux64/libopenvr_api.so` (inside of where you extracted the OpenVR archive).
+* If you have enabled OpenXR by setting `VTK_MODULE_ENABLE_VTK_RenderingOpenXR` to YES, you will receive an error regarding CMake not finding the OpenXR SDK. To fix this:
+  * Download archive for [the OpenXR SDK Spource](https://github.com/KhronosGroup/OpenXR-SDK-Source/releases) - see the [OpenXR section](Windows-Build#openxr)  in the Windows build instructions for more details on the specific file download.
+  * Extract the archive.
+  * In the CMake window where you configure VTK:
+    * Set `OpenXR_INCLUDE_DIR` to the `include` subfolder of where you extracted the OpenXR archive.
+    * Set `OpenXR_LIBRARY` to the loader library; on Windows, this is the file `x64/bin/openxr_loader.dll` inside the SDK.
 
 ### Finishing configuration
 * When using a "single-configuration" generator, such as "Ninja" or "Unix Makefiles", also set `CMAKE_BUILD_TYPE` to the build type you want to create (e.g., `Debug` if you plan to fix problems in open_iA, `Release` if you plan to use it productively and run long-running operations). For Visual Studio generators, you don't need to create/modify this setting (it is a multi-configuration generator, the option typically even will not exist).
