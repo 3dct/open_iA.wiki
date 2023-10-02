@@ -176,7 +176,7 @@ Building this library requires several other libraries:
 
 ## onnx runtime
 
-* Optional* - only required if you want to build the AI module.
+*Optional* - only required if you want to build the AI module.
 
 - Download and extract an [onnx runtime release](https://github.com/microsoft/onnxruntime/releases) (**Note:** Currently, we recommend choosing the version with CUDA backend (packages with "gpu" in the name), since DirectML support seems limited to cutting-edge Windows versions.
 - Make sure that you use a matching CUDA and Visual Studio version (see [Which version of Visual Studio should I pick?](#which-visual-studio-version-should-i-pick) above).
@@ -198,9 +198,9 @@ Building this library requires several other libraries:
 * Enable any modules you want to build (the Module_xyz flags). These Modules contain the [[Filters]] and [[Tools]] that make up much of the functionality of open\_iA. In case you want to build all modules, set the `openiA_BUILD_ALL_MODULES` flag (see the [Build Options](Build-Options-open_iA)).
   * If you enable the Random Walker segmentation module (Module_SegmentationRandomWalker), and want to improve performance, set `EIGEN3_INCLUDE_DIR` to the place where you extracted the archive downloadable from the [Eigen library homepage](http://eigen.tuxfamily.org); see also the section on Eigen above.
   * If you enable the ASTRA Toolbox module (Module_AstraReconstruction flag), you have to set the `ASTRA_TOOLBOX_DIR` to the base directory of your ASTRA Toolbox build.
-  * If you enable the VR module, or if VTK was build with `VTK_MODULE_ENABLE_VTK_RenderingOpenVR` (VTK >= 9) or `Module_vtkRenderingOpenVR` (VTK < 9):
-    * For VTK < 9: Set `OPENVR_ROOT_DIR` to where you extracted the OpenVR SDK, e.g. C:/Tools/openvr-1.3.22
-    * For VTK >= 9: Set `OpenVR_INCLUDE_DIR` and `OpenVR_LIBRARY` (See [[Build Instructions VTK]] for details).
+  * If you enable the VR module, or if VTK was build with `VTK_MODULE_ENABLE_VTK_RenderingOpenVR` or `VTK_MODULE_ENABLE_VTK_RenderingOpenXR`:
+    * If using OpenVR: Set `OpenVR_INCLUDE_DIR` and `OpenVR_LIBRARY` (See [[Build Instructions VTK]] for details).
+    * If using OpenXR: Set `OpenXR_INCLUDE_DIR` and `OpenXR_LIBRARY` (See [[Build Instructions VTK]] for details).
 * Press "Configure". it should run through without errors.
 * Press "Generate".
 * Open "open\_iA.sln" in open\_iA-bin-dir in Visual Studio 2019, and build the desired configuration(s) (for example Debug).
