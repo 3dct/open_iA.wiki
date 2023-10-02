@@ -12,7 +12,7 @@ In contrast, this document provides detailed instructions on how to *manually* s
 * [CMake](http://www.cmake.org/cmake/resources/software.html) (>= 3.14.x required for latest sources)
 * [git](https://git-scm.com/download/win)
 * OpenCL, Qt, ITK, VTK (installation/build described below)
-* optional (also described below): ASTRA Toolbox + CUDA, eigen, HDF5, OpenVR / OpenXR, onnx runtime
+* optional (also described below): [ASTRA Toolbox + CUDA](#astra-toolbox), eigen, HDF5, OpenVR / OpenXR, onnx runtime
 
 For these libraries, we usually try to support the latest versions. If those don't work for you, check [[our compatibility list|Compatibility]]!
 
