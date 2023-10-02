@@ -37,7 +37,7 @@ If you don't see one of the settings described here, you probably forgot to chec
   * Download archive for [the OpenXR SDK Spource](https://github.com/KhronosGroup/OpenXR-SDK-Source/releases) - see the [OpenXR section](Windows-Build#openxr)  in the Windows build instructions for more details on the specific file download.
   * Extract the archive.
   * In the CMake window where you configure VTK:
-    * Set `OpenXR_INCLUDE_DIR` to the `include` subfolder of where you extracted the OpenXR archive.
+    * Set `OpenXR_INCLUDE_DIR` to the `include/openxr` subfolder of where you extracted the OpenXR archive.
     * Set `OpenXR_LIBRARY` to the loader library; on Windows, this is the file `x64/lib/openxr_loader.lib` inside the SDK.
 
 ### Finishing configuration
