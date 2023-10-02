@@ -164,7 +164,7 @@ Building this library requires several other libraries:
 
 ## OpenXR
 
-*Optional* - one out of OpenVR or OpenXR (see above) is required if you want to build a module using VR (ImNDT, XVRA).
+*Optional* - one out of OpenVR (see above) or OpenXR is required if you want to build a module using VR (ImNDT, XVRA).
 
 - As backend, you will probably require some compatible runtime, such as SteamVR; see OpenVR section above for guidance on how to install that.
 - Download the [OpenXR SDK](https://github.com/KhronosGroup/OpenXR-SDK-Source/releases):
