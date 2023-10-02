@@ -153,7 +153,7 @@ Building this library requires several other libraries:
 
 ## OpenVR
 
-*Optional* - one out of OpenVR or OpenXR (see below) is required if you want to build the XVRA module.
+*Optional* - one out of OpenVR or OpenXR (see below) is required if you want to build a module using VR (ImNDT, XVRA).
 
 - Download and install Steam from https://store.steampowered.com/
 - Start Steam, login or create account
@@ -164,7 +164,7 @@ Building this library requires several other libraries:
 
 ## OpenXR
 
-*Optional* - one out of OpenVR or OpenXR (see above) is required if you want to build the XVRA module.
+*Optional* - one out of OpenVR or OpenXR (see above) is required if you want to build a module using VR (ImNDT, XVRA).
 
 - As backend, you will probably require some compatible runtime, such as SteamVR; see OpenVR section above for guidance on how to install that.
 - Download the [OpenXR SDK](https://github.com/KhronosGroup/OpenXR-SDK-Source/releases):
@@ -198,9 +198,9 @@ Building this library requires several other libraries:
 * Enable any modules you want to build (the Module_xyz flags). These Modules contain the [[Filters]] and [[Tools]] that make up much of the functionality of open\_iA. In case you want to build all modules, set the `openiA_BUILD_ALL_MODULES` flag (see the [Build Options](Build-Options-open_iA)).
   * If you enable the Random Walker segmentation module (Module_SegmentationRandomWalker), and want to improve performance, set `EIGEN3_INCLUDE_DIR` to the place where you extracted the archive downloadable from the [Eigen library homepage](http://eigen.tuxfamily.org); see also the section on Eigen above.
   * If you enable the ASTRA Toolbox module (Module_AstraReconstruction flag), you have to set the `ASTRA_TOOLBOX_DIR` to the base directory of your ASTRA Toolbox build.
-  * If you enable the VR module, or if VTK was build with `VTK_MODULE_ENABLE_VTK_RenderingOpenVR` or `VTK_MODULE_ENABLE_VTK_RenderingOpenXR`:
+  * If you enable the ImNDT module, or if VTK was build with `VTK_MODULE_ENABLE_VTK_RenderingOpenVR` or `VTK_MODULE_ENABLE_VTK_RenderingOpenXR`:
     * If using OpenVR: Set `OpenVR_INCLUDE_DIR` and `OpenVR_LIBRARY` (See [[Build Instructions VTK]] for details).
-    * If using OpenXR: Set `OpenXR_INCLUDE_DIR` and `OpenXR_LIBRARY` (See [[Build Instructions VTK]] for details).
+    * If using OpenXR: Set `OpenXR_INCLUDE_DIR` and `OpenXR_LIBRARY` (See [[Build Instructions VTK]] for details); note that using ImNDT through OpenXR currently comes with the minor limitation that the AR mode is not available, as we haven't found a way yet to access the camera of e.g. an HTC Vive Pro Eye through the OpenXR SDK.
 * Press "Configure". it should run through without errors.
 * Press "Generate".
 * Open "open\_iA.sln" in open\_iA-bin-dir in Visual Studio 2019, and build the desired configuration(s) (for example Debug).
