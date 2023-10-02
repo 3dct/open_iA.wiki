@@ -17,6 +17,7 @@ See also the [official VTK build instructions](https://gitlab.kitware.com/vtk/vt
 * Depending on which version of VTK you are using, the options to set vary:
 
 ### Configuration options
+If you don't see one of the settings described here, you probably forgot to check the "Advanced" checkmark as described above.
 * Enable BUILD_SHARED_LIBS (should be enabled by default)
 * Set `VTK_MODULE_ENABLE_VTK_GUISupportQt` to `YES`
 * Set `VTK_MODULE_ENABLE_VTK_RenderingQt` to `YES`
