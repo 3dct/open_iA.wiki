@@ -59,8 +59,8 @@ Pre-built binaries are available for installation from within the Online Install
 
 ### Qt VS Addin
 
-To enable expansion of Qt types in Visual Studio debugger, you might want to install the latest Qt VS addin from here: https://visualstudiogallery.msdn.microsoft.com/c89ff880-8509-47a4-a262-e4fa07168408
-For Visual Studio 2019 and 2022, the Qt addin directly available in its extension menu works just fine.
+To enable expansion of Qt types in Visual Studio debugger, you might want to install the respective Qt Visual Studio addin.
+Search for the "Qt Visual Studio Tools" in Visual Studio under Extensions -> Manage Extensions.
 
 
 
