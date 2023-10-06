@@ -72,7 +72,7 @@ In the cpp file, includes should be sorted from application-specific to the most
 The .clang-format file will enforce this kind of ordering.
 
 # C++ Standard
-open_iA requires a compiler capable of at least C++ 11, so feel free to use its features. We strive for C++ 17 support; for the moment, you should not use features only available there, to maintain backwards compatibility.
+open_iA requires a compiler capable of at least C++ 17 support.
 Especially recommended is the usage of the `override` keyword to mark methods that override a virtual method from a base class, as this can help prevent subtle bugs which otherwise might be quite hard to find.
 
 # Include Guards / Pragma Once
@@ -88,9 +88,11 @@ Enable by marking openiA_PRECOMPILE in CMake. This will enable precompiled heade
 # Use QString
 Whenever possible, use the `QString` type within open_iA for strings. Only when calling external library code that requires `std::string` or `char *`, convert to these types. This avoids encoding errors, as QString works with an UTF-8 encoded string; `std::string` and `char *` both are encoding-agnostic, and if not carefully handled, this can lead to problems with special characters. For conversion of a `QString` to a `std::string` or `char *` used in a system library for accessing files, use the method `getLocalEncodingFileName` from `libs/base/iAFileUtils.h`.
 
-# ITK vs. VTK image types
-Rule of Thumb: Use ITK images whenever possible (rationale: I/O is faster, and more processing filters are available). Only when you need to show an image, convert it to vtkImageData using an iAConnector.
-Use helper methods in `iAITKIO.h` and `iATypedCallHelper.h` to make filters applicable for multiple different image types.
+# Smart Pointers
+Use smart pointers instead of raw pointers whenever possible. Prefer `std::shared_ptr` over `QSharedPointer` and `std::unique_ptr` over `QScopedPointer` whenever possible. Use `std::make_shared` / `std::make_unique` instead of `std::shared_ptr(new ...)` / `std::unique_ptr(new ...)`.
+
+# Dataset types
+Rule of Thumb: Use generic `iADataSet` whenever possible. Only when you need a specific dataset type (image/mesh/...) convert to the respective required dataset type, and retrieve the required ITK/VTK image or mesh dataset from it. Use helper methods in `iAITKIO.h` and `iATypedCallHelper.h` to make filters applicable for multiple different image types.
 
 # Qt signals/slots
 Use the new mechanism for specifying signal/slot connections:
