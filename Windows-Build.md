@@ -22,10 +22,10 @@ For these libraries, we usually try to support the latest versions. If those don
 
 ### Which version should I pick?
 
-We currently build open\_iA using Visual Studio 2019 and 2022. Older versions are not actively used anymore and might therefore fail in compiling newer developments which start to use newer C++ features. The version of Visual Studio to choose is also important to consider in case you want to use any module requiring CUDA (AstraReconstruction and AI, currently):
+We currently build open\_iA using Visual Studio 2019 and 2022. Older versions are not actively used anymore and might therefore fail in compiling newer developments which start to use newer C++ features. The version of Visual Studio to choose is also important to consider in case you want to use any module requiring CUDA (AstraReconstruction, and potentially AI (though the use of DirectML is recommended there), currently):
 
 - First, make sure to choose a version of Visual Studio supported by the CUDA toolkit version you are using.
-  This was more critical with previous CUDA versions; CUDA toolkit version 11.7 seems to be compatible to
+  This was more critical with previous CUDA versions; CUDA toolkit versions >= 11.7 seem to be compatible to
   Visual Studio 2019 and 2022, according to [NVidia's documentation](https://docs.nvidia.com/cuda/cuda-installation-guide-microsoft-windows/index.html).
 
 - In case you are thinking about building the **ASTRAReconstruction** module, check its
@@ -36,6 +36,7 @@ We currently build open\_iA using Visual Studio 2019 and 2022. Older versions ar
 - In case you are building the **AI module** with CUDA backend, you will want to make sure that
   the CUDA and cuDNN library versions you are using are compatible with the one that the onnx runtime was built
   against, see [its requirement table](https://onnxruntime.ai/docs/execution-providers/CUDA-ExecutionProvider.html#requirements).
+  It is **however highly recommended to build the AI module against the DirectML backend (CUDA support is currently broken)**.
 
 **Note:** The [open_iA superbuild](https://github.com/3dct/open_iA-superbuild) contains patches that adapt for example the Astra build to VS 2019/2022; so consider using it!
 
@@ -178,8 +179,8 @@ Building this library requires several other libraries:
 
 *Optional* - only required if you want to build the AI module.
 
-- Download and extract an [onnx runtime release](https://github.com/microsoft/onnxruntime/releases) (**Note:** Currently, we recommend choosing the version with CUDA backend (packages with "gpu" in the name), since DirectML support seems limited to cutting-edge Windows versions.
-- Make sure that you use a matching CUDA and Visual Studio version (see [Which version of Visual Studio should I pick?](#which-visual-studio-version-should-i-pick) above).
+- Download and extract an [onnx runtime release](https://github.com/microsoft/onnxruntime/releases) (**Note:** Currently, we recommend choosing the version with DirectML backend (Microsoft.ML.OnnxRuntime.DirectML... packages).
+- Make sure that you have a DirectML.dll available. Download for example the [Microsoft.AI.DirectML nuget package](https://www.nuget.org/packages/Microsoft.AI.DirectML); the .nuget files can be extracted; the DirectML.dll for 64bit windows is contained in the `bin/x64-win` folder; specify the path to this file under the `DIRECTML_LIBRARY` setting in open_iA's CMake configuration.
 
 
 
