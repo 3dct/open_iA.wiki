@@ -2,7 +2,7 @@ The 3D magic lens allows viewing multiple datasets overlaid on top of each other
 
 [[images/renderer_3dmagiclens.png]]
 
-It can be enabled via the toolbar:
+It can be enabled via the toolbar (on the bottom of the main window):
 
 [[images/renderer_3dmagiclens_toolbar.png]]
 
