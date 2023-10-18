@@ -1,8 +1,10 @@
-The data modalities dialog shows all datasets loaded in the current file window.
-Like any other [Widget in open_iA](https://github.com/3dct/open_iA/wiki/Core#widgets), it can be enabled or disabled and arranged freely within the window, based on personal preference.
+Up to [Core widgets](Core#widgets).
+
+The dataset list shows all datasets loaded in the current window.
+Like any other core widget, it can be enabled or disabled and arranged freely within the window, based on personal preference.
 It allows loading additional datasets, and removing currently loaded datasets from display:
 
-[[images/data-modalities.png]]
+[[images/dataset-list.png]]
 
 The checkbox in front of each entry in the list on the left determines whether the dataset is shown in the 3D renderer.
 A reference to all the datasets currently shown in this widget are stored when you choose the "Save Project" option from the file menu.
@@ -14,9 +16,10 @@ The "Manual Registration" checkbox, when checked, activates an interaction mode 
 * Shift + Mouse Drag: moves the dataset below the mouse
 * Ctrl + Mouse Drag: rotates the dataset around the viewing axis
 
-When pressing the "Edit" button, a dialog appears with which you can modify some aspects of the modality:
+When pressing the "Edit" button, a dialog appears with which you can modify several aspects of the dataset:
 
-[[images/data-modality-properties.png]]
+[[images/dataset-properties.png]]
 
-You can change the displayed name, the position, orientation, spacing and origin of the dataset, as well as whether the bounding box of the dataset is shown, and whether the dataset is displayed in the 3D magic lens.
-You can also view the full file name, and the channel number (in case this dataset is only a single channel out of the file specified by the given file name, otherwise this is shown as -1).
+You can change the displayed name, the position, orientation, spacing and origin of the dataset.
+In addition, you can change several aspects about the rendering of the dataset (e.g., lighting parameters, renderer type and sample distance etc.); which parameters exactly are available is depending on the type of dataset.
+The dialog also shows the full file name in the edit box on top.
