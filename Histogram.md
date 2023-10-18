@@ -1,3 +1,5 @@
+Up to [Core widgets](Core#widgets).
+
 The histogram displays the distribution of intensities in a volume dataset:
 
 [[images/histogram.png]]
