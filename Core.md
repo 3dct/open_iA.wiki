@@ -23,7 +23,7 @@ These are the main widgets, which are always available:
 * [[3D Renderer]]
 * [[2D Slicers]]
 * [[Histogram]]
-* [[Data Modalities]]
+* [[Dataset List]]
 * [[Profile Plot]]
 * Logs: Shows a history of the actions performed on the current window.
 * Image Properties: Shows a summary of the properties of all datasets currently loaded in this window.
