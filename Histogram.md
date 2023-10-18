@@ -4,7 +4,7 @@ The histogram displays the distribution of intensities in a volume dataset:
 
 [[images/histogram.png]]
 
-The histogram widget always display the histogram of the dataset currently selected in the [[Data Modalities]] list. The name of the currently displayed modality is also shown in the x axis caption of the histogram. The number of bins used for the histogram can be changed in the [program preferences](Core#preferences). The transfer function used for displaying the dataset is overlaid over the histogram. The transfer function specifies to which color and transparency value each of the intensity values is mapped. Color is specified by the points; the opacity is specified by the height of a point (the lower it is on the y-Axis, the more transparent, the higher, the more opaque). In between points, colors and opacity are interpolated linearly.
+For each dataset currently in the [[Dataset list]], a histogram view is available. The name of the dataset is also shown in the x axis caption of the histogram. The number of bins used for the histogram can be changed in the [program preferences](Core#preferences). The transfer function used for displaying the dataset is overlaid over the histogram. The transfer function specifies to which color and transparency value each of the intensity values is mapped. Color is specified by the points; the opacity is specified by the height of a point (the lower it is on the y-Axis, the more transparent, the higher, the more opaque). In between points, colors and opacity are interpolated linearly.
 
 Possible interactions in the histogram:
 - Zooming in the histogram works via the mouse wheel:
