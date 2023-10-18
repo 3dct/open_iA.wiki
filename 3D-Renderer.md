@@ -1,3 +1,5 @@
+Up to [Core widgets](Core#widgets).
+
 This widget shows a 3D rendering of the datasets selected in the [[Data Modalities]] widget, appyling the transfer functions specified in the [[Histogram]] widget.
 
 Navigation works mainly via mouse, you can:
