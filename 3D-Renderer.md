@@ -1,6 +1,6 @@
 Up to [Core widgets](Core#widgets).
 
-This widget shows a 3D rendering of the datasets selected in the [[Dataset list]] widget, appyling the transfer functions specified in the [[Histogram]] widget.
+This widget shows a 3D rendering of the datasets for which this is activated in the [[dataset list]]; rendering settings can be adapted by editing the dataset properties in the dataset list; for volumes, the transfer functions used for rendering can be specified in the [[Histogram]] widget for the dataset.
 
 Navigation works mainly via mouse, you can:
 * Mouse Drag (Left-clicking and then moving) the mouse rotates the view around the dataset center
