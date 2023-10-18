@@ -2,7 +2,7 @@ The magic lens can be enabled via [2D slicer context menu](https://github.com/3d
 
 <img src="images/slicer_magiclens_toolbar.png" height=42 />
 
-It allows viewing multiple modalities overlaid on top of each other in the [[2D Slicers]]:
+It allows viewing slices of different volume datasets overlaid on top of each other in the [[2D Slicers]]:
 
 <img src="images/slicer_magiclens.png" height=200 />
 
