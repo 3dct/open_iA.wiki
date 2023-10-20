@@ -32,7 +32,11 @@ We are always looking to extend our automated tests, this is a great way to lear
 At the core of open\_iA are several libraries providing basic functionality (located in the `libs` subfolder):
 ![open\_iA library details](images/code-structure-libs.svg)
 
+"Public" connections mean that the library exposes this dependency, i.e. all implementations from a dependency are also available for consumers of the connected library. A "private" link means that the library does not expose this dependency to its consumers.
+
 As noted above, open\_iA can be extended through modules; these modules (located in the `modules` subfolder),
 as well as the graphical user interface executable (in the `gui` subfolder) and the command line executable
 (in the `cmd` subfolder) build upon the functionality provided by the core libraries:
 ![open\_iA library details](images/code-structure-overall.svg)
+
+At this point, the `open_iA_cmd` executable still links to the `guibase` lib. We are in the process of refactoring code so that in the future it will only need to link to the `base` lib.
