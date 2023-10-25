@@ -21,14 +21,14 @@
      inkscape:pagecheckerboard="0"
      inkscape:deskcolor="#d1d1d1"
      showgrid="true"
-     inkscape:zoom="5.6568543"
-     inkscape:cx="102.08854"
-     inkscape:cy="329.15821"
-     inkscape:window-width="3291"
-     inkscape:window-height="1817"
-     inkscape:window-x="3829"
-     inkscape:window-y="-11"
-     inkscape:window-maximized="1"
+     inkscape:zoom="1.4142136"
+     inkscape:cx="15.909902"
+     inkscape:cy="253.49778"
+     inkscape:window-width="2313"
+     inkscape:window-height="1612"
+     inkscape:window-x="144"
+     inkscape:window-y="348"
+     inkscape:window-maximized="0"
      inkscape:current-layer="svg64"
      inkscape:connector-spacing="10">
     <inkscape:grid
@@ -278,14 +278,14 @@
      id="text14"><tspan
        x="13.811654"
        y="10.682124"
-       id="tspan2"><tspan
+       id="tspan42"><tspan
          style="font-family:Arial"
-         id="tspan1">Basic dataset and filter interfaces and helpers; provides reduced set of Qt, ITK &amp; VTK libraries; </tspan></tspan><tspan
+         id="tspan41">Basic dataset and filter interfaces and helpers; provides reduced set of Qt, ITK &amp; VTK libraries; </tspan></tspan><tspan
        x="13.811654"
        y="13.928969"
-       id="tspan4"><tspan
+       id="tspan44"><tspan
          style="font-family:Arial"
-         id="tspan3">(ideally would) contain no GUI-specific code; typical base library for “filter-only” modules</tspan></tspan></text>
+         id="tspan43">(ideally would) contain no GUI-specific code; typical base library for “filter-only” modules</tspan></tspan></text>
   <rect
      x="74.332497"
      y="47.7575"
@@ -311,14 +311,14 @@
      id="text18"><tspan
        x="13.811654"
        y="10.682124"
-       id="tspan6"><tspan
+       id="tspan46"><tspan
          style="font-family:Arial"
-         id="tspan5">Loading and visualizing table data for 3D geometric objects (cylinders, ellipsoids, lines); used from </tspan></tspan><tspan
+         id="tspan45">Loading and visualizing table data for 3D geometric objects (cylinders, ellipsoids, lines); used from </tspan></tspan><tspan
        x="13.811654"
        y="13.928969"
-       id="tspan8"><tspan
+       id="tspan48"><tspan
          style="font-family:Arial"
-         id="tspan7">CompVis, FeatureAnalyzer, FeatureCharacteristics, FeatureScout, FiAKER, ImNDT, XVRA</tspan></tspan></text>
+         id="tspan47">CompVis, FeatureAnalyzer, FeatureCharacteristics, FeatureScout, FiAKER, ImNDT, XVRA</tspan></tspan></text>
   <text
      transform="matrix(0.265,0,0,0.265,-0.1,0.0372)"
      font-family="'Blogger Sans'"
@@ -560,14 +560,14 @@
      id="text30"><tspan
        x="13.811654"
        y="10.682124"
-       id="tspan11"><tspan
+       id="tspan50"><tspan
          style="font-family:Arial"
-         id="tspan9">All chart-related GUI elements (chart widget, scatter plot (matrix) widgets, transfer function editing </tspan></tspan><tspan
+         id="tspan49">All chart-related GUI elements (chart widget, scatter plot (matrix) widgets, transfer function editing </tspan></tspan><tspan
        x="13.811654"
        y="13.928969"
-       id="tspan13"><tspan
+       id="tspan52"><tspan
          style="font-family:Arial"
-         id="tspan12">etc.)</tspan></tspan></text>
+         id="tspan51">etc.)</tspan></tspan></text>
   <rect
      x="74.332497"
      y="26.557501"
@@ -593,14 +593,14 @@
      id="text34"><tspan
        x="13.811654"
        y="10.682124"
-       id="tspan15"><tspan
+       id="tspan54"><tspan
          style="font-family:Arial"
-         id="tspan14">Support for loading and storing a variety of data formats (raw images, image/volume stacks, meshes, </tspan></tspan><tspan
+         id="tspan53">Support for loading and storing a variety of data formats (raw images, image/volume stacks, meshes, </tspan></tspan><tspan
        x="13.811654"
        y="13.928969"
-       id="tspan17"><tspan
+       id="tspan56"><tspan
          style="font-family:Arial"
-         id="tspan16">graphs and many data formats supported by ITK or VTK)</tspan></tspan></text>
+         id="tspan55">graphs and many data formats supported by ITK or VTK)</tspan></tspan></text>
   <rect
      x="74.332497"
      y="37.157497"
@@ -626,14 +626,14 @@
      id="text38"><tspan
        x="13.811654"
        y="10.682124"
-       id="tspan22"><tspan
+       id="tspan58"><tspan
          style="font-family:Arial"
-         id="tspan18">Access to GUI interfaces (main window, child windows) and much of their implementation; typical </tspan></tspan><tspan
+         id="tspan57">Access to GUI interfaces (main window, child windows) and much of their implementation; typical </tspan></tspan><tspan
        x="13.811654"
        y="13.928969"
-       id="tspan28"><tspan
+       id="tspan60"><tspan
          style="font-family:Arial"
-         id="tspan27">base library for visual analysis modules that add their own GUI elements somewhere</tspan></tspan></text>
+         id="tspan59">base library for visual analysis modules that add their own GUI elements somewhere</tspan></tspan></text>
   <rect
      x="74.332497"
      y="58.357498"
@@ -659,14 +659,14 @@
      id="text42"><tspan
        x="13.811654"
        y="10.682124"
-       id="tspan30"><tspan
+       id="tspan62"><tspan
          style="font-family:Arial"
-         id="tspan29">Implementations related to 3D renderer view; required in modules creating new 3D renderers; </tspan></tspan><tspan
+         id="tspan61">Implementations related to 3D renderer view; required in modules creating new 3D renderers; </tspan></tspan><tspan
        x="13.811654"
        y="13.928969"
-       id="tspan32"><tspan
+       id="tspan66"><tspan
          style="font-family:Arial"
-         id="tspan31">guibase provides the interface for access to basic functionality of the main 3D renderer.</tspan></tspan></text>
+         id="tspan65">guibase provides the interface for access to basic functionality of the main 3D renderer.</tspan></tspan></text>
   <rect
      x="74.332497"
      y="68.957504"
@@ -692,14 +692,14 @@
      id="text46"><tspan
        x="13.811654"
        y="10.682124"
-       id="tspan34"><tspan
+       id="tspan68"><tspan
          style="font-family:Arial"
-         id="tspan33">Implementations related to 2D slice views; required in modules creating new slicers; guibase provides </tspan></tspan><tspan
+         id="tspan67">Implementations related to 2D slice views; required in modules creating new slicers; guibase provides </tspan></tspan><tspan
        x="13.811654"
        y="13.928969"
-       id="tspan36"><tspan
+       id="tspan70"><tspan
          style="font-family:Arial"
-         id="tspan35">the interface for access to basic functionality of the slicer.</tspan></tspan></text>
+         id="tspan69">the interface for access to basic functionality of the slicer.</tspan></tspan></text>
   <rect
      x="74.332497"
      y="79.557503"
@@ -725,14 +725,14 @@
      id="text50"><tspan
        x="13.811654"
        y="10.682124"
-       id="tspan38"><tspan
+       id="tspan72"><tspan
          style="font-family:Arial"
-         id="tspan37">Implementation of GUI functionality only required in the GUI executable, but not from any module. </tspan></tspan><tspan
+         id="tspan71">Implementation of GUI functionality only required in the GUI executable, but not from any module. </tspan></tspan><tspan
        x="13.811654"
        y="13.928969"
-       id="tspan40"><tspan
+       id="tspan74"><tspan
          style="font-family:Arial"
-         id="tspan39">Contains for example implementation of the main window.</tspan></tspan></text>
+         id="tspan73">Contains for example implementation of the main window.</tspan></tspan></text>
   <rect
      x="30.6"
      y="17.6"
