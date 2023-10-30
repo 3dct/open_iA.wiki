@@ -40,3 +40,5 @@ as well as the graphical user interface executable (in the `gui` subfolder) and 
 ![open\_iA library details](images/code-structure-overall.svg)
 
 At this point, the `open_iA_cmd` executable still links to the `guibase` lib. We are in the process of refactoring code so that in the future it will only need to link to the `base` lib.
+
+**Note:** What's described here has been changed in the past, and is subject to change in the future; we describe the structure of the current `develop` branch here. Other branches and old versions deviate from this structure; for example, before version 2021.08, there was only a single core library.
