@@ -180,7 +180,7 @@ Building this library requires several other libraries:
 *Optional* - only required if you want to build the AI module.
 
 - Download and extract an [onnx runtime release](https://github.com/microsoft/onnxruntime/releases) (**Note:** Currently, we recommend choosing the version with DirectML backend (Microsoft.ML.OnnxRuntime.DirectML... packages).
-- Make sure that you have a DirectML.dll available. Download for example the [Microsoft.AI.DirectML nuget package](https://www.nuget.org/packages/Microsoft.AI.DirectML); the .nuget files can be extracted; the DirectML.dll for 64bit windows is contained in the `bin/x64-win` folder; specify the path to this file under the `DIRECTML_LIBRARY` setting in open_iA's CMake configuration.
+- Make sure that you have an appropriate DirectML.dll available; it is contained for example in the [Microsoft.AI.DirectML nuget packages](https://www.nuget.org/packages/Microsoft.AI.DirectML); the required version is noted in the onnx runtime release notes (e.g.., for onnx runtime version 1.14, DirectML version 1.10 is required; for onnx runtime versions 1.15/1.16, DirectML version 1.12 is required). the .nuget files can be extracted; the DirectML.dll for 64bit windows is contained in the `bin/x64-win` folder; specify the path to this file under the `DIRECTML_LIBRARY` setting in open_iA's CMake configuration.
 
 
 
