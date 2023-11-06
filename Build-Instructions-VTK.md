@@ -28,13 +28,13 @@ If you don't see one of the settings described here, you probably forgot to chec
 * You will probably receive an error message that CMake `Could not find a valid Qt installation`. In that case, set either the `Qt5_DIR` or `Qt6_DIR` variable to the `version/buildtype/lib/cmake/Qt5/6` sub-directory of the Qt installation folder (with Qt 6.3.2 and the Visual Studio 2019 64 bit build installed, you would need to set Qt6_DIR to `Qt-installation-dir/6.3.2/msvc2019_64/lib/cmake`)
 * Press "Configure" again.
 * If you have enabled OpenVR by setting `VTK_MODULE_ENABLE_VTK_RenderingOpenVR` to YES, you will receive an error regarding CMake not finding the OpenVR SDK. To fix this:
-  * Download archive for [the OpenVR SDK](https://github.com/ValveSoftware/openvr/releases).
+  * Download the archive of [the latest OpenVR SDK](https://github.com/ValveSoftware/openvr/releases).
   * Extract the archive.
   * In the CMake window where you configure VTK:
     * Set `OpenVR_INCLUDE_DIR` to the `headers` subfolder of where you extracted the OpenVR archive.
     * Set `OpenVR_LIBRARY` to the respective file required for linking to the SDK; on Windows, this is the file `lib/win64/openvr_api.lib` inside the SDK, on Linux, this is the file `bin/linux64/libopenvr_api.so` (inside of where you extracted the OpenVR archive).
 * If you have enabled OpenXR by setting `VTK_MODULE_ENABLE_VTK_RenderingOpenXR` to YES, you will receive an error regarding CMake not finding the OpenXR SDK. To fix this:
-  * Download archive for [the OpenXR SDK Spource](https://github.com/KhronosGroup/OpenXR-SDK-Source/releases) - see the [OpenXR section](Windows-Build#openxr)  in the Windows build instructions for more details on the specific file download.
+  * Download the archive for [the latest OpenXR SDK Source](https://github.com/KhronosGroup/OpenXR-SDK-Source/releases). Note that the Khronos Group currently only provides pre-built binaries for Windows; see the [OpenXR section](Windows-Build#openxr) in the Windows build instructions for more details on the specific file to download.
   * Extract the archive.
   * In the CMake window where you configure VTK:
     * Set `OpenXR_INCLUDE_DIR` to the `include/openxr` subfolder of where you extracted the OpenXR archive.
