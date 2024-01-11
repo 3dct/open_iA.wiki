@@ -1,11 +1,16 @@
-open\_iA provides several filters for image processing, for example:
-* Smoothing
-* Morphology Filters
-* Edge Detection
-* Resampling
+open\_iA provides several filters for processing datasets, for example:
+
+  - Edge Detection
+  - Morphology Filters
+  - Resampling
+  - Segmentation
+  - Smoothing
+  - and many more
 
 These filters are available via the "Filters" menu entry. Most image processing filters are implemented in the [CommonImageFilters module](https://github.com/3dct/open_iA/tree/main/modules/CommonImageFilters).
 
-All these filters either modify the currently open image, or create a new child window containing the modified image. Via the preferences (red "P" in the toolbar on the bottom) the desired behavior can be configured (Checkbox "Results in new window").
+Most filters create a new dataset (most of the time an image). You can specify whether the new dataset should be added to the current child window or to a new window via the preferences (red "P" in the toolbar on the bottom), see the checkbox "Results in new window".
 
-The first thing that comes up when selecting any filter from the Filters menu is their parameter input dialog. In this dialog, for most filters you will find a detailed description on how to parameterize them and what input they require.
+Most filters have at least one parameter; when selecting a filter with parameters from the Filters menu, a parameter input dialog will open. In this dialog, for most filters you will find a detailed description on how to parameterize them and what input they require.
+
+See the "Select and Run Filter..." entry in the Filter menu for an alphabetically sorted overview of all available filters; you can also search for a specific filter by name (parts) there.
