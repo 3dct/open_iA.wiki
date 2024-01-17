@@ -55,8 +55,7 @@ If there are any problems, check the respective troubleshooting section:
 * [Windows Build Troubleshooting](https://github.com/3dct/open_iA/wiki/Windows-Build#troubleshooting)
 * [Linux Build Troubleshooting](https://github.com/3dct/open_iA/wiki/Linux-Build#troubleshooting)
 * With Visual Studio 2019, you might run into the following error: `fatal error C1090: PDB API call failed, error code '3'`:
-  * This was reported as Visual Studio [bug 552999](https://developercommunity.visualstudio.com/content/problem/552999/fatal-error-c1090-pdb-api-call-failed-error-code-3.html) and [bug 1262312](https://developercommunity.visualstudio.com/t/fatal-error-c1090-pdb-api-call-failed-error-code-3-2/1262312), but there doesn't seem to be a definitive fix for it yet.
-  * Workarounds:
+  * This was reported as Visual Studio [bug 552999](https://developercommunity.visualstudio.com/content/problem/552999/fatal-error-c1090-pdb-api-call-failed-error-code-3.html) and [bug 1262312](https://developercommunity.visualstudio.com/t/fatal-error-c1090-pdb-api-call-failed-error-code-3-2/1262312). The problem should be fixed; if you still encounter it, here are two potential workarounds:
      * What helped in the past was to add " /FS" (without the quotes) to the `CMAKE_CXX_FLAGS` and `CMAKE_C_FLAGS` in the CMake configuration steps above.
      * More recently, instead of " /FS", " /MP" needs to be added to the `CMAKE_CXX_FLAGS` and `CMAKE_C_FLAGS`. On some systems, adding an environment variable "CL" with value "/MP" has helped, but on some affected systems this did not help, instead only adding it to the CMAKE_..._FLAGS has fixed the issue.
 
