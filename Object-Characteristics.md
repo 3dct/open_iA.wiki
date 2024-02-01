@@ -49,7 +49,7 @@ You can use many image processing tools to create such a labeled volume as descr
 
   ![Step 8 - Relabel Components filter menu entry](images/extract_pores_08_relabel_components_menu.png)
 
-  This filter closes any eventual "holes" in the sequential numbering, and (optionally) filter out objects under a certain minimum size:
+  This filter closes any eventual "holes" in the sequential numbering, and (optionally) filters out objects under a certain minimum size:
 
   ![Step 9 - Relabel Components filter parameters](images/extract_pores_09_relabel_components_parameters.png)
 
@@ -65,7 +65,7 @@ You can use many image processing tools to create such a labeled volume as descr
 
   ![Step 12 - File format](images/extract_pores_12_save_as_fileformat.png)
 
-  Specify a file with an ".mhd" ending – this .mhd file is a "descriptor" for the also created, linked .raw or .zraw file in the same directory (so that you don't have to specify the raw file parameters anymore). Whether an uncompressed (.raw) or compressed (.zraw) file is created depends on the according setting in the [Preferences](https://github.com/3dct/open_iA/wiki/Core#preferences). Compressed files take less space, but cannot easily be opened by other files with specific support for it. Uncompressed .raw files take more space, but are widely compatible across tools for working with volumetric data.
+  Specify a file with an ".mhd" ending – this .mhd file is a "descriptor" for the also created, linked .raw or .zraw file in the same directory (so that you don't have to specify the raw file parameters anymore). Whether an uncompressed (.raw) or compressed (.zraw) file is created depends on the according setting in the [Preferences](https://github.com/3dct/open_iA/wiki/Core#preferences). Compressed files take less space, but cannot easily be opened by other tools (unless they also support the same compression). Uncompressed .raw files take more space, but are widely compatible across tools for working with volumetric data.
 
 - We can now compute characteristics (such as position, length, orientation) of each object, and generate a .csv file with these characteristics per object. Choose Filters -> Feature Characteristics -> Calculate Feature Characteristics.
 
