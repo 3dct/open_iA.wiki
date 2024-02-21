@@ -27,7 +27,7 @@ We currently are building open\_iA occasionally on macOS 14.0 (Sonoma). Please r
     ```
     - You will have to adapt some open_iA configuration in CMake as well:
         - Set `OpenMP_CXX_FLAGS` to `-Xclang -fopenmp`
-        - Set `OpenMP_CXX_INCLUDE_DIR` to `/usr/local/include`
+        - Set `OpenMP_CXX_INCLUDE_DIR` to `/usr/local/include` (you might have to create this variable, set its type to "PATH")
         - Set `OpenMP_CXX_LIB_NAMES` to `libomp`
         - Set `OpenMP_libomp_LIBRARY` to `/usr/local/Cellar/libomp/17.0.2/lib/libomp.dylib`
 - For the Remote module, you can also install nodejs / npm via homebrew:
