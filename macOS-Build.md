@@ -6,7 +6,7 @@ As we haven't had much opportunity to test our superbuild on macOS, we would be 
 We currently are building open\_iA occasionally on macOS 14.0 (Sonoma). Please refer to the [Linux build instructions](https://github.com/3dct/open_iA/wiki/Linux-Build) as they should apply here as well, except for:
 - Selection of XCode as generator
 - We recommend using the pre-built binaries from the Qt project.
-- OpenCL will work for open_iA, but not in ITK -> do {not enable ITK_USE_GPU, as it leads to build errors](https://github.com/InsightSoftwareConsortium/ITK/issues/3821).
+- OpenCL will work for open_iA, but not in ITK -> [do not enable `ITK_USE_GPU`, as it leads to build errors](https://github.com/InsightSoftwareConsortium/ITK/issues/3821).
 - open_iA also requires OpenMP, which under mac OS requires installing it via e.g. homebrew:
     ```
     brew install libomp
