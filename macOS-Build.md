@@ -7,11 +7,29 @@ We currently are building open\_iA occasionally on macOS 14.0 (Sonoma). Please r
 - Selection of XCode as generator
 - We recommend using the pre-built binaries from the Qt project.
 - OpenCL will work for open_iA, but not in ITK -> [do not enable `ITK_USE_GPU`, as it leads to build errors](https://github.com/InsightSoftwareConsortium/ITK/issues/3821).
-- open_iA also requires OpenMP, which under mac OS requires installing it via e.g. homebrew:
+- open_iA also requires OpenMP, which under mac OS requires separate installation, e.g. via homebrew.
+    - For installation, run:
     ```
-    brew install libomp
-    ln -s /usr/local/Cellar/libomp/17.0.2/include/ /usr/local/include/omp.h
+    $ brew install libomp
     ```
+    - check which version was installed:
+    ```
+    $ ls /usr/local/Cellar/libomp
+    ```
+    Example output:
+    ```
+    17.0.2
+    ```
+    Take note of that version (and replace the references to "17.0.2" with the version number you get in the rest of this section, in case you have a different one)
+    - Create a link to simplify including omp.h:
+    ```
+    $ ln -s /usr/local/Cellar/libomp/17.0.2/include/omp.h /usr/local/include/omp.h
+    ```
+    - You will have to adapt some open_iA configuration in CMake as well:
+        - Set `OpenMP_CXX_FLAGS` to `-Xclang -fopenmp`
+        - Set `OpenMP_CXX_INCLUDE_DIR` to `/usr/local/include`
+        - Set `OpenMP_CXX_LIB_NAMES` to `libomp`
+        - Set `OpenMP_libomp_LIBRARY` to `/usr/local/Cellar/libomp/17.0.2/lib/libomp.dylib`
 - For the Remote module, you can also install nodejs / npm via homebrew:
     ```
     brew install node
