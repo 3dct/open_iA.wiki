@@ -17,6 +17,7 @@ open\_iA includes:
 * a few modified source files from the ITK library, which is released under the Apache-2.0 License
 * a few modified source files from the VTK library, which is released under the 3-clause BSD "New" or "Revised" License
 * the peak detection routine by Hong Xu (https://github.com/xuphys/peakdetect), released under the 2-Clause BSD License
+* parts of the [nanoflann library](https://github.com/jlblancoc/nanoflann), released under the 2-Clause BSD License
 * references to CUDA and cuDNN runtimes from NVIDA; as per the requirement of NVIDIA's Software License Agreement, we therefore state that "This software contains source code provided by NVIDIA Corporation.".
 * color maps from:
     * the ["jet" color palette created by inkscape contributor inductiveload](https://bugs.launchpad.net/inkscape/+bug/236508).
