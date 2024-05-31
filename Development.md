@@ -1,4 +1,4 @@
-Here you can find info on some aspects of developing in the open\_iA framework.
+Here you can find information on developing in the open\_iA framework.
 
 ## How to start contributing to open\_iA development
 
