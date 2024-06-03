@@ -13,14 +13,14 @@ open\_iA includes:
 * parts of FluoRender (http://www.sci.utah.edu/software/fluorender.html), specifically, the code to load .oif files; released under the MIT license
 * the Compact Hilbert Indices library by Chris Hamilton (https://github.com/pdebuyl/libhilbert), released under the Lesser GNU GPL License v2.1
 * parts of XMDVTool (https://github.com/kaiyuzhao/XmdvTool), which is in the public domain.
-* source code from the Qt Examples (under its BSD license usage)
+* source code from the Qt Examples, under its BSD license usage
 * a few modified source files from the ITK library, which is released under the Apache-2.0 License
 * a few modified source files from the VTK library, which is released under the 3-clause BSD "New" or "Revised" License
 * the peak detection routine by Hong Xu (https://github.com/xuphys/peakdetect), released under the 2-Clause BSD License
 * parts of the [nanoflann library](https://github.com/jlblancoc/nanoflann), released under the 2-Clause BSD License
 * references to CUDA and cuDNN runtimes from NVIDA; as per the requirement of NVIDIA's Software License Agreement, we therefore state that "This software contains source code provided by NVIDIA Corporation.".
 * color maps from:
-    * the ["jet" color palette created by inkscape contributor inductiveload](https://bugs.launchpad.net/inkscape/+bug/236508).
+    * the ["jet" color palette created by inkscape contributor inductiveload](https://bugs.launchpad.net/inkscape/+bug/236508), released under the GNU General Public License (GPL).
     * the [Google "Turbo" Rainbow color map](https://gist.github.com/mikhailov-work/6a308c20e494d9e0ccc29036b28faa7a) released under the Apache-2.0 license.
     * the [matplotlib library](https://github.com/BIDS/colormap), released under the CC0 license / public domain.
     * [ColorBrewer2](https://colorbrewer2.org), released under the Apache-2.0 license.
