@@ -4,7 +4,7 @@ The profile plot shows a plot of the intensity profile along a line through the 
 
 [[images/profile-plot.png]]
 
-By default, the profile starts at (0,0,0) and goes until (ImageWidth,ImageHeight,ImageDepth), but the start- and endpoint can be edited; enable Edit Profile Points mode either via menu *Edit* -> *Edit Profile Points*, or via the toolbar button with the same icon as the menu entry:
+By default, the profile starts at (0,0,0) and goes until (ImageWidth,ImageHeight,ImageDepth), but the start- and endpoint can be edited; you can enable *Edit Profile Points* mode either via menu *Edit* -> *Edit Profile Points*, or via the toolbar button with the same icon as the menu entry:
 
 [[images/profile-edit-point-toolbar-button.png]]
 
