@@ -7,8 +7,8 @@ See also the [.clang-format](https://github.com/3dct/open_iA/blob/main/.clang-fo
 - Variable names start with a lower case letter, e.g. `myVariableValue`
 - Method names start with a lower case letter, e.g. `myMethod`
 - Classes in open_iA need to start with the prefix "iA".
-- Usually, member variables are prefixed with `m_`.
-- Getter/Setter methods are using the Qt style, i.e. `setFoo(FooType newFoo)` / `FooType foo()`, not `SetFoo(FooType newFoo)` / `FooType GetFoo()`.
+- Member variables should be prefixed with `m_`, unless they are part of a data structure with exclusively data fields (no methods), then they don't need a prefix.
+- Getter/Setter methods are written in the Qt style: `setFoo(FooType newFoo)` / `FooType foo()`.
 - Place the opening brace on the line after the thing you're starting; example:
 ```
 class iATest
