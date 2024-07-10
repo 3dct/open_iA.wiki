@@ -5,7 +5,7 @@ See also the [.clang-format](https://github.com/3dct/open_iA/blob/main/.clang-fo
 - All names use CamelCase/camelCase (instead of e.g. underscore; i.e. camelCase, not: camel_case)
 - Constant names start with an upper case letter, e.g. `MyConstantValue`
 - Variable names start with a lower case letter, e.g. `myVariableValue`
-- Method names start with a lower case letter, e.g. myMethod
+- Method names start with a lower case letter, e.g. `myMethod`
 - Classes in open_iA need to start with the prefix "iA".
 - Usually, member variables are prefixed with `m_`.
 - Getter/Setter methods are using the Qt style, i.e. `setFoo(FooType newFoo)` / `FooType foo()`, not `SetFoo(FooType newFoo)` / `FooType GetFoo()`.
