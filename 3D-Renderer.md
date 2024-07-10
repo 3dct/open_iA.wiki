@@ -28,20 +28,27 @@ When the "Show slicers" mode is enabled (see rendering settings, above):
 * pressing the 'x', 'y' and 'z' keys will switch the cutting direction of the respective axis ('y' will for example switch the slicing direction in the xz-plane).
 
 ## Settings
-[[images/renderer-settings.png]]
 
-The orange "R" button in the toolbar provides access to renderer settings (which are applied to the 3D rendering widget), such as:
+Via Edit-> Default Settings -> View: 3D Renderer you can change the default settings for any 3D render window opened in the future. You have access to a specific renderer's settings by right click on the renderer and clicking "Settings".
+These are the available settings:
 
-* "Show slicers" (default: false) - determines whether the slice axes are also applied in the 3D renderer, meaning that the 3D volume will be cut along each axis at the position currently selected in the respective slicer. Slice direction can be reversed through 'x', 'y' and 'z' keys when the 3D renderer dockwidget has the focus.
-* "Show slice planes" (default: false) - determines whether the planes of the three axis aligned slicers are visualized as colored planes in the 3D renderer
-* "Show helpers" (default: true) - determines whether to show the cube indicating axis directions as well the colored axes and the logo widget.
-* "Show position" (default: true) - shows a red cube indicating the current position of the mouse in the slicer (only updated when "Link Views" option in slicer settings is also enabled!)
-* "Parallel projection" (default: false) - whether the 3D renderer uses parallel projection or the standard perspective projection.
-* "Background top" (default: #7FAAFF), "Background bottom" (default: #FFFFFF) - colors used for the renderer background (gradient from top to bottom).
-* "Use FXAA" (default: true) - whether the 3D renderer should use (fast approximate) anti-aliasing. This will reduce so-called aliasing effects ("stair-case"-like appearance of straight lines).
-* "Linear interpolation" (default: true) - whether rendering should use linear interploation (less block artefacts, but picture can look blurry).
-* "Shading" (default: true) - whether to use shading in 3D volume rendering (light options below are to a large extent only applicable if shading is enabled).
-* "Sample distance" (default: spacing of the image) - distance of rays used for 3D volume rendering (the smaller the number, the more rays are used, and thus the better the image quality, but also the slower the computation).
-* "Ambient lighting", "Diffuse lighting", "Specular lighting", "Specular power" (default: 0.2, 0.5, 0.7, 10) - parameters to the shading/lighting model used for volume rendering
-* "Renderer type" - mode used for volume rendering. Typically you should use Default/GPU renderer, as it is faster, but in some instances, you may want to try RayCastRenderMode.
-* "Slice plane opacity" - the opacity of the planes shown when checking the box for "Show slice planes".
+- "Show slice planes" (default: false) - determines whether the planes of the three axis aligned slicers are visualized as colored planes in the 3D renderer
+- "Slice Plane Opacity" (default: 1) - the opacity of the planes shown when checking the box for "Show slice planes".
+- "Show Axes Cube" (default: true) - determines whether to show the cube indicating axis directions 
+- "Show Origin Indicator" (default true) - determines whether the origin is indicated by colored axes arrows
+- "Show position" (default: true) - shows a red cube indicating the current position of the mouse in the slicer (only updated when "Link Views" option in slicer settings is also enabled!)
+- "Parallel projection" (default: false) - whether the 3D renderer uses parallel projection or the standard perspective projection.
+- "Background top" (default: #7FAAFF), "Background bottom" (default: #FFFFFF) - colors used for the renderer background (gradient from top to bottom).
+* "Use Fast Approximate Anti-Aliasing" (default: true) - whether the 3D renderer should use (fast approximate) anti-aliasing (FXAA). This will reduce so-called aliasing effects ("stair-case"-like appearance of straight lines).
+- "MultiSamples" (default: 0) - number of multi-samples to use for hardware anti-aliasing; needs to be 0 for depth peeling to work!
+- "Use Depth Peeling" (default: true) - whether rendering of translucent material with the depth peeling technique should be enabled
+- "Depth Peels Occlusion Ration (default: 0) - In case of depth peeling enabled, defines the threshold under which the algorithm stops to iterate over peel layers. This is the ratio of the number of pixels that have been touched by the last layer over the total number of pixels of the viewport area. A value of 0.0 means that rendering has to be exact. Greater values may speed-up the rendering with small impact on the quality.
+- "Depth Peels Maximum Number (default: 4) - In case of depth peeling enabled, define the maximum number of peeling layers. A special value of 0 means no maximum limit; it has to be a positive value.
+- "Magic Lens Siz" (default: 120) - the size of the 3D magic lens
+- "Magic Lens Frame Width" (default: 3) - the width of the border of the 3D magic lens
+- "Show Frames Per Second" (default: false) - if enabled, every time the render window is updated, a (Debug level) output message is written that gives the the theoretical number of frames per second (if rendering were repeated continuously - currently updates are only triggered when some change requiring a re-rending is detected)
+- "Use Screen Space Ambient Occlusion" (default: false) - whether to use Screen Space Ambient Occlusion (SSAO). This technique darkens some pixels to improve depth perception.
+- "Screen Space Ambient Occlusion Radius" (default: 0.5) - SSAO: The hemisphere radius
+- "Screen Space Ambient Occlusion Bias" (default: 0.01) - SSAO: The bias when comparing samples
+- "Screen Space Ambient Occlusion Kernel Size" (default: 32) - SSAO: The number of samples
+- "Screen Space Ambient Occlusion Blur" (default: false) - SSAO: Whether the ambient occlusion should be blurred (can help to improve the result if samples number is low).
