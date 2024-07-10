@@ -12,6 +12,6 @@ Possible interactions in the histogram:
   - When you hold the Alt key while turning the wheel, the chart zooms along the Y axis. 
 - When zoomed in, you can pan (i.e. move the histogram content sideways) by pressing the "Shift" key and dragging with the mouse
 - Mouse clicks and drags without any modifier keys change the transfer function. Click anywhere in the chart to add a new point, you will be prompted for a color for it. Select a point by clicking on it (the selected point is displayed with an enlarged radius). To change the color of an existing point, either double-click on it, or select and choose "Change color" from the context menu. Move points higher or lower to change their opacity.
-- In addition, there is a context menu available on right click, through which you can access additional functionality such as deleting a point, or saving and loading the transfer function:
+- In addition, there is a context menu available on right click, through which you can access additional functionality such as deleting a point, or saving and loading as well as copying and pasting the transfer function:
 
 [[images/histogram-contextmenu.png]]
