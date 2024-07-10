@@ -9,13 +9,16 @@ The main functionality of the core is to provide a 3D rendering view for all loa
 ## Preferences
 [[images/preferences.png]]
 
-The settings button labeled "P" in the bottom toolbar provides access to several program-wide settings such as:
+The settings button in the bottom toolbar provides access to several program-wide settings, such as:
 
-* Whether logs should be written to a logfile (in addition to the console window, which is automatically opening when required and where messages are always shown). The name of the logfile is "debug.log", it is written to the working directory used for starting open\_iA (typically the directory where the executable resides).
+* "Position marker size" (default: 3) - how large (in voxels) the position marker will be shown (currently only heeded in the slicer windows).
 * Whether results are shown in a new window (default: yes). If this is set to not checked, processing is performed "in place", that is, the existing window is reused and its image discarded after a filter is finished.
-* How many bins the histogram uses (default: 2048).
-* The size of the magic lens (can also be adapted via Ctrl + Mouse Wheel in the slicer windows) and the magic lens frame width
-* Whether to use Compression for storing MetaImages (default: true), disable if you encounter problems when writing Meta Images (the compression is known to cause problems for file sizes > 4GB, in case ITK < 4.12.2 is used, see also https://github.com/3dct/open_iA/issues/9).
+* "Log level" (default: INFO) - the log level used for output to the "Log Messages" window
+* "Log to file" (default: false) - Whether logs should be written to a logfile (in addition to the console window, which is opening when required and where messages are shown)
+* "Log File Name" (default: "debug.log") - name of the file where the log is written when "Log to file" is enabled. In case it is not an absolute path, it is relative to the working directory used for starting open\_iA (typically the directory where the executable resides).
+* "File Log Level" (default: WARN) - filter for the log level of messages that should go into the log file; only messages with a log level higher or equal to what is set here will go into the log file.
+* "Font Size" (default: 8) - basic file size used in the graphical user interface.
+
 
 ## Widgets
 
