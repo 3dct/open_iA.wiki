@@ -6,16 +6,26 @@ It allows loading additional datasets, and removing currently loaded datasets fr
 
 [[images/dataset-list.png]]
 
-The checkbox in front of each entry in the list on the left determines whether the dataset is shown in the 3D renderer.
-A reference to all the datasets currently shown in this widget are stored when you choose the "Save Project" option from the file menu.
+The icons next the base filename of each each entry in the list indicate (and control through also being toggle-able buttons),
+whether various **Views** of the dataset are shown or not; which views are available depends on the dataset type. For a volume dataset as shown in the screenshot above, all options are available, and they control (in order they are shown from left to right):
 
-The list provides buttons to show or hide various **Views** of the dataset; which views are available depends on the dataset type, but typically you can show a 3D rendering of the dataset, a bounding box of the dataset, and choose whether the dataset is shown in the 3D magic lens; for volumes, you can also switch 2D slice views, a profile view as well as a histogram view. If the ImNDT module is loaded, you can choose to view the dataset within VR.
+  - Whether the dataset is shown in the 3D renderer
+  - Whether its bounding box is shown in the 3D renderer
+  - Whether this dataset is shown in the 3D magic lens (if it is enabled) - the magic lens needs to be enabled separately via a toolbar button with same icon
+  - Whether the dataset is cut at the positions of the axis-aligned slicers (Available only for volumes)
+  - Whether this dataset is movable (in dataset move mode; there is again a toolbar icon available which enables this mode)
+  - Whether the dataset is shown in the 2D slicer (Available only for volumes)
+  - Whether the histogram chart is shown for this dataset (Available only for volumes)
+  - Whether the profile plot is shown for this dataset (Available only for volumes)
+  - If ImNDT module is available: Whether this dataset is shown in VR (enabling the first dataset for this directly starts the VR mode, disabling it for the last remaining dataset shuts down VR mode)
+
+A reference to all the datasets currently shown in this widget are stored when you choose the "Save Project" option from the file menu.
 
 Two dataset **Actions** are available: With the red trash bin icon, you can remove a dataset from this list and from display (to add datasets to the list, choose "Open Dataset" in the "File" menu).
 When pressing the button with the pencil icon, a dialog appears with which you can modify several aspects of the dataset:
 
 [[images/dataset-properties.png]]
 
-You can change the displayed name, the position, orientation, spacing and origin of the dataset.
-In addition, you can change several aspects about the rendering of the dataset (e.g., lighting parameters, renderer type and sample distance etc.); which parameters exactly are available is depending on the type of dataset.
+You can change the displayed name, the position, orientation and spacing of the dataset.
+In addition, you can change several aspects about the rendering of the dataset (e.g., number of histogram bins, lighting parameters, renderer type and sample distance etc.); which parameters exactly are available is depending on the type of dataset.
 The dialog also shows the full file name in the edit box on top.
