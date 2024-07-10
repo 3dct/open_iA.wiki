@@ -12,25 +12,23 @@ On the top right, a button bar is available:
 The first button stores a movie of scrolling through the whole range of slices in this widget. The second button stores a screenshot of this widget, the third saves an image stack of all slicers. The rightmost button enlarges the slicer widget to take up all the space in the current window.
 
 ## Settings
-[[images/slicer-settings.png]]
 
-The yellow "S" button in the toolbar provides access to slicer settings (which are applied to the 3 axis-aligned slicer widgets), such as:
+Via Edit-> Default Settings -> View: Slicer"" you can change the default settings for any slicer window opened in the future. You have access to a specific slicer's settings by right click inside the slicer, and clicking "Settings". These are the available settings:
 
-* *Link Views* (default: false) - whether moving the mouse in the slicer should change the slicing plane in the other slice views. The current mouse position is also indicated in the other slicers, if "Show Position" (see below) is checked.
-* *Show Position* (default: true) - whether the position in other slicers should be indicated with a green rectangle.
-* *Show Isolines* (default: false) - whether a number of isolines should be generated and shown (see also "Number of Isolines", "Min Isovalue", "Max Isovalue")
-* *Linear Interpolation* (default: true) - whether rendering should use linear interploation (less block artefacts, but picture can look blurry)
-* *Adjust Window/Level via Mouse Click+Drag* - whether window and level should be adjustable by clicking and dragging the mouse left/right / up/down. See also Click+Drag options in the context menu below.
-* *Number of Isolines* (default: 5) - how many iso lines should be shown if that feature is turned on (see "Show Isolines).
-* *Min Isovalue* (default: 20000) - minimum iso value for isolines feature (see "Show Isolines")
-* *Max Isovalue* (default: 40000) - maximum iso value for isolines feature (see "Show Isolines")
-* *Snake Slices* (default: 100) - option for the snake slicer mode (currently disabled)
-* *Link MDIs* (default: false) - whether to highlight the position in the current slicer also in the other open files. If this option is selected, and you move the mouse in the slicer widget, the current position will be highlighted in all other open windows, and in the tooltip you will see the data values of the other windows.
-* *Mouse Cursor Types* (default: Crosshair default) - selects the color and style (thin/thick) of the mouse cursor when it's over one of the slicer windows.
-* *Show Axes Caption* (default: false) - show a textual caption for the slice axes (X / Y / Z)
-* *Tooltip Font Size (pt)* (default: 12pt) - the font size of the tooltip in the slicer (in point unit)
-* *Show Tooltip* - whether a tooltip should be shown in the slicers at mouse position (with the current position + data value(s) at that position)
-* *Background Color (YZ|XZ|XY) Slicer* (default: empty) - enables setting custom background colors for each slicer window. If left empty, the default background colors (YZ: rgb(0.2, 0.2, 0.2), XY: rgb(0.3, 0.3, 0.3), XZ: rgb(0.6, 0.6, 0.6) will be used.
+- *Mouse Cursor* (default: "Crosshair default") - selects the color and style (thin/thick) of the mouse cursor when it's over one of the slicer views.
+- *Linear Interpolation* (default: true) - whether rendering should use linear interploation (less block artefacts, but picture can look blurry). Also available directly via right-click menu in slicer
+- *Adjust Window/Level via Mouse Click+Drag* - whether window and level should be adjustable by clicking and dragging the mouse left/right / up/down. See also Click+Drag options in the context menu below.
+- *Show Position* (default: true) - whether the position in other slicers should be indicated with a green rectangle.
+- *Show Axes Caption* (default: false) - show a textual caption for the slice axes (X / Y / Z)
+- *Tooltip Font Size (pt)* (default: 12pt) - the font size of the tooltip in the slicer (in point unit)
+- *Show Tooltip* - whether a tooltip should be shown in the slicers at mouse position (with the current position + data value(s) at that position)
+- *Magic Lens Size* (default: 120) - the size of the 2D magic lens
+- *Magic Lens Frame Width* (default: 3) - the width of the border of the 2D magic lens
+- *Background Color (YZ|XZ|XY) Slicer* (default: empty) - enables setting custom background colors for each slicer window. If left empty, the default background colors (YZ: rgb(0.2, 0.2, 0.2), XY: rgb(0.3, 0.3, 0.3), XZ: rgb(0.6, 0.6, 0.6) will be used.
+* *Show Isolines* (default: false) - whether a number of isolines should be generated and shown (see also *Number of Isolines*, *Min Isovalue*, *Max Isovalue*)
+* *Number of Isolines* (default: 5) - how many iso lines should be shown if that feature is turned on (see *Show Isolines*).
+* *Min Isovalue* (default: 20000) - minimum iso value for isolines feature (see *Show Isolines*)
+* *Max Isovalue* (default: 40000) - maximum iso value for isolines feature (see *Show Isolines*)
 
 ## Key Commands
 
