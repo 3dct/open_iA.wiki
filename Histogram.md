@@ -15,7 +15,3 @@ Possible interactions in the histogram:
 - In addition, there is a context menu available on right click, through which you can access additional functionality such as deleting a point, or saving and loading the transfer function:
 
 [[images/histogram-contextmenu.png]]
-
-This functionality is also available via the histogram toolbar. Hover over the single items to get a short description of each functionality:
-
-[[images/histogram-toolbar.png]]
