@@ -1,3 +1,5 @@
+Up to [Core widgets](Core#widgets).
+
 The profile plot shows a plot of the intensity profile along a line through the dataset, and could for example look like this:
 
 [[images/profile-plot.png]]
