@@ -12,7 +12,7 @@ whether various **Views** of the dataset are shown or not; which views are avail
   - Whether the dataset is shown in the 3D renderer
   - Whether its bounding box is shown in the 3D renderer
   - Whether this dataset is shown in the 3D magic lens (if it is enabled) - the magic lens needs to be enabled separately via a toolbar button with same icon
-  - Whether the dataset is cut at the positions of the axis-aligned slicers (Available only for volumes)
+  - Whether the 3D visualization of the dataset in the 3D renderer is cut at the positions of the axis-aligned slicers (Available only for volumes). Slice direction can be reversed through 'x', 'y' and 'z' keys when the 3D renderer view has the focus.
   - Whether this dataset is movable (in dataset move mode; there is again a toolbar icon available which enables this mode)
   - Whether the dataset is shown in the 2D slicer (Available only for volumes)
   - Whether the histogram chart is shown for this dataset (Available only for volumes)
@@ -26,6 +26,18 @@ When pressing the button with the pencil icon, a dialog appears with which you c
 
 [[images/dataset-properties.png]]
 
-You can change the displayed name, the position, orientation and spacing of the dataset.
-In addition, you can change several aspects about the rendering of the dataset (e.g., number of histogram bins, lighting parameters, renderer type and sample distance etc.); which parameters exactly are available is depending on the type of dataset.
+You can changethe displayed name, the position, orientation and spacing of the dataset.
+In addition, you can change several aspects about the rendering of the dataset; which parameters exactly are available is depending on the type of dataset.
+
+Selected options available for all datasets:
+- *Shading* (default: true) - whether to use shading in 3D volume rendering (light options below are to a large extent only applicable if shading is enabled).
+- *Ambient lighting*, *Diffuse lighting*, *Specular lighting*, *Specular power* (default: 0.2, 0.5, 0.7, 10) - parameters to the shading/lighting model used for volume rendering
+
+Options available only for volume datasets:
+- *Histogram bins* (default: 2048) - the number of bins used for creating the histogram chart
+- *Histogram Logarithmic y axis* (default: false) - whether the y axis of the histogram chart should be logarithmically scaled (can be useful if there is a single bin with a lot of values, and other bins contain far less values)
+- *Sample distance* (default: spacing of the image) - distance of rays used for 3D volume rendering (the smaller the number, the more rays are used, and thus the better the image quality, but also the slower the computation).
+- *Interpolation* (default: Linear) - whether rendering should use linear interploation (less block artefacts, but picture can look blurry).
+- *Renderer type* - mode used for volume rendering. Typically you should use Default/GPU renderer, as it is faster, but in some instances, you may want to try RayCastRenderMode.
+
 The dialog also shows the full file name in the edit box on top.
