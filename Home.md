@@ -28,6 +28,8 @@ B. Fröhler, J. Weissenböck, M. Schiwarth, J. Kastner, C. Heinzl, open\_iA: A t
 
 If you use a specific tool included in open\_iA, we would appreciate if you cite the according paper as mentioned in the [[Tools]] section.
 
+The [How to cite section](https://github.com/3dct/open_iA?tab=readme-ov-file#how-to-cite) of open\_iA's README file also provides a .bib entry and information on how to cite specific versions of open\_iA.
+
 # License
 
 open\_iA is released under the GPL v3 license. See also the LICENSE file in this repository.
