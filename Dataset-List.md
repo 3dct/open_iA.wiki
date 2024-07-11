@@ -26,18 +26,18 @@ When pressing the button with the pencil icon, a dialog appears with which you c
 
 [[images/dataset-properties.png]]
 
-You can changethe displayed name, the position, orientation and spacing of the dataset.
+You can changethe displayed name, the position, orientation and spacing of the dataset. The dialog also shows the full file name in the edit box on top.
 In addition, you can change several aspects about the rendering of the dataset; which parameters exactly are available is depending on the type of dataset.
 
 Selected options available for all datasets:
 - *Shading* (default: true) - whether to use shading in 3D volume rendering (light options below are to a large extent only applicable if shading is enabled).
 - *Ambient lighting*, *Diffuse lighting*, *Specular lighting*, *Specular power* (default: 0.2, 0.5, 0.7, 10) - parameters to the shading/lighting model used for volume rendering
 
-Options available only for volume datasets:
+Selected options available for volume datasets:
 - *Histogram bins* (default: 2048) - the number of bins used for creating the histogram chart
 - *Histogram Logarithmic y axis* (default: false) - whether the y axis of the histogram chart should be logarithmically scaled (can be useful if there is a single bin with a lot of values, and other bins contain far less values)
 - *Sample distance* (default: spacing of the image) - distance of rays used for 3D volume rendering (the smaller the number, the more rays are used, and thus the better the image quality, but also the slower the computation).
 - *Interpolation* (default: Linear) - whether rendering should use linear interploation (less block artefacts, but picture can look blurry).
 - *Renderer type* - mode used for volume rendering. Typically you should use Default/GPU renderer, as it is faster, but in some instances, you may want to try RayCastRenderMode.
 
-The dialog also shows the full file name in the edit box on top.
+Other options not described above do have sane defaults and typically do not neend to be modified; you can find more information on those in the respective vtk classes used for rendering the datasets. For volume dataset for example, consult [vtkSmartVolumeMapper](https://vtk.org/doc/nightly/html/classvtkSmartVolumeMapper.html).
