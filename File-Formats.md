@@ -10,7 +10,6 @@ open_iA supports several common (image/volume and mesh) file formats. It reads:
             - 16 -> unsigned short (0..65535)
             - 32 -> unsigned int (0..4294967296)
             - 64 -> unsigned long long (0..2^64)
-
 - [MetaImage](https://itk.org/Wiki/ITK/MetaIO/Documentation#ITK_MetaIO) (\*.mhd, \*.mha)
 - VG Studio Scenes (\*.vgi, \*.vgl) - partial support
 - [DICOM series](http://gdcm.sourceforge.net/wiki/index.php/Main_Page) (\*.dcm)
