@@ -1,6 +1,6 @@
-The core of open\_iA provides functionality for loading and displaying volumetric datasets in several [[file formats]].
+The core of open\_iA provides functionality for loading and displaying datasets in several [[file formats]], with a focus on volumetric datasets.
 
-An image is loaded into a child window of the program's main window.
+A dataset is loaded into a child window of the program's main window.
 open\_iA is using dock widgets for all of the views available for a child window.
 The main functionality of the core is to provide a 3D rendering view for all loaded images, as well as axis-aligned slice views of volumes. In addition, open\_iA provides a view for showing the image histogram, in which also the transfer function used for display in the slicer views and the 3D renderer is configured. A profile plot view shows the image intensity along a selected profile line:
 
