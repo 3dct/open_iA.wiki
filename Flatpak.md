@@ -1,3 +1,6 @@
+> [!NOTE]  
+> We currently are having problems with updating our flatpak repository, see [here for details](https://discourse.flathub.org/t/self-hosted-install-from-flatpakref-fails-with-error-invalid-compressed-data/7266). Please check again in a few days!
+
 For the installation of open_iA under linux we provide a flatpak repository. Please see the user manual or community of your distribution on how to install flatpak itself; to install the open_iA flatpak package, enter:
 ```
 $ sudo flatpak install https://flatpak.3dct.at/openia.flatpakref
