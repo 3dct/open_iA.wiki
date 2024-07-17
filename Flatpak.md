@@ -11,9 +11,10 @@ $ flatpak run at.zfp.openia
 
 **Note:** The flatpak package does not include:
 
-  - the AI and ASTRA modules (they require CUDA; as far as we know there is no way to address CUDA devices from flatpak yet)
+  - the AI module (no GPU access from flatpak as far as we are aware)
+  - the ASTRA modules (it requires CUDA; as far as we know there is no way to address CUDA devices from flatpak yet)
   - the DreamCaster module (requires OpenCL; not supported yet from within flatpak as far as we are aware)
-  - the VR module (since we didn't have a chance to test yet whether OpenVR hardware can be accessed from within the flatpak sandbox)
+  - the ImNDT/XVRA modules (we didn't have a chance to test yet whether OpenXR/OpenVR hardware can be accessed from within the flatpak sandbox)
 
 If you need to run any of these modules on Linux, you will need to build a version for your distribution. Please use [our superbuild](https://github.com/3dct/open_iA-superbuild), which is able to build these modules, or refer to our [Build instructions](https://github.com/3dct/open_iA/wiki/Linux-Build)!
 
