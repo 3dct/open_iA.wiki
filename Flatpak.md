@@ -1,9 +1,6 @@
-> [!NOTE]  
-> Installation from our flatpak repository currently does not work; see [here for details](https://discourse.flathub.org/t/self-hosted-install-from-flatpakref-fails-with-error-invalid-compressed-data/7266). Please check again in a few days!
-
 For the installation of open_iA under linux we provide a flatpak repository. Please see the user manual or community of your distribution on how to install flatpak itself; to install the open_iA flatpak package, enter:
 ```
-$ sudo flatpak install https://flatpak.3dct.at/openia.flatpakref
+$ sudo flatpak install https://flatpak.froehler.org/openia.flatpakref
 ```
 `$` designates the shell prompt, do not enter this; additionally, on non-Ubuntu systems, you might have to use another way than `sudo` to gain administrator privileges, please again, refer to the user manual or community of your distribution!
 
@@ -37,7 +34,7 @@ Flatpak is our compromise solution, as it is basically impossible to build a gen
   ```
   Workaround: For us it helped to
       - Execute `sudo flatpak update`
-      - Execute `sudo flatpak install https://flatpak.3dct.at/openia.flatpakref` again.
+      - Execute `sudo flatpak install https://flatpak.froehler.org/openia.flatpakref` again.
   See also [Flatpak issue #3779](https://github.com/flatpak/flatpak/issues/3769), [Flatpak issue #4836](https://github.com/flatpak/flatpak/issues/4836)
 
 - When running open_iA with drivers that don't support recent versions of OpenGL (e.g., in a virtual machine), you might get an according message. You might be able to work around this by running open_iA via `MESA_GL_VERSION_OVERRIDE=3.2 flatpak run at.zfp.openia`.
