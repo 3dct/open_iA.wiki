@@ -6,3 +6,5 @@ Tools for annotating points in an image and creating (partial) label masks. Two 
 
 Related Publications:
 - B. Fröhler, P. Weinberger, A. Gall, A. Heim, D. List, D. Schwajda, C. Anthes, A. Kumar, J. Kastner, and C. Heinzl, NDTFlix: Collaborative remote analysis of X-ray computed tomography datasets, 12th International Conference on Industrial Computed Tomography (ICT), Fürth, Germany, 2023, doi: [10.58286/27702](https://doi.org/10.58286/27702).
+
+See also the [Labelling module code](https://github.com/3dct/open_iA/tree/develop/modules/Labelling).
