@@ -46,6 +46,10 @@ Additionally, on the right of the main window, two separate widgets are typicall
 * **Log Messages**: Shows a history of the actions performed since the start of the program.
 * **Job List**: If any job is currently running, this widget shows its progress.
 
+## Storing/Loading projects
+
+If you want to store the current state (the files that are loaded in the current child window etc.) you can use the *Save Project* functionality. Many of [the tools within open\_iA](https://github.com/3dct/open_iA/wiki/Tools) also hook into these projects and store their state within them as well.
+
 ## Extend open\_iA
 
 open\_iA can be extended through modules.
