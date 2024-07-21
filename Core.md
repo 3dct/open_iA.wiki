@@ -28,7 +28,7 @@ These are the main widgets, which are always available:
 * [[Histogram]]
 * [[Dataset List]]
 * [[Profile Plot]]
-* Dataset Info: Shows a summary of the properties of all datasets currently loaded in this window.
+* **Dataset Info**: Shows a summary of the properties of all datasets currently loaded in this window.
 
 
 More widgets can be added by additional [[Filters]] and [[Tools]].
@@ -43,8 +43,8 @@ You can store layouts for future use via the Layout toolbar (typically shown on 
 [[images/layout_toolbar.png]]
 
 Additionally, on the right of the main window, two separate widgets are typically shown:
-* Log Messages: Shows a history of the actions performed since the start of the program.
-* Job List: If any job is currently running, this widget shows its progress.
+* **Log Messages**: Shows a history of the actions performed since the start of the program.
+* **Job List**: If any job is currently running, this widget shows its progress.
 
 ## Extend open\_iA
 
