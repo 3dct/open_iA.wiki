@@ -16,6 +16,7 @@ By default, these tools (implemented in modules) are shipped with open_iA:
 * [[Multi-Modal Transfer Functions]] - defining transfer functions and weightings for blending two to three modalities for interactively comparing the modalities
 * [[PorosityAnalyzer]] - analyze parameter and result space of porosity computation pipelines.
 * [[Remote]] - remote rendering module, enabling clients to connect to an analysis in open_iA.
+* [[Uncertainty]] - tools for analyzing segmentation uncertainty
 * [[XVRA]] - cross-virtuality analysis of rich X-ray computed tomography data
 
 Test datasets for most of these tools are included in our [test datasets](https://github.com/3dct/open_iA/releases/download/2020.09/open_iA-TestDatasets-2020.09.zip).
