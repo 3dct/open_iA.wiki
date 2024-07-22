@@ -13,7 +13,7 @@ By default, these tools (implemented in modules) are shipped with open_iA:
 * [[GEMSe]] - analyze the parameter space of multi-modal image segmentation algorithms
 * [[ImNDT]] - analyze feature (=object) characteristics in an immersive environment in VR
 * [[InSpectr]] - visualize combination of CT with spectral datasets
-* [[Labeling]] - tools for annotating points in an image and creating (partial) label masks
+* [[Labelling]] - tools for annotating points in an image and creating (partial) label masks
 * [[MObjects]] - mean object over multiple e.g. pores
 * [[Multi-Modal Transfer Functions]] - defining transfer functions and weightings for blending two to three modalities for interactively comparing the modalities
 * [[PorosityAnalyzer]] - analyze parameter and result space of porosity computation pipelines.
