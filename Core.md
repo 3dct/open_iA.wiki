@@ -50,6 +50,14 @@ Additionally, on the right of the main window, two separate widgets are typicall
 
 If you want to store the current state (the files that are loaded in the current child window etc.) you can use the *Save Project* functionality from within the *File* menu. Restoring this stored state works by loading the project through e.g. *Open in new window*. Many of [the tools within open\_iA](https://github.com/3dct/open_iA/wiki/Tools) also hook into these projects and store their state within them as well.
 
+## Command line options
+
+You can specify the following parameters when starting the open\_iA GUI executable:
+
+  - `--separate` instructs the application to open all files specified on the command line in separate child windows.
+  - `--quit N` quits the application N milliseconds after the last running operation (opening files and tools etc.) was finished
+  - any parameter not starting with `--separate` or `--quit` will be interpreted as filename, and the application will try to load it directly after starting.
+
 ## Extend open\_iA
 
 open\_iA can be extended through modules.
