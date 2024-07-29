@@ -1,4 +1,5 @@
-All image/volume processing filters available in open_iA can also be run from the command line via the open_iA_cmd executable (open_iA_cmd.exe under Windows). In the following, `>` denotes the command prompt (don't type this character yourself). On Linux, you'll have to prepend open_iA_cmd with `./` in order to make the shell find the command in the current folder.
+The command line parameters to the `open_iA` GUI executable [are described here](Core#command-line-options)
+All image/volume processing filters available in open_iA can also be run from the command line via the `open_iA_cmd` executable (open_iA_cmd.exe under Windows). In the following, `>` denotes the command prompt (don't type this character yourself). On Linux, you'll have to prepend open_iA_cmd with `./` in order to make the shell find the command in the current folder.
 
 Execute `open_iA_cmd` without parameters to see the available options:
 ```
