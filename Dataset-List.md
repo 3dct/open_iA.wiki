@@ -26,7 +26,7 @@ When pressing the button with the pencil icon, a dialog appears with which you c
 
 [[images/dataset-properties.png]]
 
-You can changethe displayed name, the position, orientation and spacing of the dataset. The dialog also shows the full file name in the edit box on top.
+You can change the displayed name, the position, orientation and spacing of the dataset. The dialog also shows the full file name in the edit box on top.
 In addition, you can change several aspects about the rendering of the dataset; which parameters exactly are available is depending on the type of dataset.
 
 Selected options available for all datasets:
