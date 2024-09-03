@@ -22,4 +22,6 @@ Includes filters for computing:
       - Mean overlap (also known as Dice coefficient)
       - Volume similarity
 
-See [Metrics module code](https://github.com/3dct/open_iA/tree/main/modules/Metrics)
+See the [Metrics module code](https://github.com/3dct/open_iA/tree/main/modules/Metrics).
+
+Back to [Tools](https://github.com/3dct/open_iA/wiki/Tools).
