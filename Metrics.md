@@ -21,3 +21,5 @@ Includes filters for computing:
       - Union overlap (also known as Jaccard index)
       - Mean overlap (also known as Dice coefficient)
       - Volume similarity
+
+See [Metrics module code](https://github.com/3dct/open_iA/tree/main/modules/Metrics)
