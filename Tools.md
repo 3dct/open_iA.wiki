@@ -14,7 +14,7 @@ By default, these tools (implemented in modules) are shipped with open_iA:
 * [[ImNDT]] - analyze feature (=object) characteristics in an immersive environment in VR
 * [[InSpectr]] - visualize combination of CT with spectral datasets
 * [[Labelling]] - tools for annotating points in an image and creating (partial) label masks
-* [[Metrics]] - tools for measuring image quality (reference and no-reference measures)
+* [[Metrics]] - tools/filters for measuring image quality (reference and no-reference measures)
 * [[MObjects]] - mean object over multiple e.g. pores
 * [[Multi-Modal Transfer Functions]] - defining transfer functions and weightings for blending two to three modalities for interactively comparing the modalities
 * [[PorosityAnalyzer]] - analyze parameter and result space of porosity computation pipelines.
