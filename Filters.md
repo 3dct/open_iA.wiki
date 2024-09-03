@@ -9,7 +9,7 @@ open\_iA provides several filters for processing datasets, for example:
 
 These filters are available via the "Filters" menu entry. Most image processing filters are implemented in the [CommonImageFilters module](https://github.com/3dct/open_iA/tree/main/modules/CommonImageFilters).
 
-Most filters create a new dataset (most of the time an image). You can specify whether the new dataset should be added to the current child window or to a new window via the preferences (red "P" in the toolbar on the bottom), see the checkbox "Results in new window".
+Most filters create a new dataset (most of the time an image). You can specify whether the new dataset should be added to the current child window or to a new window via the preferences (accessible either via Edit->Preferences or the settings icon in the toolbar on the bottom), see the checkbox "Results in new window".
 
 Most filters have at least one parameter; when selecting a filter with parameters from the Filters menu, a parameter input dialog will open. In this dialog, for most filters you will find a detailed description on how to parameterize them and what input they require.
 
