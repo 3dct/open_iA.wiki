@@ -42,4 +42,4 @@ Selected options available for volume datasets:
 - *Interpolation* (default: Linear) - whether rendering should use linear interploation (less block artefacts, but picture can look blurry).
 - *Renderer type* - mode used for volume rendering. Typically you should use Default/GPU renderer, as it is faster, but in some instances, you may want to try RayCastRenderMode.
 
-Other options not described above do have sane defaults and typically do not neend to be modified; you can find more information on those in the respective vtk classes used for rendering the datasets. For volume dataset for example, consult [vtkSmartVolumeMapper](https://vtk.org/doc/nightly/html/classvtkSmartVolumeMapper.html).
+Other options not described above do have sane defaults and typically do not need to be modified; you can find more information on those in the respective vtk classes used for rendering the datasets. For volume dataset for example, consult [vtkSmartVolumeMapper](https://vtk.org/doc/nightly/html/classvtkSmartVolumeMapper.html).
