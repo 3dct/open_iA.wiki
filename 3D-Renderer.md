@@ -4,8 +4,9 @@ This widget shows a 3D rendering of the datasets for which this is activated in 
 
 Navigation works mainly via mouse, you can:
 * Mouse Drag (Left-clicking and then moving) the mouse rotates the view around the dataset center
-* Shift + Mouse Drag moves the camera angle
+* Shift + Mouse Drag moves the camera sideways
 * Ctrl + Mouse Drag rotates the camera around the place where the datasets are shown
+* Mousewheel up/down or Ctrl + Shift + Mouse Drag changes the zoom level
 
 If you have multiple datasets that you want to show in context to one another, you can use the [[3D Magic Lens|3D-Renderer-Magic-Lens]].
 
@@ -24,12 +25,13 @@ When the 3D renderer window is highlighted (click on it once to highlight it), s
 * 'a' switches to actor modification mode (a single volume or polygon will be modified through the interaction)
 * 'c' switches to camera modification mode (interaction will again modify the camera perspective - the default modification mode)
 
-When the "Cut plane" mode is enabled (via the "scissors" symbol in the [dataset list](https://github.com/3dct/open_iA/wiki/Dataset-List)):
+When the "Cut plane" mode is enabled (via the "scissors" symbol in the [[dataset list]]):
 * pressing the 'x', 'y' and 'z' keys will switch the cutting direction of the respective axis ('y' will for example switch the slicing direction in the xz-plane).
 
 ## Settings
 
-Via Edit-> Default Settings -> View: 3D Renderer you can change the default settings for any 3D render window opened in the future. You have access to a specific renderer's settings by right click on the renderer and clicking "Settings".
+You have access to a 3D renderer's settings by right-clicking on the renderer and clicking "Settings" in the appearing context menu.
+Via Edit-> Default Settings -> View: 3D Renderer you can change the default settings for any 3D render window opened in the future.
 These are the available settings:
 
 - *Show slice planes* (default: false) - determines whether the planes of the three axis aligned slicers are visualized as colored planes in the 3D renderer
@@ -52,3 +54,5 @@ These are the available settings:
 - *Screen Space Ambient Occlusion Bias* (default: 0.01) - SSAO: The bias when comparing samples
 - *Screen Space Ambient Occlusion Kernel Size* (default: 32) - SSAO: The number of samples
 - *Screen Space Ambient Occlusion Blur* (default: false) - SSAO: Whether the ambient occlusion should be blurred (can help to improve the result if samples number is low).
+
+For changing aspects about how a specific dataset is shown, see also the dataset properties in the [[dataset list]].
