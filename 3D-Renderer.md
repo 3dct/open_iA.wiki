@@ -55,4 +55,4 @@ These are the available settings:
 - *Screen Space Ambient Occlusion Kernel Size* (default: 32) - SSAO: The number of samples
 - *Screen Space Ambient Occlusion Blur* (default: false) - SSAO: Whether the ambient occlusion should be blurred (can help to improve the result if samples number is low).
 
-For changing aspects about how a specific dataset is shown, see also the dataset properties in the [[dataset list]].
+For changing aspects about how a specific dataset is shown, see also the [dataset parameters](Dataset-List#dataset-parameters) available through the [[dataset list]].
