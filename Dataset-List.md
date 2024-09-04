@@ -22,7 +22,9 @@ whether various **Views** of the dataset are shown or not; which views are avail
 A reference to all the datasets currently shown in this widget are stored when you choose the "Save Project" option from the file menu.
 
 Two dataset **Actions** are available: With the red trash bin icon, you can remove a dataset from this list and from display (to add datasets to the list, choose "Open Dataset" in the "File" menu).
-When pressing the button with the pencil icon, a dialog appears with which you can modify several aspects of the dataset:
+When pressing the button with the pencil icon, a dialog appears with which you can modify the dataset parameters (see below).
+
+## Dataset parameters
 
 [[images/dataset-properties.png]]
 
