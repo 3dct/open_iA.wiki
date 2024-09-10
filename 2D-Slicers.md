@@ -1,9 +1,26 @@
 Up to [Core Widgets](Core#widgets).
 
-In a standard setup, there are three slicer widgets shown, each shows an axis-aligned cut through the loaded dataset, along a specified and changeable slice number.
-Use the scrollbar on the right or the spin box on the upper left to change the slice currently shown.
-You can zoom in and out via the mouse wheel, and pan the view around (i.e., move the dataset) by pressing Shift + dragging the mouse.
-On the bottom you will see a scale of the distances (in the units specified in the image). On the right side there is a bar visualizing the intensity range of the image and the associated color values (as specified via the transfer function that is adaptable through the [[Histogram]]).
+In a standard setup, there are three slicer widgets shown, each shows an axis-aligned cut through the loaded dataset, along a specified and changeable slice number. On the bottom you will see a scale of the distances (in the units specified in the image). On the right side there is a bar visualizing the intensity range of the image and the associated color values (as specified via the transfer function that is adaptable through the [[Histogram]]).
+
+Several interactions are possible directly in the view:
+
+### Mouse commands
+
+  - *Ctrl + Shift + Mousewheel* changes the current slice up or down. Alternatively, you can use the scrollbar on the right or the spin box on the upper left to change the slice currently shown.
+  - *Mousewheel* zooms in and out of the dataset (centered on the current mouse position)
+  - *Middle Button Drag* or *Shift + Left Button Drag* pans the view around (i.e., moves the view on the dataset)
+
+Several more commands are available if [the magic lens is enabled](Slicer-Magic-Lens).
+
+### Key commands
+
+When the slicer is highlighted (click on it once to highlight it), these key commands are available:
+
+  - 'r' resets the view
+  - 'm' enables a measurement mode. The position under the mouse cursor when pressing 'm' is considered as the starting point. Any further mouse movement causes a line and a circle to be drawn to the current mouse curser, and the tooltip displays the distance from the starting point to the current location. Pressing the Escape key terminates the measurement mode.
+   - 'o' enables the fisheye lens. While this is enabled, the region around the mouse cursor will be enlarged, while the rest of the image will be shrinked. You can use the keys '+' and '-' to increase/decrease the fisheye lens size, and the key combination Ctrl+'+'/Ctrl+'-' to increase/decrease the magnification effect.
+
+
 
 On the top right, a button bar is available:
 
@@ -29,14 +46,6 @@ Via Edit-> Default Settings -> View: Slicer"" you can change the default setting
 * *Number of Isolines* (default: 5) - how many iso lines should be shown if that feature is turned on (see *Show Isolines*).
 * *Min Isovalue* (default: 20000) - minimum iso value for isolines feature (see *Show Isolines*)
 * *Max Isovalue* (default: 40000) - maximum iso value for isolines feature (see *Show Isolines*)
-
-## Key Commands
-
-When the slicer is highlighted (click on it once to highlight it), these key commands are available:
-* 'r' resets the view
-* 'm' enables a measurement mode. The position under the mouse cursor when pressing 'm' is considered as the starting point. Any further mouse movement causes a line and a circle to be drawn to the current mouse curser, and the tooltip displays the distance from the starting point to the current location. Pressing the Escape key terminates the measurement mode.
-* 'o' enables the fisheye lens. While this is enabled, the region around the mouse cursor will be enlarged, while the rest of the image will be shrinked. You can use the keys '+' and '-' to increase/decrease the fisheye lens size, and the key combination Ctrl+'+'/Ctrl+'-' to increase/decrease the magnification effect.
-* 's' starts the "snake slicer" mode (currently disabled)
 
 ## Context Menu
 
