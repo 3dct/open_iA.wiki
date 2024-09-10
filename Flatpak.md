@@ -1,4 +1,4 @@
-For the installation of open_iA under linux we provide a flatpak repository. Please see the user manual or community of your distribution on how to install flatpak itself; to install the open_iA flatpak package, enter:
+For the installation of open_iA under linux we provide a [flatpak repository](https://flatpak.3dct.at), which is hosted as a [github page from the 3dct/flatpak repository](https://github.com/3dct/flatpak). Please see the user manual or community of your distribution on how to install flatpak itself; to install the open_iA flatpak package, enter:
 ```
 $ sudo flatpak install https://flatpak.3dct.at/openia.flatpakref
 ```
@@ -15,6 +15,7 @@ $ flatpak run at.zfp.openia
   - the ASTRA modules (it requires CUDA; as far as we know there is no way to address CUDA devices from flatpak yet)
   - the DreamCaster module (requires OpenCL; not supported yet from within flatpak as far as we are aware)
   - the ImNDT/XVRA modules (we didn't have a chance to test yet whether OpenXR/OpenVR hardware can be accessed from within the flatpak sandbox)
+  - the HTTP Server parts of the Remote module (used for serving the static part of the remote rendering interface; this will probably soon be available with Qt 6.8 since QtHttpServer moves out of the TechnologyPreview stage with that version)
 
 If you need to run any of these modules on Linux, you will need to build a version for your distribution. Please use [our superbuild](https://github.com/3dct/open_iA-superbuild), which is able to build these modules, or refer to our [Build instructions](https://github.com/3dct/open_iA/wiki/Linux-Build)!
 
