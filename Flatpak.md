@@ -1,6 +1,6 @@
 For the installation of open_iA under linux we provide a flatpak repository. Please see the user manual or community of your distribution on how to install flatpak itself; to install the open_iA flatpak package, enter:
 ```
-$ sudo flatpak install https://flatpak.froehler.org/openia.flatpakref
+$ sudo flatpak install https://3dct.github.io/flatpak/openia.flatpakref
 ```
 `$` designates the shell prompt, do not enter this; additionally, on non-Ubuntu systems, you might have to use another way than `sudo` to gain administrator privileges, please again, refer to the user manual or community of your distribution!
 
