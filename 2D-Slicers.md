@@ -16,9 +16,9 @@ Several more commands are available if [the magic lens is enabled](Slicer-Magic-
 
 When the slicer is highlighted (click on it once to highlight it), these key commands are available:
 
-  - 'r' resets the view
-  - 'm' enables a measurement mode. The position under the mouse cursor when pressing 'm' is considered as the starting point. Any further mouse movement causes a line and a circle to be drawn to the current mouse curser, and the tooltip displays the distance from the starting point to the current location. Pressing the Escape key terminates the measurement mode.
-   - 'o' enables the fisheye lens. While this is enabled, the region around the mouse cursor will be enlarged, while the rest of the image will be shrinked. You can use the keys '+' and '-' to increase/decrease the fisheye lens size, and the key combination Ctrl+'+'/Ctrl+'-' to increase/decrease the magnification effect.
+  - *'r'* resets the view
+  - *'m'* enables a measurement mode. The position under the mouse cursor when pressing 'm' is considered as the starting point. Any further mouse movement causes a line and a circle to be drawn to the current mouse curser, and the tooltip displays the distance from the starting point to the current location. Pressing the Escape key terminates the measurement mode.
+   - *'o*' enables the fisheye lens. While this is enabled, the region around the mouse cursor will be enlarged, while the rest of the image will be shrinked. You can use the keys *'+'* and *'-'* to increase/decrease the fisheye lens size, and the key combination *Ctrl+'+'*/*Ctrl+'-'* to increase/decrease the magnification effect.
 
 
 
