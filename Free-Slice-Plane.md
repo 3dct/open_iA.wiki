@@ -21,6 +21,7 @@ This view is initially created next to the XY slicer widget; if it currently isn
 
 In addition to free slicing, snapshots can be taken of specific slice positions with interesting views.
 For this purpose, a custom widget view is opened along with the tool:
+
 ![Snapshot List](https://github.com/user-attachments/assets/fe8dfd69-6c5a-4fac-b67e-850bc126e773).
 
 If it isn't shown, please again [look at how to control widget visibility](https://github.com/3dct/open_iA/wiki/Core#widgets).
