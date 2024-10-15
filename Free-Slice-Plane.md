@@ -8,11 +8,27 @@ The cut through the dataset at the slice plane's position is shown in a separate
 
 This view is initially created next to the XY slicer widget; if it currently isn't shown, please [look at how to control widget visibility](https://github.com/3dct/open_iA/wiki/Core#widgets).
 
-Controls:
+
+## Controls
 
   - *Dragging* with left mouse button down anywhere on the plane itself moves the plane around
   - *Ctrl+Dragging* with left mouse button down anywhere on the plane itself rotates the plane around the normal, keeping its normal fixed
   - *Dragging* with left mouse button on the arrow below or above the plane changes the orientation of the plane, changing its normal direction
   - *Shift+Ctrl+Mousewheel* in the 3D renderer or the free slice plane widget itself to scroll up and down along the current slice axis
+
+
+## Snapshots
+
+In addition to free slicing, snapshots can be taken of specific slice positions with interesting views.
+For this purpose, a custom widget view is opened along with the tool:
+![Snapshot List](https://github.com/user-attachments/assets/fe8dfd69-6c5a-4fac-b67e-850bc126e773)
+
+When you have identified an interesting position, press the *+* button in the button bar on the right of the widget. This will add the current free slice plane parameters to the list on the left.
+Single snapshots can be removed with the waste basket symbol next to the snapshot. All snapshots can be cleared with the red x button on the right.
+The third button from top resets the position of the free slice plane to the middle of the first image dataset, aligned along a selected coordinate axis.
+The fourth button toggles synchronization between axis-aligned slicers; when enabled, any change of slice in any axis-aligned slicer triggers the free slice plane to be placed at the exact same position and direction.
+The last button with the scissor symbol toggles whether all shown datasets are cut at the plane position (directly in the 3D view).
+
+The current slice plane position along with any existing snapshots can be stored for later use in an open\_iA project (.iaproj). Go to File -> "Save Project..."
 
 Back to [Tools](https://github.com/3dct/open_iA/wiki/Tools).
