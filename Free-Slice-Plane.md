@@ -21,7 +21,9 @@ This view is initially created next to the XY slicer widget; if it currently isn
 
 In addition to free slicing, snapshots can be taken of specific slice positions with interesting views.
 For this purpose, a custom widget view is opened along with the tool:
-![Snapshot List](https://github.com/user-attachments/assets/fe8dfd69-6c5a-4fac-b67e-850bc126e773)
+![Snapshot List](https://github.com/user-attachments/assets/fe8dfd69-6c5a-4fac-b67e-850bc126e773).
+
+If it isn't shown, please again [look at how to control widget visibility](https://github.com/3dct/open_iA/wiki/Core#widgets).
 
 When you have identified an interesting position, press the *+* button in the button bar on the right of the widget. This will add the current free slice plane parameters to the list on the left.
 Single snapshots can be removed with the waste basket symbol next to the snapshot. All snapshots can be cleared with the red x button on the right.
