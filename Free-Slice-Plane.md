@@ -27,6 +27,8 @@ For this purpose, a custom widget view is opened along with the tool:
 If it isn't shown, please again [look at how to control widget visibility](https://github.com/3dct/open_iA/wiki/Core#widgets).
 
 When you have identified an interesting position, press the *+* button in the button bar on the right of the widget. This will add the current free slice plane parameters to the list on the left.
+You can then continue on modifying the slice plane. To move the slice plane back to the position and orientation of a snapshot, (single-)click on the respective entry in the list.
+
 Single snapshots can be removed with the waste basket symbol next to the snapshot. All snapshots can be cleared with the red x button on the right.
 The third button from top resets the position of the free slice plane to the middle of the first image dataset, aligned along a selected coordinate axis.
 The fourth button toggles synchronization between axis-aligned slicers; when enabled, any change of slice in any axis-aligned slicer triggers the free slice plane to be placed at the exact same position and direction.
@@ -35,5 +37,6 @@ The last button with the scissor symbol toggles whether all shown datasets are c
 ## Saving and loading snapshots and slice plane parameters
 
 The current slice plane position along with any existing snapshots can be stored for later use in an open\_iA project (.iaproj). Go to File -> "Save Project..."
+When loading such a project, the slice plane parameters and all snapshots will be restored
 
 Back to [Tools](https://github.com/3dct/open_iA/wiki/Tools).
