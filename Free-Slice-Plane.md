@@ -6,7 +6,7 @@ The cut through the dataset at the slice plane's position is shown in a separate
 
 ![Slice of the dataset at position determined by free slice plane](https://github.com/user-attachments/assets/162f910c-3734-4140-9212-c9c31b242468)
 
-This view is initially created next to the XY slicer widget; if it currently isn't shown, please [take a look at the view widgets section](https://github.com/3dct/open_iA/wiki/Core#widgets).
+This view is initially created next to the XY slicer widget; if it currently isn't shown, please [look at how to control widget visibility](https://github.com/3dct/open_iA/wiki/Core#widgets).
 
 Controls:
 
