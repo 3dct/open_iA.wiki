@@ -10,8 +10,9 @@ This view is initially created next to the XY slicer widget; if it currently isn
 
 Controls:
 
-  - *Dragging* with left mouse button moves the plane around
-  - *Ctrl+Dragging* with left mouse button rotates the plane
-  - Shift+Ctrl+Mousewheel in the 3D renderer or the arbitrary slice plane widget itself to scroll up and down along the current slice axis
+  - *Dragging* with left mouse button down anywhere on the plane itself moves the plane around
+  - *Ctrl+Dragging* with left mouse button down anywhere on the plane itself rotates the plane
+  - *Dragging* with left mouse button on the arrow below or above the plane changes the orientation of the plane (i.e. changes its rotation)
+  - *Shift+Ctrl+Mousewheel* in the 3D renderer or the free slice plane widget itself to scroll up and down along the current slice axis
 
 Back to [Tools](https://github.com/3dct/open_iA/wiki/Tools).
