@@ -32,6 +32,8 @@ The third button from top resets the position of the free slice plane to the mid
 The fourth button toggles synchronization between axis-aligned slicers; when enabled, any change of slice in any axis-aligned slicer triggers the free slice plane to be placed at the exact same position and direction.
 The last button with the scissor symbol toggles whether all shown datasets are cut at the plane position (directly in the 3D view).
 
+## Saving and loading snapshots and slice plane parameters
+
 The current slice plane position along with any existing snapshots can be stored for later use in an open\_iA project (.iaproj). Go to File -> "Save Project..."
 
 Back to [Tools](https://github.com/3dct/open_iA/wiki/Tools).
