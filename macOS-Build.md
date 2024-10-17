@@ -34,5 +34,5 @@ We currently are building open\_iA occasionally on macOS 14.0 (Sonoma). Please r
     brew install node
     ```
 - For OpenVR and OpenXR, no pre-built binaries are available as far as we know, we therefore haven't yet built the ImNDT / XVRA modules on mac OS so far.
-- The HDF5 library seems to have trouble building zlib and aec at least through our superbuild, so we haven't tested HDF5 support yet.
+- In previous iterations, the HDF5 library seemed to have trouble building zlib and aec at least through our superbuild; this should be fixed with the [new, more direct way of building hdf5](https://github.com/3dct/open_iA-superbuild/commit/d230fa95ad8a60c3abcc84a7325e8f9d8e333403).
 - We also do not support AstraToolbox (CUDA) or AI (onnx runtime).
