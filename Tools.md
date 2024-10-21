@@ -2,12 +2,12 @@ By default, these tools (implemented in modules) are shipped with open_iA:
 
 * [[4DCT]] - analyzing the evolution of damage in a time series of CT datasets
 * [[AI]] - allows execution of ONNX networks using ONNX runtime
-* [[Arbitrary Slice Plane]] - slice plane that can be rotated and moved arbitrarily across a volume
 * [[CoSi]] - visual comparison of similarities in high-dimensional data ensembles
 * [[DreamCaster]] - optimiziation of specimen placement
 * [[Dynamic Volume Lines]] -  interactive visual analysis of sets of 3D volumes.
 * [[FeatureAnalyzer]] - analyze parameter space of feature characterization pipelines 
 * [FeatureScout (formerly known as FiberScout)](FeatureScout) - analyzing feature (=object) characteristics
+* [[Free Slice Plane]] - plane that can be rotated, moved and shifted freely for slicing volume datasets and cutting any dataset
 * [[FIAKER]] - analyze and compare results of (iterative) fiber reconstruction algorithms
 * [[FuzzyFeatureTracking]] - track the development of damage in a time series of CT datasets
 * [[GEMSe]] - analyze the parameter space of multi-modal image segmentation algorithms
