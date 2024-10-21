@@ -11,11 +11,19 @@ This view is initially created next to the XY slicer widget; if it currently isn
 
 ## Controls
 
-  - *Dragging* with left mouse button down anywhere on the plane itself moves the plane around
-  - *Ctrl+Dragging* with left mouse button down anywhere on the plane itself rotates the plane around the normal, keeping its normal fixed
-  - *Dragging* with left mouse button on the arrow below or above the plane changes the orientation of the plane, changing its normal direction
-  - *Shift+Ctrl+Mousewheel* in the 3D renderer or the free slice plane widget itself to scroll up and down along the current slice axis
+In 3D renderer:
+  - *Left mouse button + Drag* anywhere on the plane itself moves the plane around
+  - *Left mouse button + Drag* on the arrow below or above the plane changes the orientation of the plane, changing its normal direction
+  - *Ctrl + Left mouse button + Drag* anywhere on the plane itself rotates the plane around the normal, keeping its normal fixed
+  - *Middle mouse button + Drag* / *Shift+Ctrl+Mousewheel* - on the plane or axis scrolls up and down along the current slice plane (normal) axis.
 
+In free slice view:
+
+All mouse commands from [[2D-Slicers]] work here as well, in addition:
+
+  - Shift+Ctrl+Mousewheel* - move plane up/down along current slice plane (normal) axis
+
+**Note:** Changing the plane via the 3D view interactions as described above, as well as the *Shift+Ctrl+Mousewheel* interaction in this view itself currently resets any x/y shift and rotation you might have applied via mouse interactions!
 
 ## Snapshots
 
