@@ -1,10 +1,10 @@
 Enabling this tool places a free slice plane in the 3D renderer, which is freely transformable - it can be moved, shifted, and rotated freely:
 
-![Free slice plane in 3D view](https://github.com/user-attachments/assets/6bedaa33-6066-4205-8a59-5a9a292c2acd)
+![Free slice plane in 3D view](images/free-slice-plane-3dview.webp)
 
 The slice of a currently loaded volume at the slice plane's position is shown in a separate window:
 
-![Slice of the dataset at position determined by free slice plane](https://github.com/user-attachments/assets/162f910c-3734-4140-9212-c9c31b242468)
+![Slice of the dataset at position determined by free slice plane](images/free-slice-plane-sliceview.webp)
 
 This view is initially created next to the XY slicer widget; if it currently isn't shown, please [look at how to control widget visibility](https://github.com/3dct/open_iA/wiki/Core#widgets).
 
