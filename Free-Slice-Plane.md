@@ -2,7 +2,7 @@ Enabling this tool places a free slice plane in the 3D renderer, which is freely
 
 ![Free slice plane in 3D view](https://github.com/user-attachments/assets/6bedaa33-6066-4205-8a59-5a9a292c2acd)
 
-The cut through the dataset at the slice plane's position is shown in a separate window:
+The slice of a currently loaded volume at the slice plane's position is shown in a separate window:
 
 ![Slice of the dataset at position determined by free slice plane](https://github.com/user-attachments/assets/162f910c-3734-4140-9212-c9c31b242468)
 
