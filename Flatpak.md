@@ -1,4 +1,4 @@
-For the installation of open_iA under linux we provide a [flatpak repository](https://flatpak.3dct.at), which is hosted as a [github page from the 3dct/flatpak repository](https://github.com/3dct/flatpak). Please see the user manual or community of your distribution on how to install flatpak itself; to install the open_iA flatpak package, enter:
+For the installation of open_iA under linux we provide a [flatpak repository](https://flatpak.3dct.at), which is hosted as a [github page from the 3dct/flatpak repository](https://github.com/3dct/flatpak). Please see [the flatpak page](https://flatpak.org/), or the user manual or community of your distribution on how to install flatpak itself; to then install the open_iA flatpak package, enter:
 ```
 $ sudo flatpak install https://flatpak.3dct.at/openia.flatpakref
 ```
