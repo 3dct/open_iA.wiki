@@ -42,17 +42,17 @@ Via Edit-> Default Settings -> View: Slicer"" you can change the default setting
 - *Magic Lens Size* (default: 120) - the size of the 2D magic lens
 - *Magic Lens Frame Width* (default: 3) - the width of the border of the 2D magic lens
 - *Background Color (YZ|XZ|XY) Slicer* (default: empty) - enables setting custom background colors for each slicer window. If left empty, the default background colors (YZ: rgb(0.2, 0.2, 0.2), XY: rgb(0.3, 0.3, 0.3), XZ: rgb(0.6, 0.6, 0.6) will be used.
-* *Show Isolines* (default: false) - whether a number of isolines should be generated and shown (see also *Number of Isolines*, *Min Isovalue*, *Max Isovalue*)
-* *Number of Isolines* (default: 5) - how many iso lines should be shown if that feature is turned on (see *Show Isolines*).
-* *Min Isovalue* (default: 20000) - minimum iso value for isolines feature (see *Show Isolines*)
-* *Max Isovalue* (default: 40000) - maximum iso value for isolines feature (see *Show Isolines*)
+- *Show Isolines* (default: false) - whether a number of isolines should be generated and shown (see also *Number of Isolines*, *Min Isovalue*, *Max Isovalue*)
+- *Number of Isolines* (default: 5) - how many iso lines should be shown if that feature is turned on (see *Show Isolines*).
+- *Min Isovalue* (default: 20000) - minimum iso value for isolines feature (see *Show Isolines*)
+- *Max Isovalue* (default: 40000) - maximum iso value for isolines feature (see *Show Isolines*)
 
 ## Context Menu
 
 The context menu provides quick access to some settings:
 [[images/slicer_contextmenu.png]]
 
-With the first two options, you can quickly enable/disable linear interpolation and tooltips (only for the current slicer widget, this individual setting will be changed back to the window's overall settings if you change the [[slicer settings|2D-Slicers#settings]] as explained above).
+With the first two options, you can quickly enable/disable linear interpolation and tooltips for the current slicer widget.
 
 The next three entries enable configuring treatment of Mouse Click+Drag operations:
 
