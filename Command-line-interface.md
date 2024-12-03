@@ -1,4 +1,4 @@
-**Note:** This page describes the command-line interface (CLI) for running filters. The command line parameters to the `open_iA` GUI executable [are described here](Core#command-line-options).
+**Note:** This page describes the command-line interface (CLI) for running filters in the latest version (2024.9); the command syntax has changed with this version; the documentation on [the previous command line interface syntax is available in the history for this page](https://github.com/3dct/open_iA/wiki/Command-line-interface/6f462789bdabd3d182cce722515395ed2c3e5040). The command line parameters for the `open_iA` GUI executable [are described here](Core#command-line-options).
 
 All dataset (image/volume as well as mesh) processing filters available in open_iA can also be run from the command line via the `open_iA_cmd` executable (open_iA_cmd.exe under Windows). In the following, `>` denotes the command prompt (don't type this character yourself). On Linux, you'll have to prepend open_iA_cmd with `./` in order to make the shell find the command in the current folder.
 
