@@ -4,7 +4,7 @@ With the InSpectr/XRF module you can analyze the combination of single and multi
 
 **Videos**
 
-- [InSpectr: Multi-Modal Exploration, Visualization, and Analysis of Spectral Data](https://www.youtu.be/xTqqv5bSmsU)
+- [InSpectr: Multi-Modal Exploration, Visualization, and Analysis of Spectral Data](https://youtu.be/xTqqv5bSmsU)
 - [Fast-Forward Video from the EuroVis conference](https://youtu.be/o9mrmq9R1mw)
 
 
