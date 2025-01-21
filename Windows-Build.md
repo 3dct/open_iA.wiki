@@ -160,7 +160,7 @@ Building this library requires several other libraries:
 - Start Steam, login or create account
 - In the "Library", there should be an entry "SteamVR" in the list on the left -> Install
 - You'll also require the [OpenVR SDK](https://github.com/ValveSoftware/openvr/releases) for the [VTK Build](Build-Instructions-VTK) and the open_iA build (see below).
-- **Note:** There are [some issues with VR rendering in VTK 9.2](https://discourse.vtk.org/t/openvr-problems-with-vtk-9-2/10992/19)).
+- **Note:** There are [some issues with VR rendering in VTK 9.2](https://discourse.vtk.org/t/openvr-problems-with-vtk-9-2/10992/19).
 
 
 
@@ -173,7 +173,7 @@ Building this library requires several other libraries:
     - For the respective release, check under assets (at the very bottom)
     - Look for the `openxr_loader_windows...` file (you might have to press the "Show all ... assets" at the bottom)
     - Extract the file, and have it available for the [VTK Build](Build-Instructions-VTK) and the open_iA build (see below).
-- Note:** VTK >= 9.2 is required. The VR rendering issues in VTK 9.2 apply for OpenXR as well; and [VTK < 9.4 has issues with recent OpenXR versions (>= 1.1.36)](https://discourse.vtk.org/t/openxr-1-1-36-crash/13744/3). It is therefore highly recommended to use the latest VTK version!
+- **Note:** VTK >= 9.2 is required. The VR rendering issues in VTK 9.2 apply for OpenXR as well; and [VTK < 9.4 has issues with recent OpenXR versions (>= 1.1.36)](https://discourse.vtk.org/t/openxr-1-1-36-crash/13744/3). It is therefore highly recommended to use the latest VTK version!
 
 
 ## onnx runtime
