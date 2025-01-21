@@ -160,6 +160,7 @@ Building this library requires several other libraries:
 - Start Steam, login or create account
 - In the "Library", there should be an entry "SteamVR" in the list on the left -> Install
 - You'll also require the [OpenVR SDK](https://github.com/ValveSoftware/openvr/releases) for the [VTK Build](Build-Instructions-VTK) and the open_iA build (see below).
+- Note that VTK >= 9.2 is required (but there are [some issues with OpenXR rendering in VTK 9.2](https://discourse.vtk.org/t/openvr-problems-with-vtk-9-2/10992/19)); and [VTK < 9.4 has issues with recent OpenXR versions (>= 1.1.36)](https://discourse.vtk.org/t/openxr-1-1-36-crash/13744/3).
 
 
 
