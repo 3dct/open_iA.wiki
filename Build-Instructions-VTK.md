@@ -23,7 +23,7 @@ If you don't see one of the settings described here, you probably forgot to chec
 * Set `VTK_MODULE_ENABLE_VTK_RenderingQt` to `YES`
 * Set `VTK_MODULE_ENABLE_VTK_ViewsQt` to `YES`
 * Set `VTK_MODULE_ENABLE_VTK_RenderingContextOpenGL2` to `YES`
-* Optional: Set `VTK_MODULE_ENABLE_VTK_RenderingOpenVR`, `VTK_MODULE_ENABLE_VTK_RenderingOpenXR` or both to `YES` if you plan to build the ImNDT/XVRA module; note that we so far only tested VR features under Windows, make sure to check the [OpenVR](Windows-Build#openvr) or [OpenXR](Windows-Build#openxr) section there). **Note also that we experienced [some issues with VR when using VTK version 9.2](https://discourse.vtk.org/t/openvr-problems-with-vtk-9-2/10992/19); currently we recommend to use VTK 9.1 if VR is required!**
+* Optional: Set `VTK_MODULE_ENABLE_VTK_RenderingOpenVR`, `VTK_MODULE_ENABLE_VTK_RenderingOpenXR` or both to `YES` if you plan to build the ImNDT/VRAnnotations/XVRA module. Note that we so far only tested VR features under Windows. Make sure to check the [OpenVR](Windows-Build#openvr) and/or [OpenXR](Windows-Build#openxr) section there for notes on which version of VTK is working well with VR and with which backend.
 * Press "Configure" again.
 * You will probably receive an error message that CMake `Could not find a valid Qt installation`. In that case, set either the `Qt5_DIR` or `Qt6_DIR` variable to the `version/buildtype/lib/cmake/Qt5/6` sub-directory of the Qt installation folder (with Qt 6.3.2 and the Visual Studio 2019 64 bit build installed, you would need to set Qt6_DIR to `Qt-installation-dir/6.3.2/msvc2019_64/lib/cmake`)
 * Press "Configure" again.
