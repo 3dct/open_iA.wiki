@@ -3,7 +3,7 @@ Up to [Windows Build](Windows-Build#itk) / [Linux Build](Linux-Build#itk).
 See also the [official build instructions in the ITK wiki](https://itk.org/Wiki/ITK/Configuring_and_Building).
 
 ## Getting the Source Code
-* Download the latest release source archive (.zip for Windows, .tar.gz for Linux) from [ITK Downloads](https://itk.org/download/); recent versions (such as 5.4.1 or 5.4.2 at the time of writing) are typically tagged well in advance in the git repository, so the be up to date, we currently recommend to download [the latest tagged stable version from github](https://github.com/InsightSoftwareConsortium/ITK/tags), that is, without an `aNN` suffix (denoting an alpha version, like `v6.0a02`) or an `rcNN` suffix (denoting a release candidate, such as `v5.4rc04`)
+* Download the latest release source archive (.zip for Windows, .tar.gz for Linux) from [ITK Downloads](https://itk.org/download/); recent versions (such as 5.4.1 or 5.4.2 at the time of writing) are typically tagged well in advance in the git(hub) repository; so the be up to date, we currently recommend to download [the latest tagged stable version from github](https://github.com/InsightSoftwareConsortium/ITK/tags), that is, without an `aNN` suffix (denoting an alpha version, like `v6.0a02`) or an `rcNN` suffix (denoting a release candidate, such as `v5.4rc04`)
 * Extract to an arbitrary location from now on referred to as `itk-src-dir` (e.g. `C:\Tools\itk\src-5.2.1`). **Note:**
 On Windows, make sure that the full path you choose for `itk-src-dir` (and `itk-bin-dir`, see below) is not too long (recommendation: below 25 characters in total), otherwise you might see errors regarding the command line for moc being too long.
 
