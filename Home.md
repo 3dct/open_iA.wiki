@@ -7,6 +7,8 @@ We provide pre-built binaries for Windows on our [Release page](https://github.c
 
 The [[User Guide]] can get you started on the basic usage concepts.
 
+The source code is available [on github](https://github.com/3dct/open_iA).
+
 # Development and Contributing
 
 See also the [CONTRIBUTING.md](https://github.com/3dct/open_iA/blob/main/CONTRIBUTING.md) in the repository.
