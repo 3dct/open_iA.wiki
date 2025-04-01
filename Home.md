@@ -1,4 +1,4 @@
-Welcome to the homepage of open\_iA, a tool for the visual analysis and processing of volumetric datasets, with a focus on industrial datasets.
+Welcome to the documentation wiki of open\_iA, a tool for the visual analysis and processing of volumetric datasets, with a focus on industrial datasets.
 It is developed and maintained by the Computed Tomography Research Group at the University of Applied Sciences Upper Austria, Campus Wels.
 
 # Getting open\_iA
