@@ -5,7 +5,7 @@ It is developed and maintained by the Computed Tomography Research Group at the 
 
 We provide pre-built binaries for Windows on our [Release page](https://github.com/3dct/open_iA/releases); for Linux we provide [a flatpak package](https://github.com/3dct/open_iA/wiki/Flatpak).
 
-The [[User Guide]] can get you started on the basic usage concepts.
+The [[User Guide]] can get you started on the basic usage concepts. Our collection of [test datasets](https://github.com/3dct/open_iA/releases/download/2020.09/open_iA-TestDatasets-2020.09.zip) may help you in getting started. The [[Tools]] page has information on specialized analysis modules.
 
 The source code is available [on github](https://github.com/3dct/open_iA).
 
@@ -37,3 +37,6 @@ The [How to cite section](https://github.com/3dct/open_iA?tab=readme-ov-file#how
 open\_iA is released under the GPL v3 license. See also the LICENSE file in this repository.
 open\_iA uses several libraries and other documents. See [[Attribution]] for a list of sources.
 
+# Contact
+
+[Bernhard Fröhler @ FH Wels](mailto:bernhard.froehler@fh-wels.at) / [Christoph Heinzl @ Uni Passau](mailto:Christoph.Heinzl@uni-passau.de)
