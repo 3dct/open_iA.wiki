@@ -7,8 +7,10 @@ All it requires is a comma-separated file (csv) describing these properties for 
 **Video:**
 https://youtu.be/iZPY2B_t7F8
 
-**Publication:**
-Johannes Weissenböck, Artem Amirkhanov, Weimin Li, Andreas Reh, Alexander Amirkhanov, Eduard Gröller, Johann Kastner, Christoph Heinzl: "FiberScout: An Interactive Tool for Exploring and Analyzing Fiber Reinforced Polymers", 2014 IEEE Pacific Visualization Symposium, Yokohama, 2014, pp. 153-160, doi: [10.1109/PacificVis.2014.52](https://doi.org/10.1109/PacificVis.2014.52).
+**Publications:**
+
+- Johannes Weissenböck, Artem Amirkhanov, Weimin Li, Andreas Reh, Alexander Amirkhanov, Eduard Gröller, Johann Kastner, Christoph Heinzl: "FiberScout: An Interactive Tool for Exploring and Analyzing Fiber Reinforced Polymers", IEEE Pacific Visualization Symposium, Yokohama, 2014, pp. 153-160, doi: [10.1109/PacificVis.2014.52](https://doi.org/10.1109/PacificVis.2014.52).
+- Johannes Weissenböck, Andreas Reh, Dietmar Salaberger, Christoph Heinzl: "Advanced Visualization and Exploration Techniques for Fiber Reinforced Polymers", 11th European Conference on Non-Destructive Testing (ECNDT), Prague, Czech Republic, 2014, doi: [10.5281/zenodo.31603](https://doi.org/10.5281/zenodo.31603).
 
 **User Guide:**
 
