@@ -32,6 +32,7 @@ On the top right, a button bar is available:
 
 The first button stores a movie of scrolling through the whole range of slices in this widget. The second button stores a screenshot of this widget, the third saves an image stack of all slicers. The rightmost button enlarges the slicer widget to take up all the space in the current window.
 
+
 ## Settings
 
 Via Edit-> Default Settings -> View: Slicer"" you can change the default settings for any slicer window opened in the future. You have access to a specific slicer's settings by right click inside the slicer, and clicking "Settings". These are the available settings:
@@ -56,11 +57,14 @@ Additional options are available via the `Views -> Slicer` submenu; there you ca
   - enable/disable the "[2D Magic Lens](Slicer-Magic-Lens)" - also available via toolbar.
   - "Enable Interaction" in the slice views (
   - enable/disable the "Raw Profile" mode, where line profile charts are shown overlaid over the slice image
-  - "Link slice views" - when enabled, the slice views are linked - hovering over 
-  - "Show title bar" - 
+  - "Link slice views" - when enabled, the slice views are linked; hovering over any slice plane will adapt the other views to cut the volume at the respective position.
+  - "Show title bar" - whether the title bar (including toolbar) should be shown.
 
-Some options are also accessible via the Slicer toolbar:
+Some options are also accessible via the Slicer toolbar - 2D Magic Lens, Edit Profile Points, Raw Profile, and Link slice views: 
 
+[[images/toolbar-slicer.webp]]
+
+You can hover over the respective toolbar buttons to get more information.
 
 
 ## Context Menu
