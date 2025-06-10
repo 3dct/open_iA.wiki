@@ -1,4 +1,4 @@
-The magic lens can be enabled via [2D slicer context menu](https://github.com/3dct/open_iA/wiki/2D-Slicers#context-menu) or toolbar:
+The magic lens can be enabled via [2D slicer context menu](https://github.com/3dct/open_iA/wiki/2D-Slicers#context-menu), via the `Views -> Slicer -> 2D Magic Lens` menu entry, or via toolbar:
 
 <img src="images/slicer_magiclens_toolbar.png" height=42 />
 
