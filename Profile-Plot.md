@@ -10,4 +10,4 @@ By default, the profile starts at (0,0,0) and goes until (ImageWidth,ImageHeight
 
 This displays the profile start and end points points them in the [[2D Slicers]] and in the [[3D renderer]]. You can change their position by simply dragging them in the slicer with the mouse.
 
-There is also a similar [[Raw Profile]](2D-Slicers#raw-profile) functionality available in the 2D slicers widgets.
+There is also a similar [Raw Profile](2D-Slicers#raw-profile) functionality available in the 2D slicers widgets.
