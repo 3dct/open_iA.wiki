@@ -37,7 +37,7 @@ Before sampling can be started, all information channels need to be loaded in op
 
    [[images/dockwidget-titlebar-contextmenu-datamodalities.png]]
 
-   See the [Layout section in our troubleshooting guide](Troubleshooting#Layout) in case this doesn't work.
+   See the [Layout section in the user guide](Core#widget-layout) in case this doesn't work.
 
 3. Click the "+" button to add an additional modalities. In the opening dialog:
   1. Select the file to add (either by entering the full filename or by selecting it with the dialog appearing when pressing "...").  
