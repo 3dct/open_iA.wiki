@@ -70,9 +70,11 @@ You can hover over the respective toolbar buttons to get more information.
 ## Context Menu
 
 The context menu provides quick access to some settings:
-[[images/slicer_contextmenu.png]]
+[[images/slicer_contextmenu.webp]]
 
-With the first two options, you can quickly enable/disable linear interpolation and tooltips for the current slicer widget.
+The first option provides access to the [settings](#settings) of this particular slicer view.
+
+The next options allow quickly enabling/disabling linear interpolation, tooltips, the ruler, and the color bar for this slicer widget.
 
 The next three entries enable configuring treatment of Mouse Click+Drag operations:
 
@@ -80,7 +82,7 @@ The next three entries enable configuring treatment of Mouse Click+Drag operatio
   - "Click+Drag: Set Transfer Function for Region" allows to quickly [[adapt the transfer function for maximum contrast in a selected region|Slicer-Transfer-Function-for-ROI]].
   - With "Click+Drag: Adjust Window/Level", you enable the same mode as with the "Adjust Window/Level via Mouse Click+Drag" setting in the slicer settings above.
 
-The final two options enable the Fisheye Lens (also enabled via 'o' key, see [[Key Commands|2D-Slicers#key-commands]] above) and the [[Magic Lens|Slicer-Magic-Lens]].
+The final two entries allow enabling/disabling the Fisheye Lens (also enabled via 'o' key, see [[Key Commands|2D-Slicers#key-commands]] above) and the [[2D Magic Lens|Slicer-Magic-Lens]].
 
 
 ## Raw Profile
