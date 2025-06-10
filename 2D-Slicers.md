@@ -56,11 +56,11 @@ Via Edit-> Default Settings -> View: Slicer"" you can change the default setting
 Additional options are available via the `Views -> Slicer` submenu; there you can:
   - enable/disable the "[2D Magic Lens](Slicer-Magic-Lens)" - also available via toolbar.
   - "Enable Interaction" in the slice views (
-  - enable/disable the "Raw Profile" mode, where line profile charts are shown overlaid over the slice image
+  - enable/disable the [Raw Profile](#raw-profile) mode
   - "Link slice views" - when enabled, the slice views are linked; hovering over any slice plane will adapt the other views to cut the volume at the respective position.
   - "Show title bar" - whether the title bar (including toolbar) should be shown.
 
-Some options are also accessible via the Slicer toolbar - 2D Magic Lens, Edit Profile Points, Raw Profile, and Link slice views: 
+Some options are also accessible via the Slicer toolbar section (a part of the [main window toolbar](Core#toolbars)) - [2D Magic Lens](Slicer-Magic-Lens), Edit Profile Points (which allows editing the end points of the [line profile plot](Profile-Plot)), [Raw Profile](#raw-profile), and Link slice views: 
 
 [[images/toolbar-slicer.webp]]
 
@@ -81,3 +81,10 @@ The next three entries enable configuring treatment of Mouse Click+Drag operatio
   - With "Click+Drag: Adjust Window/Level", you enable the same mode as with the "Adjust Window/Level via Mouse Click+Drag" setting in the slicer settings above.
 
 The final two options enable the Fisheye Lens (also enabled via 'o' key, see [[Key Commands|2D-Slicers#key-commands]] above) and the [[Magic Lens|Slicer-Magic-Lens]].
+
+
+## Raw Profile
+
+When raw profile mode is enabled, a line profile plot for the horizontal line at the current mouse position is shown overlaid over the slice image.
+
+This mode can be enabled via toolbar or the `Views -> Slicer -> Raw Profile` menu entry.
