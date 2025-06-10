@@ -6,7 +6,7 @@ The slice of a currently loaded volume at the slice plane's position is shown in
 
 ![Slice of the dataset at position determined by free slice plane](images/free-slice-plane-sliceview.webp)
 
-This view is initially created next to the XY slicer widget; if it currently isn't shown, please [look at how to control widget visibility](https://github.com/3dct/open_iA/wiki/Core#widgets).
+This view is initially created next to the XY slicer widget; if it currently isn't shown, please [look at how to control widget visibility](Core#widget-layout).
 
 
 ## Controls
@@ -32,7 +32,7 @@ For this purpose, a custom widget view is opened along with the tool:
 
 ![Snapshot List](images/free-slice-plane-snapshots.webp)
 
-If it isn't shown, please again [look at how to control widget visibility](https://github.com/3dct/open_iA/wiki/Core#widgets).
+If it isn't shown, please again [look at how to control widget visibility](Core#widget-layout).
 
 When you have identified an interesting position, press the *+* button in the button bar on the right of the widget. This will add the current free slice plane parameters to the list on the left.
 You can then continue on modifying the slice plane. To move the slice plane back to the position and orientation of a snapshot, (single-)click on the respective entry in the list.
