@@ -1,6 +1,10 @@
 Up to [Core Widgets](Core#widgets).
 
-In a standard setup, there are three slicer widgets shown, each shows an axis-aligned cut through the loaded dataset, along a specified and changeable slice number. On the bottom you will see a scale of the distances (in the units specified in the image). On the right side there is a bar visualizing the intensity range of the image and the associated color values (as specified via the transfer function that is adaptable through the [[Histogram]]).
+In a standard setup, there are three slicer widgets shown, each showing an axis-aligned cut through the loaded dataset, along a specified and changeable slice number.
+
+For free (that is, non-axis-aligned) slice planes, see the [free slice plane tool](Free-Slice-Plane).
+
+On the bottom you will see a scale of the distances (in the units specified in the image). On the right side there is a bar visualizing the intensity range of the image and the associated color values (as specified via the transfer function that is adaptable through the [[Histogram]]).
 
 Several interactions are possible directly in the view:
 
@@ -39,13 +43,25 @@ Via Edit-> Default Settings -> View: Slicer"" you can change the default setting
 - *Show Axes Caption* (default: false) - show a textual caption for the slice axes (X / Y / Z)
 - *Tooltip Font Size (pt)* (default: 12pt) - the font size of the tooltip in the slicer (in point unit)
 - *Show Tooltip* - whether a tooltip should be shown in the slicers at mouse position (with the current position + data value(s) at that position)
-- *Magic Lens Size* (default: 120) - the size of the 2D magic lens
-- *Magic Lens Frame Width* (default: 3) - the width of the border of the 2D magic lens
+- *Magic Lens Size* (default: 120) - the size of the [2D magic lens](Slicer-Magic-Lens)
+- *Magic Lens Frame Width* (default: 3) - the width of the border of the [2D magic lens](Slicer-Magic-Lens)
 - *Background Color (YZ|XZ|XY) Slicer* (default: empty) - enables setting custom background colors for each slicer window. If left empty, the default background colors (YZ: rgb(0.2, 0.2, 0.2), XY: rgb(0.3, 0.3, 0.3), XZ: rgb(0.6, 0.6, 0.6) will be used.
 - *Show Isolines* (default: false) - whether a number of isolines should be generated and shown (see also *Number of Isolines*, *Min Isovalue*, *Max Isovalue*)
 - *Number of Isolines* (default: 5) - how many iso lines should be shown if that feature is turned on (see *Show Isolines*).
 - *Min Isovalue* (default: 20000) - minimum iso value for isolines feature (see *Show Isolines*)
 - *Max Isovalue* (default: 40000) - maximum iso value for isolines feature (see *Show Isolines*)
+
+
+Additional options are available via the `Views -> Slicer` submenu; there you can:
+  - enable/disable the "[2D Magic Lens](Slicer-Magic-Lens)" - also available via toolbar.
+  - "Enable Interaction" in the slice views (
+  - enable/disable the "Raw Profile" mode, where line profile charts are shown overlaid over the slice image
+  - "Link slice views" - when enabled, the slice views are linked - hovering over 
+  - "Show title bar" - 
+
+Some options are also accessible via the Slicer toolbar:
+
+
 
 ## Context Menu
 
