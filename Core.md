@@ -39,10 +39,10 @@ More widgets can be added by additional [[Filters]] and [[Tools]]. Every widget 
 
 [[images/dockwidget-titlebar-buttons.webp]]
 
-From top to bottom, these buttons are for:
+From top to bottom, these buttons are:
   - for closing (hiding) the widget,
   - for splitting off from / reattaching the widget to its docked position,
-  - and most have an info button, which opens a browser with the documentation for that specific widget.
+  - and for opening a browser with the documentation for that specific widget (there might be a few widgets without this button, where no separate documentation is available).
 
 You can open/close (show/hide) any of the widgets through the right-click-menu of any view's title bar:
 
