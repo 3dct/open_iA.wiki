@@ -6,7 +6,9 @@ The main functionality of the core is to provide a 3D rendering widget for all l
 
 [[images/interface.png]]
 
+
 ## Preferences
+
 [[images/preferences.png]]
 
 The settings button in the bottom toolbar (see above) or the `Edit -> Preferences` menu entry provides access to several program-wide settings, such as:
@@ -43,6 +45,7 @@ From top to bottom, these buttons are:
   - for splitting off from / reattaching the widget to its docked position,
   - and for opening a browser with the documentation for that specific widget (there might be a few widgets without this button, where no separate documentation is available).
 
+
 ## Widget Layout
 
 You can open/close (show/hide) any of the widgets through the right-click-menu of any view's title bar:
@@ -73,10 +76,13 @@ The toolbar (by default shown at the bottom of the main window) provides access 
 
 You can adapt the visibility of toolbar sections by right clicking anywhere on the toolbar and checking/unchecking the respective section:
 
+[[images/toolbar-layout-show.webp]]
+
 
 ## Storing/Loading projects
 
 If you want to store the current state (the files that are loaded in the current child window etc.) you can use the *Save Project* functionality from within the *File* menu. Restoring this stored state works by loading the project through e.g. *Open in new window*. Many of [the tools within open\_iA](https://github.com/3dct/open_iA/wiki/Tools) also hook into these projects and store their state within them as well.
+
 
 ## Command line options
 
@@ -86,10 +92,10 @@ You can specify the following parameters when starting the open\_iA GUI executab
   - `--quit N` quits the application N milliseconds after the last running operation (opening files and tools etc.) was finished
   - any parameter not starting with `--separate` or `--quit` will be interpreted as filename, and the application will try to load it directly after starting.
 
+
 ## Extend open\_iA
 
 open\_iA can be extended through modules.
 A collection of default modules is included in open\_iA.
-Such modules can provide [[Filters]] for Image processing tasks,
-while task-centric modules are provided in modules providing [[Tools]].
+Such modules can provide [[Filters]] for image processing tasks, while task-centric modules are provided in modules providing [[Tools]].
 You can easily extend open\_iA by [[writing your own modules|Development]].
