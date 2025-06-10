@@ -34,7 +34,6 @@ These are the main widgets, which are always available:
 * [[Profile Plot]]
 * **Dataset Info**: Shows a summary of the properties of all datasets currently loaded in this window.
 
-
 More widgets can be added by additional [[Filters]] and [[Tools]]. Every widget has default buttons in the title bar:
 
 [[images/dockwidget-titlebar-buttons.webp]]
@@ -44,14 +43,22 @@ From top to bottom, these buttons are:
   - for splitting off from / reattaching the widget to its docked position,
   - and for opening a browser with the documentation for that specific widget (there might be a few widgets without this button, where no separate documentation is available).
 
+## Widget Layout
+
 You can open/close (show/hide) any of the widgets through the right-click-menu of any view's title bar:
 
 [[images/dockwidgets_customize.png]]
 
 You can drag and drop each widget to a new location to arrange them in any layout that you want.
-You can store layouts for future use via the Layout toolbar (typically shown on bottom of the main window):
+You can store layouts for future use via the Layout toolbar section (typically shown on bottom of the main window):
 
-[[images/layout_toolbar.png]]
+[[images/toolbar-layout.webp]]
+
+If you don't see the Layout toolbar section, you might have to switch it on through the toolbar's context menu as explained below under [Toolbars](#Toolbars).
+
+In rare cases, the window layout might be in a problematic state, where a desired widget in a child window is not shown, even when it is selected to be shown. You can reset the layout through the menu entry `Views -> Layout -> Reset` or the according button in the Layout toolbar:
+
+[[images/toolbar-layout-reset.webp]]
 
 Additionally, on the right of the main window, two separate widgets are typically shown:
 * **Log Messages**: Shows a history of the actions performed since the start of the program.
@@ -65,8 +72,6 @@ The toolbar (by default shown at the bottom of the main window) provides access 
 [[images/toolbar.webp]]
 
 You can adapt the visibility of toolbar sections by right clicking anywhere on the toolbar and checking/unchecking the respective section:
-
-[[images/toolbar-layout-show.webp]]
 
 
 ## Storing/Loading projects
