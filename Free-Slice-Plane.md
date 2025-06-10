@@ -44,7 +44,8 @@ The last button with the scissor symbol toggles whether all shown datasets are c
 
 ## Saving and loading snapshots and slice plane parameters
 
-The current slice plane position along with any existing snapshots can be stored for later use in an open\_iA project (.iaproj). Go to File -> "Save Project..."
-When loading such a project, the slice plane parameters and all snapshots will be restored
+The current slice plane position along with any existing snapshots can be stored for later use in an open\_iA project (.iaproj). Go to File -> "Save Project...".
+When loading such a project, the slice plane parameters and all snapshots will be restored.
+See also [Loading/Storing Projects](Core#storingloading-projects).
 
 Back to [Tools](https://github.com/3dct/open_iA/wiki/Tools).
