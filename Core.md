@@ -67,6 +67,7 @@ Additionally, on the right of the main window, two separate widgets are typicall
 * **Log Messages**: Shows a history of the actions performed since the start of the program.
 * **Job List**: If any job is currently running, this widget shows its progress.
 
+Their visibility and whether they pop up on new messages / jobs can be controlled through the `Windows` menu.
 
 ## Toolbars
 
@@ -78,6 +79,7 @@ You can adapt the visibility of toolbar sections by right clicking anywhere on t
 
 [[images/toolbar-layout-show.webp]]
 
+You can also hide the whole toolbar through the `Windows -> Show Toolbars` menu entry.
 
 ## Storing/Loading projects
 
