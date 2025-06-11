@@ -2,11 +2,11 @@ Up to [Core widgets](Core#widgets).
 
 The dataset list shows all datasets loaded in the current window.
 Like any other core widget, it can be enabled or disabled and arranged freely within the window, based on personal preference (see [Widget Layouts](Core#widget-layout)).
-It allows loading additional datasets, and removing currently loaded datasets from display:
+It allows managing the properties and view states of loaded datasets as well as removing them from display:
 
 [[images/dataset-list.png]]
 
-The icons next the base filename of each each entry in the list indicate (and control through also being toggle-able buttons),
+The icons next to the base filename of each each entry in the list indicate (and control through also being toggle-able buttons),
 whether various **Views** of the dataset are shown or not; which views are available depends on the dataset type. For a volume dataset as shown in the screenshot above, all options are available, and they control (in order they are shown from left to right):
 
   - Whether the dataset is shown in the 3D renderer
@@ -19,10 +19,11 @@ whether various **Views** of the dataset are shown or not; which views are avail
   - Whether the profile plot is shown for this dataset (Available only for volumes)
   - If ImNDT module is available: Whether this dataset is shown in VR (enabling the first dataset for this directly starts the VR mode, disabling it for the last remaining dataset shuts down VR mode)
 
-A reference to all the datasets currently shown in this widget are stored when you choose the "Save Project" option from the file menu.
+A reference to all the datasets currently shown in this widget are saved when you [store a project](Core#storingloading-projects) via the `File -> Save Project` menu entry.
 
-Two dataset **Actions** are available: With the red trash bin icon, you can remove a dataset from this list and from display (to add datasets to the list, choose "Open Dataset" in the "File" menu).
-When pressing the button with the pencil icon, a dialog appears with which you can modify the dataset parameters (see below).
+Two dataset **Actions** are available: With the red trash bin icon, you can remove a dataset from this list and from display.
+To add datasets to the list, use the menu entry `File -> Open Dataset`; to instead load a dataset in a new child window, use `File -> Open in new window` instead.
+Pressing the button with the pencil icon opens a dialog for modifying the dataset parameters (see below).
 
 ## Dataset parameters
 
