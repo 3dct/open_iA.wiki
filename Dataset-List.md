@@ -1,7 +1,7 @@
 Up to [Core widgets](Core#widgets).
 
 The dataset list shows all datasets loaded in the current window.
-Like any other core widget, it can be enabled or disabled and arranged freely within the window, based on personal preference.
+Like any other core widget, it can be enabled or disabled and arranged freely within the window, based on personal preference (see [Widget Layouts](Core#widget-layout)).
 It allows loading additional datasets, and removing currently loaded datasets from display:
 
 [[images/dataset-list.png]]
